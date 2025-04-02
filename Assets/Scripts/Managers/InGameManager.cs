@@ -9,6 +9,13 @@ public class InGameManager : MonoBehaviour
     #region Variables
     public static InGameManager Instance = null;
 
+    [Header("Particles")]
+    [SerializeField] private ParticleSystem m_CameraPos1Particles = null;
+    [SerializeField] private ParticleSystem m_CameraPos2Particles = null;
+    private float m_MaxParticleRate1 = 0f;
+    private float m_MaxParticleRate2 = 0f;
+
+    [Header("References")]
     [SerializeField] private InputActionAsset m_InputActions = null;
     private GameObject m_Player = null;
     private PlayerController m_PlayerController = null;
@@ -55,6 +62,12 @@ public class InGameManager : MonoBehaviour
 
         SpawnSpaceship();
         ApplyPlayerComponents();
+
+        m_CameraPos1Particles.gameObject.SetActive(false);
+        m_CameraPos2Particles.gameObject.SetActive(false);
+
+        m_MaxParticleRate1 = m_CameraPos1Particles.emission.rateOverTime.constant;
+        m_MaxParticleRate2 = m_CameraPos2Particles.emission.rateOverTime.constant;
     }
 
     // On start, there's a slight delay before the game starts for a cinematic where the player can't move
@@ -80,6 +93,10 @@ public class InGameManager : MonoBehaviour
 
         StartCoroutine(SpawnObstacles());
         StartCoroutine(AddScoreRepeatedly());
+        StartCoroutine(HandleParticleSpawn());
+        
+        // Start the camera particles
+        m_CameraPos1Particles.gameObject.SetActive(true);
     }
 
     private void OnEnable()
@@ -175,6 +192,20 @@ public class InGameManager : MonoBehaviour
 
         GameManager.Instance.AddToLeaderboard(m_Score);
     }
+
+    private void ToggleParticles()
+    {
+        if (m_CameraPos1Particles.gameObject.activeSelf)
+        {
+            m_CameraPos1Particles.gameObject.SetActive(false);
+            m_CameraPos2Particles.gameObject.SetActive(true);
+        }
+        else
+        {
+            m_CameraPos1Particles.gameObject.SetActive(true);
+            m_CameraPos2Particles.gameObject.SetActive(false);
+        }
+    }
     #endregion
 
     #region Coroutines
@@ -210,6 +241,7 @@ public class InGameManager : MonoBehaviour
             yield return new WaitForSeconds(0.75f);
 
             OnPerspectiveChanged?.Invoke();
+            ToggleParticles();
 
             yield return new WaitForSeconds(0.25f);
 
@@ -228,6 +260,27 @@ public class InGameManager : MonoBehaviour
             }
 
             returnToOriginal = !returnToOriginal;
+        }
+    }
+
+    // Make the particle spawn rate increase based on the current confidence
+    private IEnumerator HandleParticleSpawn()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(0.25f);
+            float normalizedConfidence = InGameUIManager.Instance.GetNormalizedConfidence();
+
+            if (m_CameraPos1Particles.gameObject.activeSelf)
+            {
+                ParticleSystem.EmissionModule emission = m_CameraPos1Particles.emission;
+                emission.rateOverTime = m_MaxParticleRate1 * normalizedConfidence;
+            }
+            else if (m_CameraPos2Particles.gameObject.activeSelf)
+            {
+                ParticleSystem.EmissionModule emission = m_CameraPos2Particles.emission;
+                emission.rateOverTime = m_MaxParticleRate2 * normalizedConfidence;
+            }
         }
     }
     #endregion

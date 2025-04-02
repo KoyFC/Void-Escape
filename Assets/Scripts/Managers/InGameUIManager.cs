@@ -9,6 +9,7 @@ public class InGameUIManager : MonoBehaviour
     #region Variables
     public static InGameUIManager Instance = null;
 
+    [Header("UI Elements")]
     [SerializeField] private GameObject m_BaseCanvas = null;
     [SerializeField] private GameObject m_MotionCanvas = null;
     [SerializeField] private GameObject m_NoMotionCanvas = null;
@@ -49,7 +50,6 @@ public class InGameUIManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            
         }
         else
         {
@@ -122,7 +122,6 @@ public class InGameUIManager : MonoBehaviour
         m_SlowMoSlider.maxValue = 10f;
         m_SlowMoSlider.value = 0f;
         m_SlowMoSlider.gameObject.SetActive(false);
-
     }
 
     private void Update()
@@ -287,6 +286,13 @@ public class InGameUIManager : MonoBehaviour
         }
 
         image.transform.rotation = endRotation;
+    }
+    #endregion
+
+    #region Getters
+    public float GetNormalizedConfidence()
+    {
+        return m_ConfidenceSlider.value / m_ConfidenceSlider.maxValue;
     }
     #endregion
 }
