@@ -40,6 +40,7 @@ public class ProjectileController : MonoBehaviour
         if (other.CompareTag("Portal"))
         {
             StopAllCoroutines();
+            SoundManager.Instance.PlayPortalHitSound();
             ProjectilePoolManager.Instance.ReturnToPool(gameObject);
         }
     }

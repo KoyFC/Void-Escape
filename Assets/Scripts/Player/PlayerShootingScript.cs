@@ -84,7 +84,9 @@ public class PlayerShootingScript : MonoBehaviour
         GameObject bullet = ProjectilePoolManager.Instance.GetProjectile();
         bullet.transform.position = m_FirePoint.position;
         bullet.transform.rotation = Quaternion.Euler(90, 0, 0);
+
         HapticFeedback.LightFeedback();
+        SoundManager.Instance.PlayFireSound();
 
         if (m_MultiShoot)
         {

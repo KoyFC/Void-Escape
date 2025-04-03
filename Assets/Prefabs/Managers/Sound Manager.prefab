@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3632975599914356632
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4211773605801279494}
+  - component: {fileID: 8451370399232552935}
+  m_Layer: 0
+  m_Name: Sound Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4211773605801279494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3632975599914356632}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8451370399232552935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3632975599914356632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f039bc4d768ba0488106eb0e9f81caf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UISounds:
+    ButtonClickSound: {fileID: 8300000, guid: cc3cc6b6c35133c419d3369cd0201d39, type: 3}
+    BuySound: {fileID: 8300000, guid: 6be13e5d87c14c7478c5bdb7db44e556, type: 3}
+    SelectShipSound: {fileID: 8300000, guid: 28b2336dcab7053458e9ffa9b8c59367, type: 3}
+    SelectColorSound: {fileID: 8300000, guid: bc6407ea66442c642ac0d86faa68e8e9, type: 3}
+  m_PlayerSounds:
+    FireSound: {fileID: 8300000, guid: 177fe0a47af08ca44bda474f13ceacb6, type: 3}
+    PlayerHitSound: {fileID: 8300000, guid: 3ab71ef8923eaf841bb64fd36e93c113, type: 3}
+    ShieldDestroySound: {fileID: 8300000, guid: 95f2e71dc505c2e479c6fa31e474f055, type: 3}
+  m_ObstacleSounds:
+    PortalHitSound: {fileID: 8300000, guid: 13da04528bd461a4d8a34829bd64aa0a, type: 3}
+    AsteroidDestroySound: {fileID: 8300000, guid: 790d9898cf0e4174ab4776118cfa66a8, type: 3}
+    PowerUpCollectedSound: {fileID: 8300000, guid: dabd79db4cf37a649b4bb45df9c337f8, type: 3}
+    PowerUpDestroySound: {fileID: 8300000, guid: 54a15ed1c940aae4884edd5e4dc059d8, type: 3}

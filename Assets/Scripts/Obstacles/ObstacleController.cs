@@ -43,6 +43,11 @@ public class ObstacleController : MonoBehaviour
         InGameManager.Instance.OnDifficultyChanged -= HandleDifficultyChange;
     }
 
+    private void OnDestroy()
+    {
+        SaveSystem.Save();
+    }
+
     void Update()
     {
         Quaternion rotation = Quaternion.AngleAxis(m_RotationSpeed * Time.deltaTime, m_RotationAxis);
@@ -87,11 +92,13 @@ public class ObstacleController : MonoBehaviour
                 OnAsteroidDestroyed?.Invoke(-m_ObstacleData.m_LostConfidenceOnCollision);
                 OnAddScore?.Invoke(-m_ObstacleData.m_ScoreOnCollision);
                 Handheld.Vibrate();
+                SoundManager.Instance.PlayPlayerHitSound();
             }
             else
             {
                 OnItemCollected?.Invoke(m_ObstacleData.m_PowerUpType);
                 HapticFeedback.MediumFeedback();
+                SoundManager.Instance.PlayPowerUpCollectedSound();
             }
         }
         else if (collision.gameObject.CompareTag("Projectile"))
@@ -103,6 +110,11 @@ public class ObstacleController : MonoBehaviour
             {
                 OnAsteroidDestroyed?.Invoke(m_ObstacleData.m_GainedConfidenceOnDestroy);
                 OnAddScore?.Invoke(m_ObstacleData.m_ScoreOnDestroy);
+                SoundManager.Instance.PlayAsteroidDestroySound();
+            }
+            else
+            {
+                SoundManager.Instance.PlayPowerUpDestroySound();
             }
         }
         else if (collision.gameObject.CompareTag("Shield"))
@@ -114,6 +126,9 @@ public class ObstacleController : MonoBehaviour
 
                 OnAsteroidDestroyed?.Invoke(m_ObstacleData.m_GainedConfidenceOnDestroy);
                 OnAddScore?.Invoke(m_ObstacleData.m_ScoreOnDestroy);
+
+                SoundManager.Instance.PlayAsteroidDestroySound();
+                HapticFeedback.LightFeedback();
             }
         }
     }
