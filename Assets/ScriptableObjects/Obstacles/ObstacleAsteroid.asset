@@ -17,8 +17,9 @@ MonoBehaviour:
   m_GainedConfidenceOnDestroy: 10
   m_ScoreOnDestroy: 10
   m_LostConfidenceOnCollision: 17.5
-  m_ScoreOnCollision: 90
-  m_MinSpeed: 45
-  m_MaxSpeed: 85
+  m_ScoreOnCollision: 40
+  m_PowerUpType: 0
+  m_MinSpeed: 35
+  m_MaxSpeed: 65
   m_MinRotationSpeed: 50
   m_MaxRotationSpeed: 180

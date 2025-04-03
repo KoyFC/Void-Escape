@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
@@ -7,12 +8,21 @@ public class PlayerInputScript : MonoBehaviour
 {
     public static PlayerInputScript Instance = null;
 
+    [Header("Pause Menu")]
+    [SerializeField] private EventSystem m_EventSystem = null;
+    [Space, SerializeField] private GameObject m_PauseCanvas = null;
+    [SerializeField] private GameObject m_PauseMenuPanel = null;
+    [SerializeField] private GameObject m_ReturnToMainMenuPanel = null;
+    [SerializeField] private GameObject m_PauseButton = null;
+    [Space, SerializeField] private GameObject m_ObjectToSelect = null;
+
     private PlayerInput m_PlayerInput = null;
 
     [HideInInspector] public bool m_PreviousPressed = false;
     [HideInInspector] public bool m_NextPressed = false;
     [HideInInspector] public bool m_FireHeld = false;
     [HideInInspector] public bool m_Fire2Held = false;
+    [HideInInspector] private bool m_PausePressed = false;
     [HideInInspector] public Vector3 m_Accelerometer = Vector3.zero;
     [HideInInspector] public Vector3 m_Gyroscope = Vector3.zero;
 
@@ -49,6 +59,7 @@ public class PlayerInputScript : MonoBehaviour
     {
         HandleInput();
         HandleEvents();
+        CheckForPause();
     }
 
     void OnDisable()
@@ -72,6 +83,8 @@ public class PlayerInputScript : MonoBehaviour
         m_Fire2Held = m_PlayerInput.actions["Fire2"].IsPressed();
         m_FireHeld = m_PlayerInput.actions["Fire"].IsPressed() && !m_Fire2Held;
 
+        m_PausePressed = m_PlayerInput.actions["Pause"].WasPressedThisFrame();
+
         if (Accelerometer.current != null)
         {
             m_Accelerometer = Accelerometer.current.acceleration.ReadValue();
@@ -88,6 +101,29 @@ public class PlayerInputScript : MonoBehaviour
             || Mathf.Abs(m_Accelerometer.x) > 0.05f || Mathf.Abs(m_Accelerometer.y) > 0.05f)
         {
             OnMovementPressed?.Invoke();
+        }
+    }
+
+    private void CheckForPause()
+    {
+        if (!m_PausePressed || !InGameManager.Instance.HasGameStarted()) return;
+        
+        if (InGameManager.Instance.IsGamePaused()) // Unpause
+        {
+            InGameManager.Instance.PauseGame(false);
+
+            m_PauseCanvas.SetActive(false); // Since the manus are children of the canvas, we don't need to disable them individually
+            m_PauseButton.SetActive(true);
+        }
+        else // Pause
+        {
+            InGameManager.Instance.PauseGame(true);
+
+            m_PauseCanvas.SetActive(true);
+            m_PauseMenuPanel.SetActive(true);
+            m_ReturnToMainMenuPanel.SetActive(false); // We need to ensure that the return panel is disabled and the pause panel is enabled
+            m_PauseButton.SetActive(false);
+            m_EventSystem.SetSelectedGameObject(m_ObjectToSelect);
         }
     }
 

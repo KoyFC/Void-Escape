@@ -42,22 +42,13 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Gyroscope",
-                    "type": "Value",
-                    "id": "1c5d45a7-9a25-4cb1-a31b-34442ec1eb5c",
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "950b30ea-bc6f-4fd0-a1c2-f80f8630dea4",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true
-                },
-                {
-                    "name": "Accelerometer",
-                    "type": "Value",
-                    "id": "aeb0a2cc-f7b3-40dd-9030-35d1ee2ae928",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -65,6 +56,17 @@
                     "name": "",
                     "id": "143bb1cd-cc10-4eca-a2f0-a3664166fe91",
                     "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Fire",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5a0066b7-9d17-4b27-9fcb-904876b3bdc6",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -142,6 +144,17 @@
                     "name": "",
                     "id": "29d29697-ba4a-48a0-8511-14ca3e7b2d6e",
                     "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Fire2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b876e25c-8729-4630-a83d-a58861b555f8",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -382,23 +395,45 @@
                 },
                 {
                     "name": "",
-                    "id": "1bcd93c9-393b-452c-8dad-d7100333ba28",
-                    "path": "<Gyroscope>/angularVelocity",
+                    "id": "6733ff95-181d-4b89-afd7-0eef8964ea65",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Gyroscope",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "515a2f7a-45a9-43b5-b912-b754ed5c4f35",
-                    "path": "<Accelerometer>/acceleration",
+                    "id": "d3e741f3-514a-4961-94a3-c0cb297ca8e2",
+                    "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Accelerometer",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a83362a6-a573-47ce-b395-0ffacd713bd3",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "32f765b4-1fa7-47fd-9229-df5ad20eb49a",
+                    "path": "<Gamepad>/select",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

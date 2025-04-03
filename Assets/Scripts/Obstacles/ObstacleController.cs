@@ -53,8 +53,20 @@ public class ObstacleController : MonoBehaviour
 
     private void HandleDifficultyChange(int newDifficulty)
     {
-        if (newDifficulty > 1) return;
-        m_LocalDifficulty = newDifficulty / 1.5f;
+        switch (newDifficulty)
+        {
+            case 4:
+                m_LocalDifficulty = 1.33f;
+                break;
+            case 8:
+                m_LocalDifficulty = 1.66f;
+                break;
+            case 12:
+                m_LocalDifficulty = 2f;
+                break;
+        }
+        // if (newDifficulty < 1) return;
+        // m_LocalDifficulty = newDifficulty / 1.5f;
     }
 
     private IEnumerator DeactivateObstacle()

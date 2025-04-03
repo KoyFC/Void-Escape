@@ -231,6 +231,8 @@ public class PlayerMovementScript : MonoBehaviour
                 duration /= 3f;
             }
 
+            while (InGameManager.Instance.IsGamePaused()) yield return null; // Wait until the game is unpaused to continue moving
+
             transform.position = Vector3.Lerp(startPosition, targetPosition, elapsedTime / duration);
             elapsedTime += Time.unscaledDeltaTime;
             yield return null;
@@ -251,6 +253,8 @@ public class PlayerMovementScript : MonoBehaviour
 
         while (elapsedTime < duration)
         {
+            while (InGameManager.Instance.IsGamePaused()) yield return null; // Wait until the game is unpaused to continue rotating
+
             transform.rotation = Quaternion.Lerp(originalRotation, targetRotation, elapsedTime / duration);
             elapsedTime += Time.unscaledDeltaTime;
             yield return null;
@@ -260,6 +264,8 @@ public class PlayerMovementScript : MonoBehaviour
         elapsedTime = 0;
         while (elapsedTime < duration)
         {
+            while (InGameManager.Instance.IsGamePaused()) yield return null; // Same as before
+
             transform.rotation = Quaternion.Lerp(targetRotation, Quaternion.identity, elapsedTime / duration);
             elapsedTime += Time.unscaledDeltaTime;
             yield return null;

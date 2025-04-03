@@ -1,7 +1,5 @@
 using UnityEngine;
-using System.Collections;
 
-[RequireComponent(typeof(PlayerInputScript))]
 [RequireComponent(typeof(PlayerMovementScript))]
 [RequireComponent(typeof(PlayerHealthScript))]
 [RequireComponent(typeof(PlayerShootingScript))]

@@ -15,7 +15,6 @@ public class InGameManager : MonoBehaviour
     private float m_MaxParticleRate2 = 0f;
 
     [Header("References")]
-    [SerializeField] private InputActionAsset m_InputActions = null;
     private GameObject m_Player = null;
     private PlayerController m_PlayerController = null;
     private Animator m_CameraStateAnimator = null;
@@ -31,6 +30,7 @@ public class InGameManager : MonoBehaviour
     [Header("Game Settings")]
     [SerializeField] private float m_CinematicStateDuration = 2.5f;
     [Min(8)][SerializeField] private float m_GameStateDuration = 10f;
+    private bool m_GameStarted = false;
     public bool m_ChangingPerspective = false;
     [SerializeField] private float m_ObstacleSpawnRate = 1.5f;
 
@@ -63,18 +63,21 @@ public class InGameManager : MonoBehaviour
         m_CameraStateAnimator = GetComponent<Animator>();
 
         SpawnSpaceship();
-        ApplyPlayerComponents();
 
         m_CameraPos1Particles.gameObject.SetActive(false);
         m_CameraPos2Particles.gameObject.SetActive(false);
 
         m_MaxParticleRate1 = m_CameraPos1Particles.emission.rateOverTime.constant;
         m_MaxParticleRate2 = m_CameraPos2Particles.emission.rateOverTime.constant;
+
+        m_GameStarted = false;
     }
 
     // On start, there's a slight delay before the game starts for a cinematic where the player can't move
     private IEnumerator Start()
     {
+        ApplyPlayerComponents(); // For some reason this line can't be inside Awake
+
         InGameUIManager.Instance.DisableUIElements();
         m_PlayerController.m_PlayerMovement.m_IsMoving = true;
 
@@ -91,6 +94,7 @@ public class InGameManager : MonoBehaviour
         InGameUIManager.Instance.EnableUIElements();
         OnDifficultyChanged?.Invoke(m_Difficulty);
 
+        m_GameStarted = true;
         m_PlayerController.m_PlayerMovement.m_IsMoving = false;
 
         StartCoroutine(SpawnObstacles());
@@ -99,6 +103,7 @@ public class InGameManager : MonoBehaviour
         
         // Start the camera particles
         m_CameraPos1Particles.gameObject.SetActive(true);
+
     }
 
     private void OnEnable()
@@ -148,6 +153,9 @@ public class InGameManager : MonoBehaviour
         while (true)
         {
             yield return new WaitForSecondsRealtime(0.25f);
+
+            while (IsGamePaused()) yield return null; // We wait until the game is unpaused to add score
+
             yield return new WaitUntil(() => !m_ChangingPerspective);
             AddScore(1);
         }
@@ -171,8 +179,6 @@ public class InGameManager : MonoBehaviour
     private void ApplyPlayerComponents()
     {
         m_PlayerController = m_Player.AddComponent<PlayerController>();
-
-        m_Player.GetComponent<PlayerInput>().actions = m_InputActions;
     }
 
     private void StartGame()
@@ -218,21 +224,22 @@ public class InGameManager : MonoBehaviour
             m_TimeScaleBeforePause = Time.timeScale;
             Time.timeScale = 0f;
             m_GamePaused = true;
-            // m_PlayerController.m_PlayerMovement.m_IsMoving = false;
-            // m_PlayerController.m_PlayerShooting.m_CanFire = false;
         }
         else
         {
             Time.timeScale = m_TimeScaleBeforePause;
             m_GamePaused = false;
-            // m_PlayerController.m_PlayerMovement.m_IsMoving = true;
-            // m_PlayerController.m_PlayerShooting.m_CanFire = true;
         }
     }
 
     public bool IsGamePaused()
     {
         return m_GamePaused;
+    }
+
+    public bool HasGameStarted()
+    {
+        return m_GameStarted;
     }
     #endregion
 
@@ -276,11 +283,11 @@ public class InGameManager : MonoBehaviour
             m_ChangingPerspective = false;
             m_PlayerController.m_PlayerMovement.m_IsMoving = false;
 
-            // Increasing difficulty every other perspective change
+            // Increasing difficulty every other perspective change, up to round 15
             if (returnToOriginal && m_Difficulty < 15)
             {
                 m_MaxConfidence = (int) (m_MaxConfidence * 1.05f);
-                InGameUIManager.Instance.m_ConfidenceDepletionRate *= 1.05f;
+                InGameUIManager.Instance.m_ConfidenceDepletionRate *= 1.025f;
                 m_ObstacleSpawnRate *= 0.95f;
                 m_Difficulty++;
                 OnDifficultyChanged?.Invoke(m_Difficulty);
