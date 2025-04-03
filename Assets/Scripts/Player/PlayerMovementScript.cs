@@ -63,7 +63,7 @@ public class PlayerMovementScript : MonoBehaviour
     #region Handling Methods
     private void HandleMovement()
     {
-        if (m_IsMoving) return;
+        if (m_IsMoving || InGameManager.Instance.IsGamePaused()) return;
 
         m_PreviousIndex = m_CurrentIndex;
 

@@ -32,6 +32,8 @@ public class PlayerShootingScript : MonoBehaviour
 
     private void Update()
     {
+        if (InGameManager.Instance.IsGamePaused()) return; // We don't want the player to shoot while the game is paused
+
         m_MultiShoot = PlayerInputScript.Instance.m_Fire2Held;
         bool fire = PlayerInputScript.Instance.m_FireHeld || PlayerInputScript.Instance.m_Fire2Held;
 

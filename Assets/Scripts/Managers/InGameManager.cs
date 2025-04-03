@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 public class InGameManager : MonoBehaviour
@@ -34,6 +33,9 @@ public class InGameManager : MonoBehaviour
     [Min(8)][SerializeField] private float m_GameStateDuration = 10f;
     public bool m_ChangingPerspective = false;
     [SerializeField] private float m_ObstacleSpawnRate = 1.5f;
+
+    private bool m_GamePaused = false; // The variable needs to be referenced by player scripts
+    private float m_TimeScaleBeforePause = 1f;
 
     [HideInInspector] public bool m_IsHorizontal = true;
     public bool m_InvertedControls = false;
@@ -117,7 +119,7 @@ public class InGameManager : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSecondsRealtime(m_ObstacleSpawnRate);
+            yield return new WaitForSeconds(m_ObstacleSpawnRate);
             yield return new WaitUntil(() => !m_ChangingPerspective);
             SpawnRandomPortal();
         }
@@ -182,17 +184,6 @@ public class InGameManager : MonoBehaviour
         m_PlayerController.m_PlayerShooting.m_CanFire = true;
     }
 
-    public void EndGame()
-    {
-        StopAllCoroutines();
-
-        m_CameraStateAnimator.SetTrigger("GameOver");
-
-        PlayerInputScript.Instance.DisableInput();
-
-        GameManager.Instance.AddToLeaderboard(m_Score);
-    }
-
     private void ToggleParticles()
     {
         if (m_CameraPos1Particles.gameObject.activeSelf)
@@ -205,6 +196,43 @@ public class InGameManager : MonoBehaviour
             m_CameraPos1Particles.gameObject.SetActive(true);
             m_CameraPos2Particles.gameObject.SetActive(false);
         }
+    }
+    #endregion
+
+    #region Public Methods
+    public void EndGame()
+    {
+        StopAllCoroutines();
+
+        m_CameraStateAnimator.SetTrigger("GameOver");
+
+        PlayerInputScript.Instance.DisableInput();
+
+        GameManager.Instance.AddToLeaderboard(m_Score);
+    }
+
+    public void PauseGame(bool pause)
+    {
+        if (pause)
+        {
+            m_TimeScaleBeforePause = Time.timeScale;
+            Time.timeScale = 0f;
+            m_GamePaused = true;
+            // m_PlayerController.m_PlayerMovement.m_IsMoving = false;
+            // m_PlayerController.m_PlayerShooting.m_CanFire = false;
+        }
+        else
+        {
+            Time.timeScale = m_TimeScaleBeforePause;
+            m_GamePaused = false;
+            // m_PlayerController.m_PlayerMovement.m_IsMoving = true;
+            // m_PlayerController.m_PlayerShooting.m_CanFire = true;
+        }
+    }
+
+    public bool IsGamePaused()
+    {
+        return m_GamePaused;
     }
     #endregion
 
