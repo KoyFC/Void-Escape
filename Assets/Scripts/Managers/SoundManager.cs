@@ -278,7 +278,7 @@ public class SoundManager : MonoBehaviour
     private IEnumerator EnablePortalHitSounds()
     {
         m_PortalHit = true;
-        yield return new WaitForSecondsRealtime(0.2f);
+        yield return new WaitForSecondsRealtime(0.35f);
         m_PortalHit = false;
     }
 

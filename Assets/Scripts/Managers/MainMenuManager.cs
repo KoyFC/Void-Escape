@@ -310,19 +310,26 @@ public class MainMenuManager : MonoBehaviour
             m_InputField.text = GameManager.Instance.m_CurrentName;
             return;
         }
+
         GameManager.Instance.m_CurrentName = name;
+
+        SaveSystem.Save();
     }
 
     public void ChangeCurrentSpaceshipType(int newShipType)
     {
         GameManager.Instance.m_CurrentSpaceShip.shipType = (ShipType)newShipType;
         InstantiateSpaceship();
+
+        SaveSystem.Save();
     }
 
     public void ChangeCurrentSpaceshipColor(int newShipColor)
     {
         GameManager.Instance.m_CurrentSpaceShip.shipColor = (ShipColor)newShipColor;
         InstantiateSpaceship();
+
+        SaveSystem.Save();
     }
 
     public void SetShipModelActive(bool active)
@@ -352,6 +359,8 @@ public class MainMenuManager : MonoBehaviour
         }
 
         Application.targetFrameRate = fps;
+
+        SaveSystem.Save();
     }
 
     public void SetMotionControls(int motionControls)
@@ -365,6 +374,8 @@ public class MainMenuManager : MonoBehaviour
                 GameManager.Instance.m_MotionControls = false;
                 break;
         }
+
+        SaveSystem.Save();
     }
 
     public void SetGraphicsMode(int graphicsMode)
@@ -378,6 +389,8 @@ public class MainMenuManager : MonoBehaviour
                 GameManager.Instance.m_DynamicResolutionActive = true;
                 break;
         }
+
+        SaveSystem.Save();
     }
 
     public void ResetData(int dataToReset)
@@ -426,16 +439,14 @@ public class MainMenuManager : MonoBehaviour
             case ItemData.ItemType.Color:
                 UnlockColor(data);
                 break;
-            case ItemData.ItemType.Upgrade:
-                UnlockUpgrade(data);
-                
-                break;
             default:
                 Debug.LogWarning("Invalid item type.");
                 break;
         }
 
         CurrencyManager.Instance.RemoveCredits(data.m_Price);
+
+        SaveSystem.Save();
     }
 
     private void UnlockShip(ItemData data)
@@ -452,11 +463,6 @@ public class MainMenuManager : MonoBehaviour
 
         UpdateShipColorLocks();
         UpdateShipColorShop();
-    }
-
-    private void UnlockUpgrade(ItemData data)
-    {
-        throw new NotImplementedException();
     }
     #endregion
 }

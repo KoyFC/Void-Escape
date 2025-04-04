@@ -124,7 +124,7 @@ public class InGameManager : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(m_ObstacleSpawnRate);
+            yield return new WaitForSecondsRealtime(m_ObstacleSpawnRate);
             yield return new WaitUntil(() => !m_ChangingPerspective);
             SpawnRandomPortal();
         }
@@ -212,9 +212,11 @@ public class InGameManager : MonoBehaviour
 
         m_CameraStateAnimator.SetTrigger("GameOver");
 
+        m_Player.GetComponent<BoxCollider>().enabled = false;
         PlayerInputScript.Instance.DisableInput();
 
         GameManager.Instance.AddToLeaderboard(m_Score);
+        SaveSystem.Save();
     }
 
     public void PauseGame(bool pause)

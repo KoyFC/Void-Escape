@@ -51,10 +51,10 @@ MonoBehaviour:
     SelectColorSound: {fileID: 8300000, guid: bc6407ea66442c642ac0d86faa68e8e9, type: 3}
   m_PlayerSounds:
     FireSound: {fileID: 8300000, guid: 177fe0a47af08ca44bda474f13ceacb6, type: 3}
-    PlayerHitSound: {fileID: 8300000, guid: 3ab71ef8923eaf841bb64fd36e93c113, type: 3}
+    PlayerHitSound: {fileID: 8300000, guid: 790d9898cf0e4174ab4776118cfa66a8, type: 3}
     ShieldDestroySound: {fileID: 8300000, guid: 95f2e71dc505c2e479c6fa31e474f055, type: 3}
   m_ObstacleSounds:
     PortalHitSound: {fileID: 8300000, guid: 13da04528bd461a4d8a34829bd64aa0a, type: 3}
-    AsteroidDestroySound: {fileID: 8300000, guid: 790d9898cf0e4174ab4776118cfa66a8, type: 3}
+    AsteroidDestroySound: {fileID: 8300000, guid: 3ab71ef8923eaf841bb64fd36e93c113, type: 3}
     PowerUpCollectedSound: {fileID: 8300000, guid: dabd79db4cf37a649b4bb45df9c337f8, type: 3}
     PowerUpDestroySound: {fileID: 8300000, guid: 54a15ed1c940aae4884edd5e4dc059d8, type: 3}

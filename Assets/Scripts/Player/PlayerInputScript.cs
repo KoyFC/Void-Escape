@@ -125,6 +125,8 @@ public class PlayerInputScript : MonoBehaviour
             m_PauseButton.SetActive(false);
             m_EventSystem.SetSelectedGameObject(m_ObjectToSelect);
         }
+
+        SoundManager.Instance.PlayButtonClickSound();
     }
 
     public void DisableInput()

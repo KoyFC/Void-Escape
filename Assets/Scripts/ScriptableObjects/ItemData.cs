@@ -7,8 +7,7 @@ public class ItemData : ScriptableObject
     public enum ItemType
     {
         Ship,
-        Color,
-        Upgrade
+        Color
     }
 
     public ItemType m_ItemType;

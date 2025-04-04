@@ -43,11 +43,6 @@ public class ObstacleController : MonoBehaviour
         InGameManager.Instance.OnDifficultyChanged -= HandleDifficultyChange;
     }
 
-    private void OnDestroy()
-    {
-        SaveSystem.Save();
-    }
-
     void Update()
     {
         Quaternion rotation = Quaternion.AngleAxis(m_RotationSpeed * Time.deltaTime, m_RotationAxis);
@@ -93,6 +88,7 @@ public class ObstacleController : MonoBehaviour
                 OnAddScore?.Invoke(-m_ObstacleData.m_ScoreOnCollision);
                 Handheld.Vibrate();
                 SoundManager.Instance.PlayPlayerHitSound();
+                SoundManager.Instance.PlayAsteroidDestroySound();
             }
             else
             {
