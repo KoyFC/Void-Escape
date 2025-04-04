@@ -10,6 +10,7 @@ public class SoundManager : MonoBehaviour
     {
         public AudioClip ButtonClickSound;
         public AudioClip BuySound;
+        public AudioClip ErrorSound;
         public AudioClip SelectShipSound;
         public AudioClip SelectColorSound;
     }
@@ -191,6 +192,11 @@ public class SoundManager : MonoBehaviour
         PlaySound(SoundType.UI, m_UISounds.BuySound);
     }
 
+    public void PlayErrorSound()
+    {
+        PlaySound(SoundType.UI, m_UISounds.ErrorSound);
+    }
+
     public void PlaySelectShipSound()
     {
         // We check if the sound is already playing to prevent it from overlapping
@@ -278,7 +284,7 @@ public class SoundManager : MonoBehaviour
     private IEnumerator EnablePortalHitSounds()
     {
         m_PortalHit = true;
-        yield return new WaitForSecondsRealtime(0.35f);
+        yield return new WaitForSecondsRealtime(0.4f);
         m_PortalHit = false;
     }
 

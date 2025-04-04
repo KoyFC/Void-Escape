@@ -20,6 +20,6 @@ MonoBehaviour:
   m_ScoreOnCollision: 40
   m_PowerUpType: 0
   m_MinSpeed: 35
-  m_MaxSpeed: 65
+  m_MaxSpeed: 50
   m_MinRotationSpeed: 50
   m_MaxRotationSpeed: 180

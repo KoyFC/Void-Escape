@@ -215,24 +215,38 @@ public class InGameManager : MonoBehaviour
 
         m_Player.GetComponent<BoxCollider>().enabled = false;
         PlayerInputScript.Instance.DisableInput();
+        m_CameraPos1Particles.Stop();
+        m_CameraPos2Particles.Stop();
 
         GameManager.Instance.AddToLeaderboard(m_Score);
+
+        int creditsToAdd = m_Score / 10; // 10% of the score is added to the credits
+        if (creditsToAdd < 0) creditsToAdd = 0;
+        CurrencyManager.Instance.AddCredits(creditsToAdd);
+
         SaveSystem.Save();
     }
 
     public void PauseGame(bool pause)
     {
-        if (pause)
+        if (pause) // Activate pause
         {
             m_TimeScaleBeforePause = Time.timeScale;
             Time.timeScale = 0f;
             m_GamePaused = true;
+
+            InGameUIManager.Instance.UpdateQuitScoreText();
         }
-        else
+        else // Deactivate pause
         {
             Time.timeScale = m_TimeScaleBeforePause;
             m_GamePaused = false;
         }
+    }
+
+    public int GetScore()
+    {
+        return m_Score;
     }
 
     public bool IsGamePaused()

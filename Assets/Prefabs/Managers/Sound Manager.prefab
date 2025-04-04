@@ -47,6 +47,7 @@ MonoBehaviour:
   m_UISounds:
     ButtonClickSound: {fileID: 8300000, guid: cc3cc6b6c35133c419d3369cd0201d39, type: 3}
     BuySound: {fileID: 8300000, guid: 6be13e5d87c14c7478c5bdb7db44e556, type: 3}
+    ErrorSound: {fileID: 8300000, guid: 6270b1d869631314792ee70afd3dcf69, type: 3}
     SelectShipSound: {fileID: 8300000, guid: 28b2336dcab7053458e9ffa9b8c59367, type: 3}
     SelectColorSound: {fileID: 8300000, guid: bc6407ea66442c642ac0d86faa68e8e9, type: 3}
   m_PlayerSounds:

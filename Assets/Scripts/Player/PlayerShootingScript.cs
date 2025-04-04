@@ -4,7 +4,7 @@ using CandyCoded.HapticFeedback;
 
 public class PlayerShootingScript : MonoBehaviour
 {
-    [SerializeField] private float m_DefaultFireRate = 0.325f;
+    [SerializeField] private float m_DefaultFireRate = 0.31f;
     internal float m_UnmodifiedCurrentFireRate = 0.5f;
     internal float m_CurrentFireRate = 0.5f;
     internal bool m_CanFire = false;

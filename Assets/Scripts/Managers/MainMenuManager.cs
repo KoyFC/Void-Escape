@@ -428,6 +428,7 @@ public class MainMenuManager : MonoBehaviour
         if (CurrencyManager.Instance.Credits < data.m_Price)
         {
             Debug.LogWarning("Not enough credits to unlock this item.");
+            SoundManager.Instance.PlayErrorSound();
             return;
         }
         
@@ -445,6 +446,7 @@ public class MainMenuManager : MonoBehaviour
         }
 
         CurrencyManager.Instance.RemoveCredits(data.m_Price);
+        SoundManager.Instance.PlayBuySound();
 
         SaveSystem.Save();
     }

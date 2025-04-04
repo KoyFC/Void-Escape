@@ -3,21 +3,28 @@ using UnityEngine.UI;
 using System.Collections;
 using TMPro;
 using System;
+using UnityEngine.EventSystems;
 
 public class InGameUIManager : MonoBehaviour
 {
     #region Variables
     public static InGameUIManager Instance = null;
 
+    [Header("Event System")]
+    [SerializeField] private EventSystem m_EventSystem = null;
+
     [Header("UI Elements")]
     [SerializeField] private GameObject m_BaseCanvas = null;
     [SerializeField] private GameObject m_MotionCanvas = null;
     [SerializeField] private GameObject m_NoMotionCanvas = null;
     [SerializeField] private GameObject m_GameOverScreen = null;
+    [SerializeField] private GameObject m_GameOverHomeButton = null;
 
     [Header("Game Stats")]
     [SerializeField] private TextMeshProUGUI m_ScoreText = null;
     [SerializeField] private TextMeshProUGUI m_RoundText = null;
+    [SerializeField] private TextMeshProUGUI m_QuitScoreText = null;
+    [SerializeField] private TextMeshProUGUI m_GameOverScoreText = null;
 
     [Header("Arrows")]
     private Image m_LeftArrow = null;
@@ -151,6 +158,46 @@ public class InGameUIManager : MonoBehaviour
         m_ScoreText.text = "Score: " + newScore;
     }
 
+    public void UpdateQuitScoreText()
+    {
+        int credits = InGameManager.Instance.GetScore() / 10;
+
+        if (credits < 0) credits = 0;
+
+        switch (credits)
+        {
+            case 0:
+                m_QuitScoreText.text = "If you quit now, you will get no credits.";
+                break;
+            case 1:
+                m_QuitScoreText.text = "If you quit now, you will get 1 credit.";
+                break;
+            default:
+                m_QuitScoreText.text = "If you quit now, you will get " + credits + " credits.";
+                break;
+        }
+    }
+
+    private void UpdateGameOverScoreText()
+    {
+        int credits = InGameManager.Instance.GetScore() / 10;
+
+        if (credits < 0) credits = 0;
+
+        switch (credits)
+        {
+            case 0:
+                m_GameOverScoreText.text = "You got no credits lol.";
+                break;
+            case 1:
+                m_GameOverScoreText.text = "You got a single credit :)";
+                break;
+            default:
+                m_GameOverScoreText.text = "You got " + credits + " credits.";
+                break;
+        }
+    }
+
     private void UpdateRoundText(int round)
     {
         m_RoundText.text = "Round " + round;
@@ -244,7 +291,11 @@ public class InGameUIManager : MonoBehaviour
         m_BaseCanvas.SetActive(false);
 
         yield return new WaitForSeconds(2f);
+
         m_GameOverScreen.SetActive(true);
+        UpdateGameOverScoreText();
+
+        m_EventSystem.SetSelectedGameObject(m_GameOverHomeButton);
     }
     #endregion
 
