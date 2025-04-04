@@ -126,6 +126,7 @@ public class InGameManager : MonoBehaviour
         {
             yield return new WaitForSecondsRealtime(m_ObstacleSpawnRate);
             yield return new WaitUntil(() => !m_ChangingPerspective);
+            yield return new WaitUntil(() => !IsGamePaused());
             SpawnRandomPortal();
         }
     }

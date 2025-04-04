@@ -77,6 +77,8 @@ public class PlayerItemController : MonoBehaviour
         float elapsedTime = 0f;
         while (elapsedTime < duration)
         {
+            while (InGameManager.Instance.IsGamePaused()) yield return null; // Wait until the game is unpaused
+
             elapsedTime += Time.unscaledDeltaTime;
             OnNoCooldwnTimeChanged?.Invoke(duration - elapsedTime);
             yield return null;
@@ -101,6 +103,7 @@ public class PlayerItemController : MonoBehaviour
         float elapsedTime = 0f;
         while (elapsedTime < duration)
         {
+            // This one doesn't need to check for the game paused since it uses normal deltaTime instead of unscaledDeltaTime
             elapsedTime += Time.deltaTime;
             OnShieldTimeChanged?.Invoke(duration - elapsedTime);
             yield return null;
@@ -116,6 +119,8 @@ public class PlayerItemController : MonoBehaviour
         float elapsedTime = 0f;
         while (elapsedTime < duration)
         {
+            while (InGameManager.Instance.IsGamePaused()) yield return null; // THIS ONE ESPECIALLY CAN BREAK THE PAUSE MENU
+
             elapsedTime += Time.unscaledDeltaTime;
             OnSlowMoTimeChanged?.Invoke(duration - elapsedTime);
             yield return null;
@@ -125,6 +130,7 @@ public class PlayerItemController : MonoBehaviour
     }
 
     // Coroutine that doesn't need events since it has no associated UI element
+    // It also doesn't need to check for the game paused for the same reason as the SlowMo coroutine
     private IEnumerator ScoreMultiplier(float duration)
     {
         InGameManager.Instance.m_ScoreMultiplier *= 2;
