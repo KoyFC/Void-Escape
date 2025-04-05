@@ -65,8 +65,8 @@
                 },
                 {
                     "name": "",
-                    "id": "5a0066b7-9d17-4b27-9fcb-904876b3bdc6",
-                    "path": "<Gamepad>/buttonSouth",
+                    "id": "a59e2fac-b6b7-42fc-affe-7768e46563c3",
+                    "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -153,8 +153,8 @@
                 },
                 {
                     "name": "",
-                    "id": "b876e25c-8729-4630-a83d-a58861b555f8",
-                    "path": "<Gamepad>/buttonEast",
+                    "id": "38e4ccfc-25ce-4a5d-a07a-e91706fd6581",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -307,6 +307,17 @@
                 },
                 {
                     "name": "",
+                    "id": "f4daadf6-ed31-402a-837b-14e85971b88d",
+                    "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Next",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "1534dc16-a6aa-499d-9c3a-22b47347b52a",
                     "path": "<Keyboard>/a",
                     "interactions": "",
@@ -386,6 +397,17 @@
                     "name": "",
                     "id": "fe8c2aea-291b-4e86-a0fd-eea1ca0c4ddd",
                     "path": "<Gamepad>/leftStick/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Previous",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b9b4224e-7076-426c-94ea-bb86c9dacd2a",
+                    "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
