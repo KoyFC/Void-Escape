@@ -17,6 +17,8 @@ public class InGameUIManager : MonoBehaviour
     [SerializeField] private GameObject m_BaseCanvas = null;
     [SerializeField] private GameObject m_MotionCanvas = null;
     [SerializeField] private GameObject m_NoMotionCanvas = null;
+    [SerializeField] private GameObject m_EscapeCanvas = null;
+    [SerializeField] private GameObject m_EscapeButton = null;
     [SerializeField] private GameObject m_GameOverScreen = null;
     [SerializeField] private GameObject m_GameOverHomeButton = null;
 
@@ -25,7 +27,7 @@ public class InGameUIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI m_RoundText = null;
     [SerializeField] private TextMeshProUGUI m_QuitScoreText = null;
     [SerializeField] private TextMeshProUGUI m_GameOverScoreText = null;
-
+ 
     [Header("Arrows")]
     private Image m_LeftArrow = null;
     private Image m_RightArrow = null;
@@ -285,6 +287,14 @@ public class InGameUIManager : MonoBehaviour
         m_NoMotionCanvas.SetActive(false);
     }
 
+    public void EnableEscapeCanvas()
+    {
+        DisableUIElements();
+
+        m_EscapeCanvas.SetActive(true);
+        m_EventSystem.SetSelectedGameObject(m_EscapeButton);
+    }
+    
     public IEnumerator EnableGameOverScreen()
     {
         DisableUIElements();
@@ -344,6 +354,11 @@ public class InGameUIManager : MonoBehaviour
     public float GetNormalizedConfidence()
     {
         return m_ConfidenceSlider.value / m_ConfidenceSlider.maxValue;
+    }
+
+    public bool IsEscapeCanvasActive()
+    {
+        return m_EscapeCanvas.activeInHierarchy;
     }
     #endregion
 }

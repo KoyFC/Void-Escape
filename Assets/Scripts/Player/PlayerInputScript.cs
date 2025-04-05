@@ -106,7 +106,8 @@ public class PlayerInputScript : MonoBehaviour
 
     private void CheckForPause()
     {
-        if (!m_PausePressed || !InGameManager.Instance.HasGameStarted()) return;
+        // We don't want to pause the gameif the game has not started yet or if the escape menu is active
+        if (!m_PausePressed || !InGameManager.Instance.HasGameStarted() || InGameUIManager.Instance.IsEscapeCanvasActive()) return;
         
         if (InGameManager.Instance.IsGamePaused()) // Unpause
         {

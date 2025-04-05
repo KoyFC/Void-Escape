@@ -309,6 +309,12 @@ public class InGameManager : MonoBehaviour
                 m_Difficulty++;
                 OnDifficultyChanged?.Invoke(m_Difficulty);
                 Debug.Log("Increased difficulty");
+
+                if (m_Difficulty == 15) // On round 15, we want to give the player the chance to escape
+                {
+                    PauseGame(true);
+                    InGameUIManager.Instance.EnableEscapeCanvas();
+                }
             }
 
             returnToOriginal = !returnToOriginal;
