@@ -164,7 +164,18 @@ public class MainMenuManager : MonoBehaviour
 
     private void UpdateMotionControlsDropdown()
     {
-        m_MotionControlsDropdown.value = GameManager.Instance.m_MotionControls ? 0 : 1;
+        if (GameManager.Instance.m_MotionControls && !GameManager.Instance.m_TouchControls) // Gyro
+        {
+            m_MotionControlsDropdown.value = 0;
+        }
+        else if (!GameManager.Instance.m_MotionControls && GameManager.Instance.m_TouchControls) // Touch
+        {
+            m_MotionControlsDropdown.value = 1;
+        }
+        else
+        {
+            m_MotionControlsDropdown.value = 2;
+        }
     }
 
     private void UpdateDynamicResolutionDropdown()
@@ -367,11 +378,17 @@ public class MainMenuManager : MonoBehaviour
     {
         switch (motionControls)
         {
-            case 0:
+            case 0: // Gyro
                 GameManager.Instance.m_MotionControls = true;
+                GameManager.Instance.m_TouchControls = false;
                 break;
-            case 1:
+            case 1: // Touch
                 GameManager.Instance.m_MotionControls = false;
+                GameManager.Instance.m_TouchControls = true;
+                break;
+            case 2: // No gyro, no touch buttons (controller or keyboard)
+                GameManager.Instance.m_MotionControls = false;
+                GameManager.Instance.m_TouchControls = false;
                 break;
         }
 

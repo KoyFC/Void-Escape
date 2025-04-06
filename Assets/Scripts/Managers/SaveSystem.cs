@@ -227,6 +227,7 @@ public struct SettingsSaveData
 {
     public int targetFPS;
     public bool motionControls;
+    public bool touchControls;
     public bool dynamicResolution;
 }
 #endregion

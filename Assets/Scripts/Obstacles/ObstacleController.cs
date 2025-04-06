@@ -32,6 +32,7 @@ public class ObstacleController : MonoBehaviour
     {
         transform.localScale = m_Scale;
         m_MaterialColor = GetComponent<Renderer>().material.color;
+        m_MaterialColor.a = 1f;
 
         m_AsteroidParticles = ObstaclePoolManager.Instance.GetAsteroidParticles();
         m_ItemCollectedParticles = ObstaclePoolManager.Instance.GetItemCollectedParticles();
