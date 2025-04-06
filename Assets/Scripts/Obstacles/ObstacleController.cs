@@ -1,7 +1,9 @@
 using UnityEngine;
 using System;
 using System.Collections;
+#if UNITY_ANDROID || UNITY_IOS
 using CandyCoded.HapticFeedback;
+#endif
 
 public class ObstacleController : MonoBehaviour
 {
@@ -116,7 +118,9 @@ public class ObstacleController : MonoBehaviour
                 OnAsteroidDestroyed?.Invoke(-m_ObstacleData.m_LostConfidenceOnCollision);
                 OnAddScore?.Invoke(-m_ObstacleData.m_ScoreOnCollision);
 
+                #if UNITY_ANDROID || UNITY_IOS
                 Handheld.Vibrate();
+                #endif
 
                 SoundManager.Instance.PlayPlayerHitSound();
                 SoundManager.Instance.PlayAsteroidDestroySound();
@@ -127,7 +131,9 @@ public class ObstacleController : MonoBehaviour
 
                 OnItemCollected?.Invoke(m_ObstacleData.m_PowerUpType);
 
+                #if UNITY_ANDROID || UNITY_IOS
                 HapticFeedback.MediumFeedback();
+                #endif
 
                 SoundManager.Instance.PlayPowerUpCollectedSound();
             }
@@ -163,7 +169,10 @@ public class ObstacleController : MonoBehaviour
                 OnAddScore?.Invoke(m_ObstacleData.m_ScoreOnDestroy);
 
                 SoundManager.Instance.PlayAsteroidDestroySound();
+
+                #if UNITY_ANDROID || UNITY_IOS
                 HapticFeedback.LightFeedback();
+                #endif
             }
         }
     }

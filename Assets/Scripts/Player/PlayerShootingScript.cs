@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
+#if UNITY_ANDROID || UNITY_IOS
 using CandyCoded.HapticFeedback;
+#endif
 
 public class PlayerShootingScript : MonoBehaviour
 {
@@ -86,7 +88,10 @@ public class PlayerShootingScript : MonoBehaviour
         bullet.transform.position = m_FirePoint.position;
         bullet.transform.rotation = Quaternion.Euler(90, 0, 0);
 
+        #if UNITY_ANDROID || UNITY_IOS
         HapticFeedback.LightFeedback();
+        #endif
+
         SoundManager.Instance.PlayFireSound();
 
         if (m_MultiShoot)
@@ -107,12 +112,18 @@ public class PlayerShootingScript : MonoBehaviour
             GameObject bullet1 = ProjectilePoolManager.Instance.GetProjectile();
             bullet1.transform.position = m_FirePoint.position;
             bullet1.transform.rotation = Quaternion.Euler(90 - xRotationDiff, 0, -zRotation);
+
+            #if UNITY_ANDROID || UNITY_IOS
             HapticFeedback.LightFeedback();
+            #endif
 
             GameObject bullet2 = ProjectilePoolManager.Instance.GetProjectile();
             bullet2.transform.position = m_FirePoint.position;
             bullet2.transform.rotation = Quaternion.Euler(90 + xRotationDiff, 0, zRotation);
+
+            #if UNITY_ANDROID || UNITY_IOS
             HapticFeedback.LightFeedback();
+            #endif
         }
     }
 }
