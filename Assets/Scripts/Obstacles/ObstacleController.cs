@@ -5,6 +5,7 @@ using CandyCoded.HapticFeedback;
 
 public class ObstacleController : MonoBehaviour
 {
+    #region Variables
     [SerializeField] private ObstacleData m_ObstacleData;
     [SerializeField] private Vector3 m_Scale = Vector3.one;
     private float m_LocalDifficulty = 1;
@@ -12,19 +13,35 @@ public class ObstacleController : MonoBehaviour
     public static event Action<float> OnAsteroidDestroyed; // Event that gives or takes confidence
     public static event Action<PowerUpType> OnItemCollected; // Event that gives the player the ability to use an item
     public static event Action<int> OnAddScore;
+    
+    [Header("Movement")]
+    private float m_Speed = 0f;
+    private float m_RotationSpeed = 0f;
+    private Vector3 m_RotationAxis = Vector3.zero;
 
-    private float m_Speed;
+    [Header("Particles")]
+    private Color m_MaterialColor = Color.white;
+    private ParticleSystem m_AsteroidParticles = null;
+    private ParticleSystem m_ItemCollectedParticles = null;
+    private ParticleSystem m_ItemDestroyedParticles = null;
+    private ParticleSystem m_ShieldParticles = null;
+    #endregion
 
-    private float m_RotationSpeed;
-    private Vector3 m_RotationAxis;
-
+    #region Main Methods
     private void Start()
     {
         transform.localScale = m_Scale;
+        m_MaterialColor = GetComponent<Renderer>().material.color;
+
+        m_AsteroidParticles = ObstaclePoolManager.Instance.GetAsteroidParticles();
+        m_ItemCollectedParticles = ObstaclePoolManager.Instance.GetItemCollectedParticles();
+        m_ItemDestroyedParticles = ObstaclePoolManager.Instance.GetItemDestroyedParticles();
+        m_ShieldParticles = ObstaclePoolManager.Instance.GetShieldParticles();
     }
 
     private void OnEnable()
     {
+        // We determine the speed and rotation axis of the obstacle based on the difficulty level
         InGameManager.Instance.OnDifficultyChanged += HandleDifficultyChange;
 
         m_RotationAxis = new Vector3(
@@ -50,7 +67,9 @@ public class ObstacleController : MonoBehaviour
 
         transform.position += -Vector3.forward * m_Speed * Time.deltaTime;
     }
-
+    #endregion
+    
+    #region Helper Methods
     private void HandleDifficultyChange(int newDifficulty)
     {
         switch (newDifficulty)
@@ -65,8 +84,6 @@ public class ObstacleController : MonoBehaviour
                 m_LocalDifficulty = 2f;
                 break;
         }
-        // if (newDifficulty < 1) return;
-        // m_LocalDifficulty = newDifficulty / 1.5f;
     }
 
     private IEnumerator DeactivateObstacle()
@@ -74,7 +91,9 @@ public class ObstacleController : MonoBehaviour
         yield return new WaitForSeconds(m_ObstacleData.m_LifeTime);
         ObstaclePoolManager.Instance.ReturnToPool(gameObject);
     }
+    #endregion
 
+    #region Collision Methods
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Player"))
@@ -84,16 +103,24 @@ public class ObstacleController : MonoBehaviour
 
             if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
             {
+                PlayAsteroidParticles();
+
                 OnAsteroidDestroyed?.Invoke(-m_ObstacleData.m_LostConfidenceOnCollision);
                 OnAddScore?.Invoke(-m_ObstacleData.m_ScoreOnCollision);
+
                 Handheld.Vibrate();
+
                 SoundManager.Instance.PlayPlayerHitSound();
                 SoundManager.Instance.PlayAsteroidDestroySound();
             }
             else
             {
+                PlayItemCollectedParticles(collision.transform.position);
+
                 OnItemCollected?.Invoke(m_ObstacleData.m_PowerUpType);
+
                 HapticFeedback.MediumFeedback();
+
                 SoundManager.Instance.PlayPowerUpCollectedSound();
             }
         }
@@ -104,12 +131,15 @@ public class ObstacleController : MonoBehaviour
 
             if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
             {
+                PlayAsteroidParticles();
                 OnAsteroidDestroyed?.Invoke(m_ObstacleData.m_GainedConfidenceOnDestroy);
                 OnAddScore?.Invoke(m_ObstacleData.m_ScoreOnDestroy);
+
                 SoundManager.Instance.PlayAsteroidDestroySound();
             }
             else
             {
+                PlayItemDestroyedParticles();
                 SoundManager.Instance.PlayPowerUpDestroySound();
             }
         }
@@ -117,6 +147,7 @@ public class ObstacleController : MonoBehaviour
         {
             if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
             {
+                PlayShieldParticles();
                 StopAllCoroutines();
                 ObstaclePoolManager.Instance.ReturnToPool(gameObject);
 
@@ -128,4 +159,31 @@ public class ObstacleController : MonoBehaviour
             }
         }
     }
+
+    private void PlayAsteroidParticles()
+    {
+        m_AsteroidParticles.transform.position = transform.position;
+        m_AsteroidParticles.Play();
+    }
+
+    private void PlayItemCollectedParticles(Vector3 position)
+    {
+        m_ItemCollectedParticles.transform.position = position;
+        var mainModule = m_ItemCollectedParticles.main;
+        mainModule.startColor = m_MaterialColor;
+        m_ItemCollectedParticles.Play();
+    }
+
+    private void PlayItemDestroyedParticles()
+    {
+        m_ItemDestroyedParticles.transform.position = transform.position;
+        m_ItemDestroyedParticles.Play();
+    }
+
+    private void PlayShieldParticles()
+    {
+        m_ShieldParticles.transform.position = transform.position;
+        m_ShieldParticles.Play();
+    }
+    #endregion
 }

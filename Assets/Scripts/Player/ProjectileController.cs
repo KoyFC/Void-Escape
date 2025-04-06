@@ -24,11 +24,10 @@ public class ProjectileController : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        bool collidedWithObstacle = collision.gameObject.CompareTag("Asteroid") || collision.gameObject.CompareTag("Item");
-
-        if (collidedWithObstacle)
+        if (collision.gameObject.CompareTag("Asteroid") || collision.gameObject.CompareTag("Item"))
         {
             StopAllCoroutines();
+
             ProjectilePoolManager.Instance.ReturnToPool(gameObject);
         }
     }

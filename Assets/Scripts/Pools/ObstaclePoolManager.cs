@@ -23,6 +23,13 @@ public class ObstaclePoolManager : MonoBehaviour
     [SerializeField] private Transform m_ItemParent = null;
     public List<GameObject> m_ItemPrefabs = null;
     private List<GameObject> m_ItemPool = new List<GameObject>();
+
+    [Header("Particles")]
+    [SerializeField] private Transform m_ParticleParent = null;
+    [Space, SerializeField] private ParticleSystem m_AsteroidParticles = null;
+    [SerializeField] private ParticleSystem m_ItemCollectedParticles = null;
+    [SerializeField] private ParticleSystem m_ItemDestroyedParticles = null;
+    [SerializeField] private ParticleSystem m_ShieldParticles = null;
     #endregion
 
     #region Main Methods
@@ -172,7 +179,9 @@ public class ObstaclePoolManager : MonoBehaviour
             m_PortalPool[i].SetActive(false);
         }
     }
+    #endregion
 
+    #region Helper Methods
     public void MoveOutOfTheWay(bool isHorizontal)
     {
         foreach (GameObject asteroid in m_AsteroidPool)
@@ -212,6 +221,36 @@ public class ObstaclePoolManager : MonoBehaviour
 
             yield return null;
         }
+    }
+    #endregion
+
+    #region Public Particle Methods
+    public ParticleSystem GetAsteroidParticles()
+    {
+        ParticleSystem particles = Instantiate(m_AsteroidParticles, m_ParticleParent);
+        particles.gameObject.SetActive(true);
+        return particles;
+    }
+
+    public ParticleSystem GetItemCollectedParticles()
+    {
+        ParticleSystem particles = Instantiate(m_ItemCollectedParticles, m_ParticleParent);
+        particles.gameObject.SetActive(true);
+        return particles;
+    }
+
+    public ParticleSystem GetItemDestroyedParticles()
+    {
+        ParticleSystem particles = Instantiate(m_ItemDestroyedParticles, m_ParticleParent);
+        particles.gameObject.SetActive(true);
+        return particles;
+    }
+    
+    public ParticleSystem GetShieldParticles()
+    {
+        ParticleSystem particles = Instantiate(m_ShieldParticles, m_ParticleParent);
+        particles.gameObject.SetActive(true);
+        return particles;
     }
     #endregion
 }

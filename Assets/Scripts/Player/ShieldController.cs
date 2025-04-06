@@ -11,14 +11,10 @@ public class ShieldController : MonoBehaviour
 
     [SerializeField] private ShieldAttributes[] m_ShieldConfigurations;
 
-    private Transform m_PlayerTransform;
     private ShipType m_CurrentShipType;
 
     void Awake()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-
-        m_PlayerTransform = player.transform;
         m_CurrentShipType = GameManager.Instance.m_CurrentSpaceShip.shipType;
 
         AdjustShieldScale();
