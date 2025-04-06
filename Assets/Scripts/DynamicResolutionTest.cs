@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Script adapted from https://github.com/Unity-Technologies/DynamicResolutionSample (this is a simpler script, but may not have all the functionality)
 public class DynamicResolutionTest : MonoBehaviour
 {
     public static DynamicResolutionTest Instance = null;
@@ -19,10 +20,10 @@ public class DynamicResolutionTest : MonoBehaviour
     float m_WidthScale = 1.0f;
     float m_HeightScale = 1.0f;
 
-    // Variables for dynamic resolution algorithm that persist across frames
+    // Variables for dynamic resolution algorithm
     uint m_FrameCount = 0;
     const uint kNumFrameTimings = 2;
-    const uint kFrameInterval = 15; // Frame interval for dynamic resolution
+    const uint kFrameInterval = 15; // Frame interval for updating the dynamic resolution
 
     double m_GpuFrameTime;
     double m_CpuFrameTime;
@@ -44,9 +45,9 @@ public class DynamicResolutionTest : MonoBehaviour
 
     void Start()
     {
-        if (!GameManager.Instance.m_DynamicResolutionActive) Destroy(this);
+        if (!GameManager.Instance.m_DynamicResolutionActive) Destroy(this); // We don't want to use this script if the dynamic resolution setting is not active
 
-        SetResolution(m_Width, m_Height, m_FullScreen);
+        SetResolution(m_Width, m_Height, m_FullScreen); // We set the initial resolution of the game to the current screen resolution
     }
 
     void FixedUpdate()

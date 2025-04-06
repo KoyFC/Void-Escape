@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     public List<bool> m_UnlockedColors = new();
     public SpaceshipAttributes m_CurrentSpaceShip; // Holds the current spaceship attributes in order to instantiate it in the scene and save them
 
-    [HideInInspector] public bool m_MotionControls = true;
+    [HideInInspector] public bool m_MotionControls = true; 
     [HideInInspector] public bool m_TouchControls = false;
     [HideInInspector] public bool m_DynamicResolutionActive = false;
     #endregion
@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     #region Main Methods
     private void Awake()
     {
+        // If we are on android, we want to set the screen orientation to landscape mode, but the user can choose if they want it left or right.
 #if UNITY_ANDROID
         Screen.autorotateToLandscapeLeft = true;
         Screen.autorotateToLandscapeRight = true;
@@ -45,11 +46,14 @@ public class GameManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
+            // Load the game data when the game starts
+            // This is the first time the game is loaded, so we want to initialize the default values.
             m_CurrentName = "CoolShip";
             InitializeDefaultShipTypes();
             InitializeDefaultColors();
             InitializeDefaultShip();
 
+            // Load the game data from the save files. If the files don't exist, the values will be the default ones initialized before.
             SaveSystem.Load();
         }
         else
@@ -65,6 +69,7 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Save and Load
+    // This method is called by the SaveSystem script to save the data to the corresponding structs.
     public void Save(ref PlayerSaveData playerData, ref LeaderboardSaveData leaderboardData, ref SettingsSaveData settingsData)
     {
         playerData.currentName = m_CurrentName;
@@ -81,6 +86,7 @@ public class GameManager : MonoBehaviour
         settingsData.dynamicResolution = m_DynamicResolutionActive;
     }
 
+    // Method overloading WAHOO! These methods are called by the SaveSystem script.
     public void Load(PlayerSaveData playerData)
     {
         m_CurrentName = playerData.currentName;
@@ -144,6 +150,7 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Public Methods
+    // This method is called to add a new player to the leaderboard when a game ends.
     public void AddToLeaderboard(int score)
     {
         PlayerScore newPlayer;
@@ -153,6 +160,7 @@ public class GameManager : MonoBehaviour
         m_Leaderboard.Add(newPlayer);
     }
 
+    // These methods are called by the MainMenuManager, which are in turn called by buttons to unlock ships and colors.
     public void UnlockShipType(int shipType)
     {
         if (shipType >= 0 && shipType < m_UnlockedShips.Count)
@@ -169,6 +177,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // This method is called by the MainMenuManager to reset the data.
     public void ResetData(int dataToReset)
     {
         SaveSystem.DeleteFile(dataToReset);

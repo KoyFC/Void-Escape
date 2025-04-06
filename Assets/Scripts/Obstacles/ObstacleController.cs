@@ -32,6 +32,7 @@ public class ObstacleController : MonoBehaviour
     {
         transform.localScale = m_Scale;
 
+        // We don't want to get some particles if the obstacle won't use them
         if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
         {
             m_AsteroidParticles = ObstaclePoolManager.Instance.GetAsteroidParticles();

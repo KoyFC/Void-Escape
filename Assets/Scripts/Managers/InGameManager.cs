@@ -60,17 +60,18 @@ public class InGameManager : MonoBehaviour
             Destroy(this);
         }
 
-        m_CameraStateAnimator = GetComponent<Animator>();
+        m_CameraStateAnimator = GetComponent<Animator>(); // We want to get the animator component from the Cinemachine camera to handle the initial cinematic.
 
         SpawnSpaceship();
 
+        // We disable the particles at the start of the game and set the max particle rate to their current rate
         m_CameraPos1Particles.gameObject.SetActive(false);
         m_CameraPos2Particles.gameObject.SetActive(false);
 
         m_MaxParticleRate1 = m_CameraPos1Particles.emission.rateOverTime.constant;
         m_MaxParticleRate2 = m_CameraPos2Particles.emission.rateOverTime.constant;
 
-        m_GameStarted = false;
+        m_GameStarted = false; // We set this to false since we don't want the player to be able to pause the game before it starts
     }
 
     // On start, there's a slight delay before the game starts for a cinematic where the player can't move
@@ -79,7 +80,7 @@ public class InGameManager : MonoBehaviour
         ApplyPlayerComponents(); // For some reason this line can't be inside Awake
 
         InGameUIManager.Instance.DisableUIElements();
-        m_PlayerController.m_PlayerMovement.m_IsMoving = true;
+        m_PlayerController.m_PlayerMovement.m_IsMoving = true; // This is to prevent the player from moving during the cinematic
 
         yield return new WaitForSeconds(m_CinematicStateDuration);
 
@@ -87,7 +88,7 @@ public class InGameManager : MonoBehaviour
 
         yield return new WaitForSeconds(m_CinematicStateDuration + 1f);
 
-        StartGame();
+        StartGame(); // Basically setting the initial parameters for the game
 
         yield return new WaitForSeconds(0.9f);
 
@@ -95,13 +96,13 @@ public class InGameManager : MonoBehaviour
         OnDifficultyChanged?.Invoke(m_Difficulty);
 
         m_GameStarted = true;
-        m_PlayerController.m_PlayerMovement.m_IsMoving = false;
+        m_PlayerController.m_PlayerMovement.m_IsMoving = false; // The player can now move
 
         StartCoroutine(SpawnObstacles());
         StartCoroutine(AddScoreRepeatedly());
         StartCoroutine(HandleParticleSpawn());
         
-        // Start the camera particles
+        // We start the speed particles at the beginning of the game
         m_CameraPos1Particles.gameObject.SetActive(true);
 
     }
@@ -122,6 +123,8 @@ public class InGameManager : MonoBehaviour
     #region Obstacle Methods
     private IEnumerator SpawnObstacles()
     {
+        // We don't want to spawn obstacles while the game is paused or while the player is changing perspective. 
+        // Not checking for the game pause results in a specially funny situation since we use unscaled time (realtime).
         while (true)
         {
             yield return new WaitForSecondsRealtime(m_ObstacleSpawnRate);
@@ -135,7 +138,7 @@ public class InGameManager : MonoBehaviour
     {
         if (m_ChangingPerspective) return;
 
-        Transform spawnPoint = null;
+        Transform spawnPoint;
         if (m_IsHorizontal)
         {
             spawnPoint = PointManager.Instance.GetRandomHorizontalPoint();
@@ -155,9 +158,9 @@ public class InGameManager : MonoBehaviour
         {
             yield return new WaitForSecondsRealtime(0.25f);
 
-            while (IsGamePaused()) yield return null; // We wait until the game is unpaused to add score
+            yield return new WaitUntil(() => !IsGamePaused()); // We wait until the game is unpaused to add score
+            yield return new WaitUntil(() => !m_ChangingPerspective); // We also wait until the perspective shift ends
 
-            yield return new WaitUntil(() => !m_ChangingPerspective);
             AddScore(1);
         }
     }
@@ -165,7 +168,7 @@ public class InGameManager : MonoBehaviour
     private void AddScore(int score)
     {
         m_Score += score * m_ScoreMultiplier;
-        OnScoreChanged?.Invoke(m_Score);
+        OnScoreChanged?.Invoke(m_Score); // We need to notify the UI to update the score, although admitedly I could just have used a public method but whatever
     }
     #endregion
 
@@ -191,6 +194,7 @@ public class InGameManager : MonoBehaviour
         m_PlayerController.m_PlayerShooting.m_CanFire = true;
     }
 
+    // This method is called when the player changes perspective. It is used to toggle the particles on and off based on the current perspective.
     private void ToggleParticles()
     {
         if (m_CameraPos1Particles.gameObject.activeSelf)
@@ -207,6 +211,8 @@ public class InGameManager : MonoBehaviour
     #endregion
 
     #region Public Methods
+    // This method is called when the player dies or when the game ends. It stops all coroutines and disables the player input.
+    // It also adds the score to the leaderboard and adds credits to the player based on the score.
     public void EndGame()
     {
         StopAllCoroutines();
@@ -261,6 +267,9 @@ public class InGameManager : MonoBehaviour
     #endregion
 
     #region Coroutines
+    // We get to the good part :)
+    // This method is called when the player changes perspective. It is used to change the perspective of the camera and the player.
+    // It also moves the obstacles out of the way and makes the player unable to shoot or move.
     private IEnumerator ChangePerspective()
     {
         bool returnToOriginal = false; // Used to determine if the arrows should rotate back to their original position
@@ -268,7 +277,7 @@ public class InGameManager : MonoBehaviour
 
         while (true)
         {
-            yield return new WaitForSeconds(m_GameStateDuration - 4f);
+            yield return new WaitForSeconds(m_GameStateDuration - 4f); // We subtract 4 seconds for the rest of the coroutine to run in that time
 
             // Wait for a bit to allow the player to get ready for the perspective change
             OnAlmostPerspectiveChanged?.Invoke();
@@ -285,7 +294,7 @@ public class InGameManager : MonoBehaviour
             m_PlayerController.m_PlayerShooting.m_CanFire = true;
             m_PlayerController.m_PlayerMovement.m_IsMoving = true;
 
-            ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal);
+            ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal); // Move the obstacles out of the way, although sometimes they get stuck in the middle of the screen.
 
             // Rotating the UI arrows
             InGameUIManager.Instance.RotateArrows(returnToOriginal);
@@ -300,7 +309,7 @@ public class InGameManager : MonoBehaviour
             m_ChangingPerspective = false;
             m_PlayerController.m_PlayerMovement.m_IsMoving = false;
 
-            // Increasing difficulty every other perspective change, up to round 15
+            // Increasing difficulty every other perspective change, up until round 15. It doesn't increase past that point.
             if (returnToOriginal && m_Difficulty < 15)
             {
                 m_MaxConfidence = (int) (m_MaxConfidence * 1.05f);
@@ -321,7 +330,7 @@ public class InGameManager : MonoBehaviour
         }
     }
 
-    // Make the particle spawn rate increase based on the current confidence
+    // Make the particle spawn rate increase based on the current confidence, checking each 0.25 seconds
     private IEnumerator HandleParticleSpawn()
     {
         while (true)

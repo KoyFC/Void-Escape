@@ -15,6 +15,7 @@ public class PlayerHealthScript : MonoBehaviour
         m_PlayerController = GetComponent<PlayerController>();
         m_PlayerMovement = m_PlayerController.m_PlayerMovement;
     }
+    
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Asteroid"))

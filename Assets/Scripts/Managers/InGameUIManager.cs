@@ -133,14 +133,17 @@ public class InGameUIManager : MonoBehaviour
         m_SlowMoSlider.value = 0f;
         m_SlowMoSlider.gameObject.SetActive(false);
     }
-
+    
+    // I generally don't like the Update method but it is what it is
     private void Update()
     {
         if (m_ConfidenceSlider.gameObject.activeInHierarchy && !InGameManager.Instance.m_ChangingPerspective)
         {
-            m_ConfidenceSlider.value -= (m_ConfidenceDepletionRate / 100f) * InGameManager.Instance.m_MaxConfidence * Time.deltaTime;
+            // We deplete the confidence slider over time using the depletion rate as a percentage.
+            m_ConfidenceSlider.value -= (m_ConfidenceDepletionRate / 100f) * InGameManager.Instance.m_MaxConfidence * Time.deltaTime; 
         }
 
+        // Cheking if the game is over.
         if (m_ConfidenceSlider.gameObject.activeInHierarchy && m_ConfidenceSlider.value <= 0)
         {
             StartCoroutine(EnableGameOverScreen());
@@ -161,6 +164,7 @@ public class InGameUIManager : MonoBehaviour
         m_ScoreText.text = "Score: " + newScore;
     }
 
+    // Method called when pausing the game.
     public void UpdateQuitScoreText()
     {
         int credits = InGameManager.Instance.GetScore() / 10;
@@ -181,6 +185,7 @@ public class InGameUIManager : MonoBehaviour
         }
     }
 
+    // Method called when the game over screen is enabled.
     private void UpdateGameOverScoreText()
     {
         int credits = InGameManager.Instance.GetScore() / 10;
@@ -257,6 +262,7 @@ public class InGameUIManager : MonoBehaviour
     #endregion
 
     #region UI Elements
+    // This method enables the relevant UI elements for the current platform and controls selected.
     public void EnableUIElements()
     {
         m_BaseCanvas.SetActive(true);
@@ -281,6 +287,7 @@ public class InGameUIManager : MonoBehaviour
 #endif
     }
 
+    // This just sets all UI canvases to inactive, except the pause menu, game over, etc...
     public void DisableUIElements()
     {
         m_BaseCanvas.SetActive(false);
@@ -288,6 +295,7 @@ public class InGameUIManager : MonoBehaviour
         m_NoMotionCanvas.SetActive(false);
     }
 
+    // This method is called on round 15 to give the player an option to quit the game.
     public void EnableEscapeCanvas()
     {
         DisableUIElements();

@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.SceneManagement;
 
+// This script is responsible for managing the fade in and fade out effects of the UI panel when loading new scenes.
 public class FadeManager : MonoBehaviour
 {
     #region Variables
@@ -39,7 +40,7 @@ public class FadeManager : MonoBehaviour
     #region Events
     private void OnEnable()
     {
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded; // We want to call the OnSceneLoaded method when a new scene is loaded.
     }
 
     private void OnDisable()
@@ -55,6 +56,7 @@ public class FadeManager : MonoBehaviour
     #endregion
 
     #region Public Methods
+    // This method is mostly called by buttons on the scene, but it is also used by the GameManager script to reload the Main Menu scene.
     public void FadeOutAndLoadScene(string sceneName)
     {
         StartCoroutine(FadeOutAndLoad(sceneName));
@@ -62,6 +64,7 @@ public class FadeManager : MonoBehaviour
     #endregion
 
     #region Coroutines
+    // "Fade In / Out" refers to the "scene" fading in or out, not the panel. I admit this is kinda confusing.
     private IEnumerator FadeInPanel()
     {
         m_PanelImage.color = new Color(0f, 0f, 0f, 1f);

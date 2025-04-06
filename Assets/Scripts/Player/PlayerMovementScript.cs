@@ -17,6 +17,8 @@ public class PlayerMovementScript : MonoBehaviour
         m_PlayerController = GetComponent<PlayerController>();
     }
 
+    // Depending on the platform, we want to subscribe to different events.
+    // In the editor, we want to use the normal input. On Android, we want to use the accelerometer or touchscreen / KBM / controller depending on the settings.
     private void OnEnable()
     {
 #if UNITY_EDITOR
@@ -129,7 +131,7 @@ public class PlayerMovementScript : MonoBehaviour
         // If we try to move to the same position (if we're already at the extremes) we don't continue.
         if (m_PreviousIndex == m_CurrentIndex) return;
 
-        StopAllCoroutines();
+        StopAllCoroutines(); // We stop the previous movement coroutine
 
         Vector3 newPosition;
         Quaternion newRotation;
@@ -150,7 +152,7 @@ public class PlayerMovementScript : MonoBehaviour
         StartCoroutine(LerpRotation(newRotation));
     }
 
-
+    // This method is called through events when the player loses all confidence, resulting in falling to the black hole.
     private void HandleGameOver()
     {
         m_IsAlive = false;
@@ -160,6 +162,7 @@ public class PlayerMovementScript : MonoBehaviour
     #endregion
 
     #region Position Helper Methods
+    // Whenever we change perspective, we want to reset the player position to the center point.
     private void ResetPosition()
     {
         m_CurrentIndex = 0;
@@ -209,7 +212,7 @@ public class PlayerMovementScript : MonoBehaviour
 
     private IEnumerator LerpToPosition(Vector3 targetPosition, bool blockMovement, float duration = 0)
     {
-        if (blockMovement) m_IsMoving = true;
+        if (blockMovement) m_IsMoving = true; // During the perspective change, we want to block the player movement.
 
         float elapsedTime = 0f;
         // If the duration is the default value, we use the lerp duration from the InGameManager.

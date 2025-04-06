@@ -14,15 +14,15 @@ public class PlayerShootingScript : MonoBehaviour
 
     private Transform m_FirePoint;
 
-    private void OnEnable()
-    {
-        // InGameManager.Instance.OnDifficultyChanged += HandleDifficultyChange;
-    }
+    // private void OnEnable()
+    // {
+    //     InGameManager.Instance.OnDifficultyChanged += HandleDifficultyChange;
+    // }
 
-    private void OnDisable()
-    {
-        // InGameManager.Instance.OnDifficultyChanged -= HandleDifficultyChange;
-    }
+    // private void OnDisable()
+    // {
+    //     InGameManager.Instance.OnDifficultyChanged -= HandleDifficultyChange;
+    // }
 
     private void Start()
     {
@@ -43,6 +43,7 @@ public class PlayerShootingScript : MonoBehaviour
         }
     }
 
+    // This method is no longer used, but it is here in case we want to use it in the future to change the fire rate on some round.
     private void HandleDifficultyChange(int newDifficulty)
     {
         switch (newDifficulty)
@@ -102,7 +103,6 @@ public class PlayerShootingScript : MonoBehaviour
                 xRotationDiff = m_MultiShootProjectileRotation;
                 zRotation = 0f;
             }
-
 
             GameObject bullet1 = ProjectilePoolManager.Instance.GetProjectile();
             bullet1.transform.position = m_FirePoint.position;
