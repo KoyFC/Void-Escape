@@ -24,7 +24,6 @@ public class PlayerInputScript : MonoBehaviour
     [HideInInspector] public bool m_Fire2Held = false;
     [HideInInspector] private bool m_PausePressed = false;
     [HideInInspector] public Vector3 m_Accelerometer = Vector3.zero;
-    [HideInInspector] public Vector3 m_Gyroscope = Vector3.zero;
 
     public event Action OnMovementPressed;
 
@@ -42,11 +41,6 @@ public class PlayerInputScript : MonoBehaviour
         if (Accelerometer.current != null)
         {
             InputSystem.EnableDevice(Accelerometer.current);
-        }
-
-        if (UnityEngine.InputSystem.Gyroscope.current != null)
-        {
-            InputSystem.EnableDevice(UnityEngine.InputSystem.Gyroscope.current);
         }
     }
 
@@ -89,16 +83,11 @@ public class PlayerInputScript : MonoBehaviour
         {
             m_Accelerometer = Accelerometer.current.acceleration.ReadValue();
         }
-        if (UnityEngine.InputSystem.Gyroscope.current != null)
-        {
-            m_Gyroscope = UnityEngine.InputSystem.Gyroscope.current.angularVelocity.ReadValue();
-        }
     }
 
     private void HandleEvents()
     {
-        if (m_PreviousPressed || m_NextPressed 
-            || Mathf.Abs(m_Accelerometer.x) > 0.05f || Mathf.Abs(m_Accelerometer.y) > 0.05f)
+        if (m_PreviousPressed || m_NextPressed || Mathf.Abs(m_Accelerometer.x) > 0.05f || Mathf.Abs(m_Accelerometer.y) > 0.05f)
         {
             OnMovementPressed?.Invoke();
         }

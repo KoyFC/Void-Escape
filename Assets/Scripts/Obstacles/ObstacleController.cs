@@ -31,13 +31,19 @@ public class ObstacleController : MonoBehaviour
     private void Start()
     {
         transform.localScale = m_Scale;
-        m_MaterialColor = GetComponent<Renderer>().material.color;
-        m_MaterialColor.a = 1f;
 
-        m_AsteroidParticles = ObstaclePoolManager.Instance.GetAsteroidParticles();
-        m_ItemCollectedParticles = ObstaclePoolManager.Instance.GetItemCollectedParticles();
-        m_ItemDestroyedParticles = ObstaclePoolManager.Instance.GetItemDestroyedParticles();
-        m_ShieldParticles = ObstaclePoolManager.Instance.GetShieldParticles();
+        if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
+        {
+            m_AsteroidParticles = ObstaclePoolManager.Instance.GetAsteroidParticles();
+            m_ShieldParticles = ObstaclePoolManager.Instance.GetShieldParticles();
+        }
+        else if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ITEM)
+        {
+            m_ItemCollectedParticles = ObstaclePoolManager.Instance.GetItemCollectedParticles();
+            m_ItemDestroyedParticles = ObstaclePoolManager.Instance.GetItemDestroyedParticles();
+            m_MaterialColor = GetComponent<Renderer>().material.color;
+            m_MaterialColor.a = 1f;
+        }
     }
 
     private void OnEnable()
