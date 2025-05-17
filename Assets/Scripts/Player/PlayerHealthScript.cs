@@ -3,19 +3,26 @@ using System.Collections;
 
 public class PlayerHealthScript : MonoBehaviour
 {
-    private PlayerController m_PlayerController = null;
+    #region Variables
     private PlayerMovementScript m_PlayerMovement = null;
 
-    internal bool m_Hit = false;
+    private bool m_Hit = false;
     private float m_HitDisplacement = 5.5f;
     private float m_HitDuration = 0.075f;
+    #endregion
 
-    private void Start()
+    #region Properties
+    public bool Hit => m_Hit;
+    #endregion
+
+    #region Initialization
+    public void Initialize(PlayerController playerController)
     {
-        m_PlayerController = GetComponent<PlayerController>();
-        m_PlayerMovement = m_PlayerController.m_PlayerMovement;
+        m_PlayerMovement = playerController.PlayerMovement;
     }
-    
+    #endregion
+
+    #region Collision
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Asteroid"))
@@ -32,7 +39,7 @@ public class PlayerHealthScript : MonoBehaviour
 
         float elapsedTime = 0f;
 
-        m_PlayerMovement.m_IsMoving = true;
+        m_PlayerMovement.SetMoving(true);
         m_Hit = true;
 
         while (elapsedTime < m_HitDuration)
@@ -55,7 +62,8 @@ public class PlayerHealthScript : MonoBehaviour
 
         transform.position = originalPosition;
 
-        m_PlayerMovement.m_IsMoving = false;
+        m_PlayerMovement.SetMoving(false);
         m_Hit = false;
     }
+    #endregion
 }

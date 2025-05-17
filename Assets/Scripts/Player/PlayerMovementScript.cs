@@ -1,22 +1,36 @@
 using UnityEngine;
 using System.Collections;
 using System;
+using DG.Tweening;
 
 public class PlayerMovementScript : MonoBehaviour
 {
-    private PlayerController m_PlayerController = null;
+    #region Variables
+    private PlayerHealthScript m_PlayerHealth = null;
 
     private bool m_IsAlive = true;
     private int m_CurrentIndex = 0;
     private int m_PreviousIndex = 0;
-    [HideInInspector] public bool m_IsMoving = false;
+    private bool m_IsMoving = false;
+    #endregion
+
+    #region Properties
+    public bool IsMoving => m_IsMoving;
+    public bool SetMoving(bool value) => m_IsMoving = value;
+    #endregion
+
+    #region Initialization
+    public void Initialize(PlayerController playerController)
+    {
+        m_PlayerHealth = playerController.PlayerHealth;
+
+        m_CurrentIndex = 0;
+        m_PreviousIndex = 0;
+        m_IsMoving = false;
+    }
+    #endregion
 
     #region Main Methods
-    private void Start()
-    {
-        m_PlayerController = GetComponent<PlayerController>();
-    }
-
     // Depending on the platform, we want to subscribe to different events.
     // In the editor, we want to use the normal input. On Android, we want to use the accelerometer or touchscreen / KBM / controller depending on the settings.
     private void OnEnable()
@@ -69,11 +83,11 @@ public class PlayerMovementScript : MonoBehaviour
 
         m_PreviousIndex = m_CurrentIndex;
 
-        if (PlayerInputScript.Instance.m_NextPressed && m_CurrentIndex < 1)
+        if (PlayerInputScript.Instance.NextPressed && m_CurrentIndex < 1)
         {
             m_CurrentIndex++;
         }
-        if (PlayerInputScript.Instance.m_PreviousPressed && m_CurrentIndex > -1)
+        if (PlayerInputScript.Instance.PreviousPressed && m_CurrentIndex > -1)
         {
             m_CurrentIndex--;
         }
@@ -110,7 +124,7 @@ public class PlayerMovementScript : MonoBehaviour
 
         m_PreviousIndex = m_CurrentIndex;
 
-        Vector3 accelerometer = PlayerInputScript.Instance.m_Accelerometer;
+        Vector3 accelerometer = PlayerInputScript.Instance.AccelerometerInput;
         float upperSensitivity = 0.3f;
         float lowerSensitivity = 0.15f;
 
@@ -210,6 +224,19 @@ public class PlayerMovementScript : MonoBehaviour
         return newPosition;
     }
 
+    private void MovePlayerToPosition(Vector3 targetPosition, bool blockMovement, float duration = 0)
+    {
+        if (blockMovement) m_IsMoving = true;
+
+        duration = (duration == 0) ? InGameManager.Instance.m_MovementLerpDuration : duration;
+
+        // With SetUpdate(true) we ignore time scale
+        Tween myTween = transform.DOMove(targetPosition, duration).SetEase(Ease.InOutCubic).SetUpdate(true).OnComplete(() =>
+            {
+                if (blockMovement) m_IsMoving = false;
+            });
+    }
+
     private IEnumerator LerpToPosition(Vector3 targetPosition, bool blockMovement, float duration = 0)
     {
         if (blockMovement) m_IsMoving = true; // During the perspective change, we want to block the player movement.
@@ -222,9 +249,9 @@ public class PlayerMovementScript : MonoBehaviour
         while (elapsedTime < duration)
         {
             // If the player gets hit while moving, we stop the movement and return to the previous position when done
-            if (m_PlayerController.m_PlayerHealth.m_Hit && m_IsAlive)
+            if (m_PlayerHealth.Hit && m_IsAlive)
             {
-                while (m_PlayerController.m_PlayerHealth.m_Hit) yield return null;
+                while (m_PlayerHealth.Hit) yield return null;
 
                 m_CurrentIndex = m_PreviousIndex;
                 targetPosition = startPosition;

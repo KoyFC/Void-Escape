@@ -16,7 +16,9 @@ public class InGameManager : MonoBehaviour
 
     [Header("References")]
     private GameObject m_Player = null;
-    private PlayerController m_PlayerController = null;
+    private PlayerMovementScript m_PlayerMovement = null;
+    private PlayerShootingScript m_PlayerShooting = null;
+    private PlayerHealthScript m_PlayerHealth = null;
     private Animator m_CameraStateAnimator = null;
 
     [Header("Game Stats")]
@@ -80,7 +82,7 @@ public class InGameManager : MonoBehaviour
         ApplyPlayerComponents(); // For some reason this line can't be inside Awake
 
         InGameUIManager.Instance.DisableUIElements();
-        m_PlayerController.m_PlayerMovement.m_IsMoving = true; // This is to prevent the player from moving during the cinematic
+        m_PlayerMovement.SetMoving(true); // This is to prevent the player from moving during the cinematic
 
         yield return new WaitForSeconds(m_CinematicStateDuration);
 
@@ -96,7 +98,7 @@ public class InGameManager : MonoBehaviour
         OnDifficultyChanged?.Invoke(m_Difficulty);
 
         m_GameStarted = true;
-        m_PlayerController.m_PlayerMovement.m_IsMoving = false; // The player can now move
+        m_PlayerMovement.SetMoving(false); // The player can now move
 
         StartCoroutine(SpawnObstacles());
         StartCoroutine(AddScoreRepeatedly());
@@ -182,7 +184,10 @@ public class InGameManager : MonoBehaviour
 
     private void ApplyPlayerComponents()
     {
-        m_PlayerController = m_Player.AddComponent<PlayerController>();
+        PlayerController playerController = m_Player.AddComponent<PlayerController>();
+        m_PlayerMovement = playerController.PlayerMovement;
+        m_PlayerShooting = playerController.PlayerShooting;
+        m_PlayerHealth = playerController.PlayerHealth;
     }
 
     private void StartGame()
@@ -191,7 +196,7 @@ public class InGameManager : MonoBehaviour
         m_CameraStateAnimator.SetTrigger("StartGame");
 
         StartCoroutine(ChangePerspective());
-        m_PlayerController.m_PlayerShooting.m_CanFire = true;
+        m_PlayerShooting.m_CanFire = true;
     }
 
     // This method is called when the player changes perspective. It is used to toggle the particles on and off based on the current perspective.
@@ -283,16 +288,16 @@ public class InGameManager : MonoBehaviour
             OnAlmostPerspectiveChanged?.Invoke();
             yield return new WaitForSeconds(3f);
 
-            yield return new WaitUntil(() => !m_PlayerController.m_PlayerMovement.m_IsMoving);
-            m_PlayerController.m_PlayerShooting.StopAllCoroutines(); // To prevent the player from shooting while changing perspective
+            yield return new WaitUntil(() => !m_PlayerMovement.IsMoving);
+            m_PlayerShooting.StopAllCoroutines(); // To prevent the player from shooting while changing perspective
 
             // Change perspective, moving obstacles out of the way and making the player unable to shoot or move
             m_CameraStateAnimator.SetTrigger("ChangePerspective");
             m_IsHorizontal = !m_IsHorizontal;
             m_ChangingPerspective = true;
 
-            m_PlayerController.m_PlayerShooting.m_CanFire = true;
-            m_PlayerController.m_PlayerMovement.m_IsMoving = true;
+            m_PlayerShooting.m_CanFire = true;
+            m_PlayerMovement.SetMoving(true);
 
             ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal); // Move the obstacles out of the way, although sometimes they get stuck in the middle of the screen.
 
@@ -307,7 +312,7 @@ public class InGameManager : MonoBehaviour
             yield return new WaitForSeconds(0.25f);
 
             m_ChangingPerspective = false;
-            m_PlayerController.m_PlayerMovement.m_IsMoving = false;
+            m_PlayerMovement.SetMoving(false);
 
             // Increasing difficulty every other perspective change, up until round 15. It doesn't increase past that point.
             if (returnToOriginal && m_Difficulty < 15)

@@ -4,6 +4,7 @@ using System;
 
 public class PlayerItemController : MonoBehaviour
 {
+    #region Variables
     private PlayerController m_PlayerController = null;
     private PlayerShootingScript m_PlayerShooting = null;
     private GameObject m_Shield = null;
@@ -11,16 +12,20 @@ public class PlayerItemController : MonoBehaviour
     private Coroutine m_NoCooldownCoroutine = null;
     private Coroutine m_ShieldCoroutine = null;
     private Coroutine m_SlowMoCoroutine = null;
+    #endregion
 
+    #region Events
     public static event Action<float> OnNoCooldwnTimeChanged;
     public static event Action<float> OnShieldTimeChanged;
-    public static event Action<float> OnSlowMoTimeChanged; 
+    public static event Action<float> OnSlowMoTimeChanged;
     public static event Action<int> OnScoreMultiplierChanged;
+    #endregion
 
+    #region Unity Methods
     void Start()
     {
         m_PlayerController = GetComponent<PlayerController>();
-        m_PlayerShooting = m_PlayerController.m_PlayerShooting;
+        m_PlayerShooting = m_PlayerController.PlayerShooting;
     }
 
     private void OnEnable()
@@ -32,7 +37,9 @@ public class PlayerItemController : MonoBehaviour
     {
         ObstacleController.OnItemCollected -= HandleItemCollected;
     }
+    #endregion
 
+    #region Item Collection
     private void HandleItemCollected(PowerUpType type)
     {
         // In some of them we account for Time.timeScale, but in others we don't. This is intentional.
@@ -68,7 +75,9 @@ public class PlayerItemController : MonoBehaviour
                 break;
         }
     }
+    #endregion
 
+    #region PowerUp Coroutines
     private IEnumerator NoFireCooldown(float duration)
     {
         Debug.Log("No fire cooldown activated");
@@ -141,4 +150,5 @@ public class PlayerItemController : MonoBehaviour
         InGameManager.Instance.m_ScoreMultiplier /= 2;
         OnScoreMultiplierChanged?.Invoke(InGameManager.Instance.m_ScoreMultiplier);
     }
+    #endregion
 }

@@ -15657,18 +15657,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46690722aa10b224ab49ea6e6ed15c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_EventSystem: {fileID: 13620900}
   m_PauseCanvas: {fileID: 1191736937}
   m_PauseMenuPanel: {fileID: 2064222147}
   m_ReturnToMainMenuPanel: {fileID: 933617672}
   m_PauseButton: {fileID: 70303052}
   m_ObjectToSelect: {fileID: 398040458}
-  m_PreviousPressed: 0
-  m_NextPressed: 0
-  m_FireHeld: 0
-  m_Fire2Held: 0
-  m_Accelerometer: {x: 0, y: 0, z: 0}
-  m_Gyroscope: {x: 0, y: 0, z: 0}
 --- !u!4 &1181089105
 Transform:
   m_ObjectHideFlags: 0

@@ -9,6 +9,6 @@ public class DebugScript : MonoBehaviour
     {
         m_Text.text = "FPS: " + (int)(1.0f / Time.unscaledDeltaTime)
             + "\nAccelerometer: " + Accelerometer.current + " / " + Accelerometer.current.enabled 
-            + " / " + PlayerInputScript.Instance.m_Accelerometer;
+            + " / " + PlayerInputScript.Instance.AccelerometerInput;
     }
 }

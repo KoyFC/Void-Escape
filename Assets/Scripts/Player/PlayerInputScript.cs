@@ -6,10 +6,13 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerInputScript : MonoBehaviour
 {
-    public static PlayerInputScript Instance = null;
+    #region Singleton
+    private static PlayerInputScript m_Instance = null;
+    public static PlayerInputScript Instance => m_Instance;
+    #endregion
 
+    #region Variables
     [Header("Pause Menu")]
-    [SerializeField] private EventSystem m_EventSystem = null;
     [Space, SerializeField] private GameObject m_PauseCanvas = null;
     [SerializeField] private GameObject m_PauseMenuPanel = null;
     [SerializeField] private GameObject m_ReturnToMainMenuPanel = null;
@@ -18,22 +21,34 @@ public class PlayerInputScript : MonoBehaviour
 
     private PlayerInput m_PlayerInput = null;
 
-    [HideInInspector] public bool m_PreviousPressed = false;
-    [HideInInspector] public bool m_NextPressed = false;
-    [HideInInspector] public bool m_FireHeld = false;
-    [HideInInspector] public bool m_Fire2Held = false;
-    [HideInInspector] private bool m_PausePressed = false;
-    [HideInInspector] public Vector3 m_Accelerometer = Vector3.zero;
+    private bool m_PreviousPressed = false;
+    private bool m_NextPressed = false;
+    private bool m_FireHeld = false;
+    private bool m_Fire2Held = false;
+    private bool m_PausePressed = false;
+    private Vector3 m_Accelerometer = Vector3.zero;
+    #endregion
 
+    #region Properties
+    public bool PreviousPressed => m_PreviousPressed;
+    public bool NextPressed => m_NextPressed;
+    public bool FireHeld => m_FireHeld;
+    public bool Fire2Held => m_Fire2Held;
+    public bool PausePressed => m_PausePressed;
+    public Vector3 AccelerometerInput => m_Accelerometer;
+    #endregion
+
+    #region Events
     public event Action OnMovementPressed;
+    #endregion
 
     void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
         }
-        else if (Instance != this)
+        else
         {
             Destroy(gameObject);
         }
@@ -113,7 +128,7 @@ public class PlayerInputScript : MonoBehaviour
             m_PauseMenuPanel.SetActive(true);
             m_ReturnToMainMenuPanel.SetActive(false); // We need to ensure that the return panel is disabled and the pause panel is enabled
             m_PauseButton.SetActive(false);
-            m_EventSystem.SetSelectedGameObject(m_ObjectToSelect);
+            EventSystem.current.SetSelectedGameObject(m_ObjectToSelect);
         }
 
         SoundManager.Instance.PlayButtonClickSound();

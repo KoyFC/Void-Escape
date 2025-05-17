@@ -6,6 +6,7 @@ using CandyCoded.HapticFeedback;
 
 public class PlayerShootingScript : MonoBehaviour
 {
+    #region Variables
     [SerializeField] private float m_DefaultFireRate = 0.31f;
     internal float m_UnmodifiedCurrentFireRate = 0.5f;
     internal float m_CurrentFireRate = 0.5f;
@@ -15,57 +16,53 @@ public class PlayerShootingScript : MonoBehaviour
     private float m_MultiShootProjectileRotation = 25f;
 
     private Transform m_FirePoint;
+    #endregion
 
-    // private void OnEnable()
-    // {
-    //     InGameManager.Instance.OnDifficultyChanged += HandleDifficultyChange;
-    // }
-
-    // private void OnDisable()
-    // {
-    //     InGameManager.Instance.OnDifficultyChanged -= HandleDifficultyChange;
-    // }
-
-    private void Start()
+    #region Initialization
+    public void Initialize()
     {
         m_FirePoint = transform.GetChild(0);
         m_CurrentFireRate = m_DefaultFireRate;
     }
+    #endregion
 
+    #region Unity Methods
     private void Update()
     {
         if (InGameManager.Instance.IsGamePaused()) return; // We don't want the player to shoot while the game is paused
 
-        m_MultiShoot = PlayerInputScript.Instance.m_Fire2Held;
-        bool fire = PlayerInputScript.Instance.m_FireHeld || PlayerInputScript.Instance.m_Fire2Held;
+        m_MultiShoot = PlayerInputScript.Instance.Fire2Held;
+        bool fire = PlayerInputScript.Instance.FireHeld || PlayerInputScript.Instance.Fire2Held;
 
         if (fire && m_CanFire)
         {
             StartCoroutine(FireWeapon());
         }
     }
+    #endregion
 
     // This method is no longer used, but it is here in case we want to use it in the future to change the fire rate on some round.
-    private void HandleDifficultyChange(int newDifficulty)
-    {
-        switch (newDifficulty)
-        {
-            case 3:
-                m_CurrentFireRate = m_DefaultFireRate * 0.75f;
-                m_UnmodifiedCurrentFireRate = m_CurrentFireRate;
-                break;
-            case 5:
-                m_CurrentFireRate = m_DefaultFireRate * 0.4f;
-                m_UnmodifiedCurrentFireRate = m_CurrentFireRate;
-                break;
-            default:
-                return;
-        }
+    // private void HandleDifficultyChange(int newDifficulty)
+    // {
+    //     switch (newDifficulty)
+    //     {
+    //         case 3:
+    //             m_CurrentFireRate = m_DefaultFireRate * 0.75f;
+    //             m_UnmodifiedCurrentFireRate = m_CurrentFireRate;
+    //             break;
+    //         case 5:
+    //             m_CurrentFireRate = m_DefaultFireRate * 0.4f;
+    //             m_UnmodifiedCurrentFireRate = m_CurrentFireRate;
+    //             break;
+    //         default:
+    //             return;
+    //     }
 
-        Debug.Log("New fire rate: " + m_CurrentFireRate);
-        //StopAllCoroutines();
-    }
+    //     Debug.Log("New fire rate: " + m_CurrentFireRate);
+    //     //StopAllCoroutines();
+    // }
 
+    #region Firing
     private IEnumerator FireWeapon()
     {
         m_CanFire = false;
@@ -88,9 +85,9 @@ public class PlayerShootingScript : MonoBehaviour
         bullet.transform.position = m_FirePoint.position;
         bullet.transform.rotation = Quaternion.Euler(90, 0, 0);
 
-        #if UNITY_ANDROID || UNITY_IOS
+#if UNITY_ANDROID || UNITY_IOS
         HapticFeedback.LightFeedback();
-        #endif
+#endif
 
         SoundManager.Instance.PlayFireSound();
 
@@ -113,17 +110,18 @@ public class PlayerShootingScript : MonoBehaviour
             bullet1.transform.position = m_FirePoint.position;
             bullet1.transform.rotation = Quaternion.Euler(90 - xRotationDiff, 0, -zRotation);
 
-            #if UNITY_ANDROID || UNITY_IOS
+#if UNITY_ANDROID || UNITY_IOS
             HapticFeedback.LightFeedback();
-            #endif
+#endif
 
             GameObject bullet2 = ProjectilePoolManager.Instance.GetProjectile();
             bullet2.transform.position = m_FirePoint.position;
             bullet2.transform.rotation = Quaternion.Euler(90 + xRotationDiff, 0, zRotation);
 
-            #if UNITY_ANDROID || UNITY_IOS
+#if UNITY_ANDROID || UNITY_IOS
             HapticFeedback.LightFeedback();
-            #endif
+#endif
         }
     }
+    #endregion
 }

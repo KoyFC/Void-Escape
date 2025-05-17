@@ -3,9 +3,12 @@ using System.Collections;
 
 public class ProjectileController : MonoBehaviour
 {
+    #region Variables
     [SerializeField] private float m_Speed = 10f;
     [SerializeField] private float m_LifeTime = 2.5f;
+    #endregion
 
+    #region Unity Methods
     private void OnEnable()
     {
         StartCoroutine(DeactivateProjectile());
@@ -15,13 +18,17 @@ public class ProjectileController : MonoBehaviour
     {
         transform.position += transform.up * m_Speed * Time.deltaTime;
     }
+    #endregion
 
+    #region Pool Methods
     private IEnumerator DeactivateProjectile()
     {
         yield return new WaitForSeconds(m_LifeTime);
         ProjectilePoolManager.Instance.ReturnToPool(gameObject);
     }
+    #endregion
 
+    #region Collision Methods
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Asteroid") || collision.gameObject.CompareTag("Item"))
@@ -43,4 +50,5 @@ public class ProjectileController : MonoBehaviour
             ProjectilePoolManager.Instance.ReturnToPool(gameObject);
         }
     }
+    #endregion
 }

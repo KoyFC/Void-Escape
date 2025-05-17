@@ -6,13 +6,18 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerItemController))]
 public class PlayerController : MonoBehaviour
 {
-    internal PlayerMovementScript m_PlayerMovement = null;
-    internal PlayerHealthScript m_PlayerHealth = null;
-    internal PlayerShootingScript m_PlayerShooting = null;
+    private PlayerMovementScript m_PlayerMovement = null;
+    private PlayerHealthScript m_PlayerHealth = null;
+    private PlayerShootingScript m_PlayerShooting = null;
+
+    public PlayerMovementScript PlayerMovement => m_PlayerMovement;
+    public PlayerHealthScript PlayerHealth => m_PlayerHealth;
+    public PlayerShootingScript PlayerShooting => m_PlayerShooting;
 
     void Awake()
     {
         GetAllComponents();
+        InitializeComponents();
     }
 
     private void GetAllComponents()
@@ -20,5 +25,12 @@ public class PlayerController : MonoBehaviour
         m_PlayerMovement = GetComponent<PlayerMovementScript>();
         m_PlayerHealth = GetComponent<PlayerHealthScript>();
         m_PlayerShooting = GetComponent<PlayerShootingScript>();
+    }
+
+    private void InitializeComponents()
+    {
+        m_PlayerMovement.Initialize(this);
+        m_PlayerHealth.Initialize(this);
+        m_PlayerShooting.Initialize();
     }
 }
