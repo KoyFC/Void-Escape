@@ -7,9 +7,12 @@ using UnityEngine.EventSystems;
 
 public class InGameUIManager : MonoBehaviour
 {
-    #region Variables
-    public static InGameUIManager Instance = null;
+    #region Singleton
+    private static InGameUIManager m_Instance = null;
+    public static InGameUIManager Instance => m_Instance;
+    #endregion
 
+    #region Variables
     [Header("Event System")]
     [SerializeField] private EventSystem m_EventSystem = null;
 
@@ -56,9 +59,9 @@ public class InGameUIManager : MonoBehaviour
     #region Main Methods
     void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
         }
         else
         {

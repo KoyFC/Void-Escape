@@ -6,9 +6,12 @@ using UnityEngine.SceneManagement;
 // This script is responsible for managing the fade in and fade out effects of the UI panel when loading new scenes.
 public class FadeManager : MonoBehaviour
 {
-    #region Variables
-    public static FadeManager Instance = null;
+    #region Singleton
+    private static FadeManager m_Instance = null;
+    public static FadeManager Instance => m_Instance;
+    #endregion
 
+    #region Variables
     [Header("Object References")]
     [SerializeField] private SceneManagerScript m_SceneManager = null;
 
@@ -24,9 +27,9 @@ public class FadeManager : MonoBehaviour
     #region Main Methods
     private void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
         }
         else
         {

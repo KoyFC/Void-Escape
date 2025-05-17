@@ -5,9 +5,12 @@ using UnityEngine.InputSystem;
 
 public class InGameManager : MonoBehaviour
 {
-    #region Variables
-    public static InGameManager Instance = null;
+    #region Singleton
+    private static InGameManager m_Instance = null;
+    public static InGameManager Instance => m_Instance;
+    #endregion
 
+    #region Variables
     [Header("Particles")]
     [SerializeField] private ParticleSystem m_CameraPos1Particles = null;
     [SerializeField] private ParticleSystem m_CameraPos2Particles = null;
@@ -53,9 +56,9 @@ public class InGameManager : MonoBehaviour
     #region Main Methods
     private void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
         }
         else
         {

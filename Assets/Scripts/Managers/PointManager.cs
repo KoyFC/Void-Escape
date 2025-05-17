@@ -18,8 +18,12 @@ public class PointManager : MonoBehaviour
     }
     #endregion
 
+    #region Singleton
+    private static PointManager m_Instance = null;
+    public static PointManager Instance => m_Instance;
+    #endregion
+
     #region Variables
-    public static PointManager Instance = null;
     public Points m_PlayerPoints;
     public Points m_EnemyPoints;
 
@@ -31,9 +35,9 @@ public class PointManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
         }
         else
         {

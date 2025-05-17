@@ -40,9 +40,12 @@ public class SoundManager : MonoBehaviour
     }
     #endregion
 
-    #region Variables
-    public static SoundManager Instance = null;
+    #region Singleton
+    private static SoundManager m_Instance = null;
+    public static SoundManager Instance => m_Instance;
+    #endregion
 
+    #region Variables
     [Header("Sounds")]
     [SerializeField] private UISounds m_UISounds;
     [Space, SerializeField] private PlayerSounds m_PlayerSounds;
@@ -61,9 +64,9 @@ public class SoundManager : MonoBehaviour
     #region Main Methods
     private void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
         }
         else
         {

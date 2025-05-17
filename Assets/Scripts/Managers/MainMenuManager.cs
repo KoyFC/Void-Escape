@@ -27,9 +27,12 @@ public class MainMenuManager : MonoBehaviour
     }
     #endregion
 
-    #region Variables
-    public static MainMenuManager Instance = null;
+    #region Singleton
+    private static MainMenuManager m_Instance = null;
+    public static MainMenuManager Instance => m_Instance;
+    #endregion
 
+    #region Variables
     [Header("Spaceship Model Settings")]
     [SerializeField] private Transform m_Spawnpoint = null;
     [SerializeField] private float m_RotationSpeed = 20f;
@@ -65,9 +68,9 @@ public class MainMenuManager : MonoBehaviour
     #region Main Methods
     private void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
         }
         else
         {

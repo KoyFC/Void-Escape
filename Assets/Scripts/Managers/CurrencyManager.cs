@@ -4,19 +4,23 @@ using UnityEngine;
 public class CurrencyManager : MonoBehaviour
 {
     #region Variables
-    public static CurrencyManager Instance = null;
+    private static CurrencyManager m_Instance = null;
+    public static CurrencyManager Instance => m_Instance;
 
     [SerializeField] int m_StartingCredits = 120;
     public int Credits { get; private set; } = 0;
+    #endregion
 
+    #region Events
     public event Action<int> OnCreditsChanged;
     #endregion
 
+    #region Unity Methods
     private void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -26,7 +30,9 @@ public class CurrencyManager : MonoBehaviour
 
         ResetCredits();
     }
+    #endregion
 
+    #region Credit Methods
     // Method called in the awake function of this script and in the GameManager script to reset Player Data
     public void ResetCredits()
     {
@@ -50,4 +56,5 @@ public class CurrencyManager : MonoBehaviour
         Credits -= amount;
         OnCreditsChanged?.Invoke(Credits);
     }
+    #endregion
 }

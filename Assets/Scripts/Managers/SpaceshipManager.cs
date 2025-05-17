@@ -14,7 +14,8 @@ public class SpaceshipManager : MonoBehaviour
     #endregion
 
     #region Variables
-    public static SpaceshipManager Instance = null;
+    private static SpaceshipManager m_Instance = null;
+    public static SpaceshipManager Instance => m_Instance;
 
     [SerializeField] private List<SpaceshipVariant> spaceshipPrefabs;
     #endregion
@@ -22,9 +23,9 @@ public class SpaceshipManager : MonoBehaviour
     #region Main Methods
     void Awake()
     {
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
         }
         else
         {

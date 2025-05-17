@@ -15,9 +15,12 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    #region Variables
-    public static GameManager Instance = null;
+    #region Singleton
+    private static GameManager m_Instance = null;
+    public static GameManager Instance => m_Instance;
+    #endregion
 
+    #region Variables
     public string m_CurrentName = "CoolShip";
     private List<PlayerScore> m_Leaderboard = new();
     public List<bool> m_UnlockedShips = new();
@@ -41,9 +44,9 @@ public class GameManager : MonoBehaviour
         Screen.orientation = ScreenOrientation.AutoRotation;
 #endif
 
-        if (Instance == null)
+        if (m_Instance == null)
         {
-            Instance = this;
+            m_Instance = this;
             DontDestroyOnLoad(gameObject);
 
             // Load the game data when the game starts
