@@ -38,4 +38,12 @@ public class ShieldController : MonoBehaviour
             }
         }
     }
+
+    public void DisableShield()
+    {
+        transform.DOScale(Vector3.zero, 0.15f).SetEase(Ease.InBack).OnComplete(() =>
+        {
+            gameObject.SetActive(false);
+        });
+    }
 }

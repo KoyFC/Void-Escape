@@ -171,7 +171,6 @@ public class ObstacleController : MonoBehaviour
                 OnAsteroidDestroyed?.Invoke(m_ObstacleData.m_GainedConfidenceOnDestroy);
                 OnAddScore?.Invoke(m_ObstacleData.m_ScoreOnDestroy);
 
-                collision.transform.DOPunchScale(Vector3.one * 0.1f, 0.2f);
                 SoundManager.Instance.PlayAsteroidDestroySound();
 
                 #if UNITY_ANDROID || UNITY_IOS

@@ -7,7 +7,7 @@ public class PlayerItemController : MonoBehaviour
     #region Variables
     private PlayerController m_PlayerController = null;
     private PlayerShootingScript m_PlayerShooting = null;
-    private GameObject m_Shield = null;
+    private ShieldController m_Shield = null;
 
     private Coroutine m_NoCooldownCoroutine = null;
     private Coroutine m_ShieldCoroutine = null;
@@ -101,12 +101,12 @@ public class PlayerItemController : MonoBehaviour
         Debug.Log("Shield activated");
         if (m_Shield == null)
         {
-            m_Shield = Instantiate(InGameManager.Instance.m_ShieldPrefab, transform.position, Quaternion.identity);
+            m_Shield = Instantiate(InGameManager.Instance.m_ShieldPrefab, transform.position, Quaternion.identity).GetComponent<ShieldController>();
             m_Shield.transform.SetParent(transform);
         }
-        else if (!m_Shield.activeSelf)
+        else if (!m_Shield.gameObject.activeSelf)
         {
-            m_Shield.SetActive(true);
+            m_Shield.gameObject.SetActive(true);
         }
 
         float elapsedTime = 0f;
@@ -118,7 +118,7 @@ public class PlayerItemController : MonoBehaviour
             yield return null;
         }
 
-        m_Shield.SetActive(false);
+        m_Shield.DisableShield();
     }
 
     private IEnumerator SlowMo(float duration)
