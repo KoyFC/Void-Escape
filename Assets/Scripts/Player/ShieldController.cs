@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class ShieldController : MonoBehaviour
@@ -12,6 +13,7 @@ public class ShieldController : MonoBehaviour
     [SerializeField] private ShieldAttributes[] m_ShieldConfigurations;
 
     private ShipType m_CurrentShipType;
+    private Vector3 m_TargetScale;
 
     void Awake()
     {
@@ -20,13 +22,18 @@ public class ShieldController : MonoBehaviour
         AdjustShieldScale();
     }
 
+    void OnEnable()
+    {
+        transform.DOScale(m_TargetScale, 0.15f).From(Vector3.zero).SetEase(Ease.OutBack);
+    }
+
     void AdjustShieldScale()
     {
         foreach (ShieldAttributes shieldConfig in m_ShieldConfigurations)
         {
             if (shieldConfig.type == m_CurrentShipType)
             {
-                transform.localScale = shieldConfig.scale;
+                m_TargetScale = shieldConfig.scale;
                 break;
             }
         }

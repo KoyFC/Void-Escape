@@ -90,7 +90,7 @@ public class PlayerMovementScript : MonoBehaviour
         while (m_IsAlive)
         {
             shakeObject.transform.DOShakePosition(1f, new Vector3(0.25f, 0.25f, 0f), 1).SetUpdate(true).SetEase(Ease.InOutSine);
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSecondsRealtime(1f);
         }
     }
 

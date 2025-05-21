@@ -160,6 +160,7 @@ public class InGameUIManager : MonoBehaviour
     private void UpdateScoreText(int newScore)
     {
         m_ScoreText.text = "Score: " + newScore;
+        // m_ScoreText.transform.DOPunchScale(Vector3.one * 0.05f, 0.1f).SetEase(Ease.OutBack);
     }
 
     // Method called when pausing the game.
@@ -333,6 +334,7 @@ public class InGameUIManager : MonoBehaviour
 
         m_PerspectiveChangeIndicator.transform.DOScale(Vector3.zero, 0.15f).SetEase(Ease.OutBack).OnComplete(() =>
         {
+            m_PerspectiveChangeIndicator.transform.localScale = originalScale;
             m_PerspectiveChangeIndicator.SetActive(false);
         });
     }
@@ -341,35 +343,15 @@ public class InGameUIManager : MonoBehaviour
     #region Arrow Rotation
     public void RotateArrows(bool returnToOriginal)
     {
-        RotateSpriteDOTween(m_LeftArrow, -90f, returnToOriginal);
-        RotateSpriteDOTween(m_RightArrow, -90f, returnToOriginal);
+        RotateSprite(m_LeftArrow, -90f, returnToOriginal);
+        RotateSprite(m_RightArrow, -90f, returnToOriginal);
     }
 
-    private void RotateSpriteDOTween(Image image, float newZRotation, bool returnToOriginal)
+    private void RotateSprite(Image image, float newZRotation, bool returnToOriginal)
     {
         float duration = 0.5f;
         float targetZ = returnToOriginal ? 0f : newZRotation;
         image.transform.DORotate(new Vector3(0, 0, targetZ), duration).SetEase(Ease.OutSine);
-    }
-
-    private IEnumerator RotateSprite(Image image, float newZRotation, bool returnToOriginal)
-    {
-        Quaternion startRotation = image.transform.rotation;
-
-        Quaternion endRotation = returnToOriginal ?
-            Quaternion.Euler(0, 0, 0) :
-            Quaternion.Euler(0, 0, newZRotation);
-
-        float elapsedTime = 0.0f;
-
-        while (elapsedTime < 0.5f)
-        {
-            image.transform.rotation = Quaternion.Slerp(startRotation, endRotation, elapsedTime / 0.5f);
-            elapsedTime += Time.deltaTime;
-            yield return null;
-        }
-
-        image.transform.rotation = endRotation;
     }
     #endregion
 

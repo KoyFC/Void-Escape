@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections;
+using DG.Tweening;
 #if UNITY_ANDROID || UNITY_IOS
 using CandyCoded.HapticFeedback;
 #endif
@@ -32,8 +33,6 @@ public class ObstacleController : MonoBehaviour
     #region Main Methods
     private void Start()
     {
-        transform.localScale = m_Scale;
-
         // We don't want to get some particles if the obstacle won't use them
         if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
         {
@@ -63,11 +62,15 @@ public class ObstacleController : MonoBehaviour
         m_RotationSpeed = UnityEngine.Random.Range(m_ObstacleData.m_MinRotationSpeed, m_ObstacleData.m_MaxRotationSpeed);
 
         StartCoroutine(DeactivateObstacle());
+
+        transform.DOScale(m_Scale, 0.35f).From(Vector3.zero).SetEase(Ease.OutCubic);
     }
 
     private void OnDisable()
     {
         InGameManager.Instance.OnDifficultyChanged -= HandleDifficultyChange;
+
+        transform.DOKill();
     }
 
     void Update()
@@ -168,6 +171,7 @@ public class ObstacleController : MonoBehaviour
                 OnAsteroidDestroyed?.Invoke(m_ObstacleData.m_GainedConfidenceOnDestroy);
                 OnAddScore?.Invoke(m_ObstacleData.m_ScoreOnDestroy);
 
+                collision.transform.DOPunchScale(Vector3.one * 0.1f, 0.2f);
                 SoundManager.Instance.PlayAsteroidDestroySound();
 
                 #if UNITY_ANDROID || UNITY_IOS

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using DG.Tweening;
 
 public class ObstaclePortalScript : MonoBehaviour
 {
@@ -26,13 +27,13 @@ public class ObstaclePortalScript : MonoBehaviour
     {
         yield return new WaitUntil(() => !InGameManager.Instance.m_ChangingPerspective);
 
-        StartCoroutine(ChangeScale(Vector3.zero, m_OriginalScale));
+        ChangeScaleDOTween(Vector3.zero, m_OriginalScale);
 
         yield return new WaitForSeconds(m_ChangeScaleDuration);
         SpawnObstacle();
 
         yield return new WaitForSeconds(0.25f);
-        StartCoroutine(ChangeScale(m_OriginalScale, Vector3.zero));
+        ChangeScaleDOTween(m_OriginalScale, Vector3.zero);
 
         yield return new WaitForSeconds(m_ChangeScaleDuration);
         ObstaclePoolManager.Instance.ReturnToPool(gameObject);
@@ -72,5 +73,10 @@ public class ObstaclePortalScript : MonoBehaviour
         }
 
         transform.localScale = finalScale;
+    }
+
+    private void ChangeScaleDOTween(Vector3 initialScale, Vector3 finalScale)
+    {
+        transform.DOScale(finalScale, m_ChangeScaleDuration).From(initialScale).SetEase(Ease.InOutSine);
     }
 }
