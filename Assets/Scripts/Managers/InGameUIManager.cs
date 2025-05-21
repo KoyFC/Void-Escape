@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using System.Collections;
 using TMPro;
 using System;
-using UnityEngine.EventSystems;
+using DG.Tweening;
 
 public class InGameUIManager : MonoBehaviour
 {
@@ -13,17 +13,12 @@ public class InGameUIManager : MonoBehaviour
     #endregion
 
     #region Variables
-    [Header("Event System")]
-    [SerializeField] private EventSystem m_EventSystem = null;
-
     [Header("UI Elements")]
     [SerializeField] private GameObject m_BaseCanvas = null;
     [SerializeField] private GameObject m_MotionCanvas = null;
     [SerializeField] private GameObject m_NoMotionCanvas = null;
     [SerializeField] private GameObject m_EscapeCanvas = null;
-    [SerializeField] private GameObject m_EscapeButton = null;
     [SerializeField] private GameObject m_GameOverScreen = null;
-    [SerializeField] private GameObject m_GameOverHomeButton = null;
 
     [Header("Game Stats")]
     [SerializeField] private TextMeshProUGUI m_ScoreText = null;
@@ -304,7 +299,6 @@ public class InGameUIManager : MonoBehaviour
         DisableUIElements();
 
         m_EscapeCanvas.SetActive(true);
-        m_EventSystem.SetSelectedGameObject(m_EscapeButton);
     }
     
     public IEnumerator EnableGameOverScreen()
@@ -316,29 +310,46 @@ public class InGameUIManager : MonoBehaviour
 
         m_GameOverScreen.SetActive(true);
         UpdateGameOverScoreText();
-
-        m_EventSystem.SetSelectedGameObject(m_GameOverHomeButton);
     }
     #endregion
 
     #region Perspective Change Indicator
     private IEnumerator FlashIndicator()
     {
+        Vector3 originalScale = m_PerspectiveChangeIndicator.transform.localScale;
+        m_PerspectiveChangeIndicator.SetActive(true);
+        m_PerspectiveChangeIndicator.transform.DOScale(originalScale, 0.2f).From(Vector3.zero).SetEase(Ease.OutBack).OnComplete(() =>
+        {
+            m_PerspectiveChangeIndicator.transform.localScale = originalScale;
+        });
+
+        yield return new WaitForSeconds(0.2f);
+
         for (int i = 0; i < 4; i++)
         {
-            m_PerspectiveChangeIndicator.SetActive(true);
-            yield return new WaitForSeconds(0.4f);
-            m_PerspectiveChangeIndicator.SetActive(false);
-            yield return new WaitForSeconds(0.4f);
+            m_PerspectiveChangeIndicator.transform.DOPunchScale(Vector3.one * 0.33f, 0.25f).SetEase(Ease.OutBack);
+            yield return new WaitForSeconds(0.75f);
         }
+
+        m_PerspectiveChangeIndicator.transform.DOScale(Vector3.zero, 0.15f).SetEase(Ease.OutBack).OnComplete(() =>
+        {
+            m_PerspectiveChangeIndicator.SetActive(false);
+        });
     }
     #endregion
 
     #region Arrow Rotation
     public void RotateArrows(bool returnToOriginal)
     {
-        StartCoroutine(RotateSprite(m_LeftArrow, -90f, returnToOriginal));
-        StartCoroutine(RotateSprite(m_RightArrow, -90f, returnToOriginal));
+        RotateSpriteDOTween(m_LeftArrow, -90f, returnToOriginal);
+        RotateSpriteDOTween(m_RightArrow, -90f, returnToOriginal);
+    }
+
+    private void RotateSpriteDOTween(Image image, float newZRotation, bool returnToOriginal)
+    {
+        float duration = 0.5f;
+        float targetZ = returnToOriginal ? 0f : newZRotation;
+        image.transform.DORotate(new Vector3(0, 0, targetZ), duration).SetEase(Ease.OutSine);
     }
 
     private IEnumerator RotateSprite(Image image, float newZRotation, bool returnToOriginal)

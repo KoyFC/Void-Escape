@@ -17,7 +17,6 @@ public class PlayerInputScript : MonoBehaviour
     [SerializeField] private GameObject m_PauseMenuPanel = null;
     [SerializeField] private GameObject m_ReturnToMainMenuPanel = null;
     [SerializeField] private GameObject m_PauseButton = null;
-    [Space, SerializeField] private GameObject m_ObjectToSelect = null;
 
     private PlayerInput m_PlayerInput = null;
 
@@ -117,7 +116,7 @@ public class PlayerInputScript : MonoBehaviour
         {
             InGameManager.Instance.PauseGame(false);
 
-            m_PauseCanvas.SetActive(false); // Since the manus are children of the canvas, we don't need to disable them individually
+            m_PauseCanvas.SetActive(false); // Since the menus are children of the canvas, we don't need to disable them individually
             m_PauseButton.SetActive(true);
         }
         else // Pause
@@ -128,7 +127,6 @@ public class PlayerInputScript : MonoBehaviour
             m_PauseMenuPanel.SetActive(true);
             m_ReturnToMainMenuPanel.SetActive(false); // We need to ensure that the return panel is disabled and the pause panel is enabled
             m_PauseButton.SetActive(false);
-            EventSystem.current.SetSelectedGameObject(m_ObjectToSelect);
         }
 
         SoundManager.Instance.PlayButtonClickSound();

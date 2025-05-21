@@ -611,7 +611,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 4
+    m_Mode: 3
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 567342124}
@@ -2395,6 +2395,7 @@ GameObject:
   m_Component:
   - component: {fileID: 307792518}
   - component: {fileID: 307792520}
+  - component: {fileID: 307792521}
   - component: {fileID: 307792519}
   m_Layer: 5
   m_Name: Ship Settings Panel
@@ -2421,7 +2422,6 @@ RectTransform:
   - {fileID: 745426777}
   - {fileID: 1607668324}
   - {fileID: 893775612}
-  - {fileID: 1568124873}
   m_Father: {fileID: 728400036}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2467,6 +2467,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 307792517}
   m_CullTransparentMesh: 1
+--- !u!114 &307792521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307792517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables:
+  - {fileID: 940693840}
+  - {fileID: 1927511959}
+  - {fileID: 1489747750}
+  - {fileID: 506643109}
+  - {fileID: 21126525}
+  - {fileID: 36180333}
+  - {fileID: 1581829146}
+  - {fileID: 567342124}
+  - {fileID: 311027178}
+  - {fileID: 1568124874}
+  m_FirstSelected: {fileID: 940693840}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &311027176
 GameObject:
   m_ObjectHideFlags: 0
@@ -2624,6 +2651,7 @@ GameObject:
   - component: {fileID: 318514683}
   - component: {fileID: 318514682}
   - component: {fileID: 318514685}
+  - component: {fileID: 318514686}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -2719,18 +2747,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1233068196}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1016594720}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -2806,6 +2822,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Delegates: []
+--- !u!114 &318514686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318514680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d036897ffea8d4396326e02f27c7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InputActionReference: {fileID: 7727032971491509709, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &325810687
 GameObject:
   m_ObjectHideFlags: 0
@@ -5000,6 +5029,7 @@ GameObject:
   m_Component:
   - component: {fileID: 557489765}
   - component: {fileID: 557489767}
+  - component: {fileID: 557489768}
   - component: {fileID: 557489766}
   m_Layer: 5
   m_Name: Main Menu Panel
@@ -5029,6 +5059,7 @@ RectTransform:
   - {fileID: 436802275}
   - {fileID: 885981360}
   - {fileID: 578156039}
+  - {fileID: 1568124873}
   m_Father: {fileID: 728400036}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5074,6 +5105,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 557489764}
   m_CullTransparentMesh: 1
+--- !u!114 &557489768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 557489764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables:
+  - {fileID: 607513131}
+  - {fileID: 1888409855}
+  - {fileID: 1233068198}
+  - {fileID: 2119591759}
+  - {fileID: 436802276}
+  - {fileID: 885981361}
+  - {fileID: 578156040}
+  m_FirstSelected: {fileID: 1888409855}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &558056492
 GameObject:
   m_ObjectHideFlags: 0
@@ -5972,18 +6027,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1927511957}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 557489764}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
@@ -7683,6 +7726,7 @@ GameObject:
   - component: {fileID: 818647267}
   - component: {fileID: 818647270}
   - component: {fileID: 818647269}
+  - component: {fileID: 818647271}
   - component: {fileID: 818647268}
   m_Layer: 5
   m_Name: Tutorial3
@@ -7766,18 +7810,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1128430383}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 818647266}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -7840,6 +7872,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 818647266}
   m_CullTransparentMesh: 1
+--- !u!114 &818647271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 818647266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables: []
+  m_FirstSelected: {fileID: 818647268}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &826974686
 GameObject:
   m_ObjectHideFlags: 0
@@ -8395,6 +8444,7 @@ GameObject:
   - component: {fileID: 856247277}
   - component: {fileID: 856247280}
   - component: {fileID: 856247279}
+  - component: {fileID: 856247281}
   - component: {fileID: 856247278}
   m_Layer: 5
   m_Name: Tutorial5
@@ -8478,18 +8528,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 436802274}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 856247276}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -8552,6 +8590,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 856247276}
   m_CullTransparentMesh: 1
+--- !u!114 &856247281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856247276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables: []
+  m_FirstSelected: {fileID: 856247278}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &861678000
 GameObject:
   m_ObjectHideFlags: 0
@@ -9520,6 +9575,7 @@ GameObject:
   - component: {fileID: 940693842}
   - component: {fileID: 940693841}
   - component: {fileID: 940693840}
+  - component: {fileID: 940693843}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -9615,18 +9671,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 607513129}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1386254056287334799}
         m_TargetAssemblyTypeName: SoundManager, Project.Scripts
         m_MethodName: PlayButtonClickSound
@@ -9677,6 +9721,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 940693838}
   m_CullTransparentMesh: 1
+--- !u!114 &940693843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940693838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d036897ffea8d4396326e02f27c7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InputActionReference: {fileID: 7727032971491509709, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &941253835
 GameObject:
   m_ObjectHideFlags: 0
@@ -10409,6 +10466,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1016594721}
   - component: {fileID: 1016594723}
+  - component: {fileID: 1016594724}
   - component: {fileID: 1016594722}
   m_Layer: 5
   m_Name: Shop Panel
@@ -10485,6 +10543,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1016594720}
   m_CullTransparentMesh: 1
+--- !u!114 &1016594724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016594720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables:
+  - {fileID: 318514682}
+  - {fileID: 79922771}
+  - {fileID: 625530199}
+  - {fileID: 424486109}
+  - {fileID: 1903527831}
+  - {fileID: 461365723}
+  - {fileID: 1887488505}
+  m_FirstSelected: {fileID: 318514682}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &1033961776
 GameObject:
   m_ObjectHideFlags: 0
@@ -11477,6 +11559,7 @@ GameObject:
   - component: {fileID: 1128430384}
   - component: {fileID: 1128430387}
   - component: {fileID: 1128430386}
+  - component: {fileID: 1128430388}
   - component: {fileID: 1128430385}
   m_Layer: 5
   m_Name: Tutorial4
@@ -11560,18 +11643,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 856247276}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1128430383}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -11634,6 +11705,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128430383}
   m_CullTransparentMesh: 1
+--- !u!114 &1128430388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128430383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables: []
+  m_FirstSelected: {fileID: 1128430385}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &1153311846
 GameObject:
   m_ObjectHideFlags: 0
@@ -11757,7 +11845,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 1888409853}
+  m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &1155756175
@@ -12271,6 +12359,7 @@ GameObject:
   - component: {fileID: 1215329063}
   - component: {fileID: 1215329062}
   - component: {fileID: 1215329065}
+  - component: {fileID: 1215329066}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -12366,18 +12455,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 885981359}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1386254056287334799}
         m_TargetAssemblyTypeName: SoundManager, Project.Scripts
         m_MethodName: PlayButtonClickSound
@@ -12441,6 +12518,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Delegates: []
+--- !u!114 &1215329066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215329060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d036897ffea8d4396326e02f27c7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InputActionReference: {fileID: 7727032971491509709, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &1233068196
 GameObject:
   m_ObjectHideFlags: 0
@@ -13343,6 +13433,7 @@ GameObject:
   - component: {fileID: 1383223784}
   - component: {fileID: 1383223787}
   - component: {fileID: 1383223786}
+  - component: {fileID: 1383223788}
   - component: {fileID: 1383223785}
   m_Layer: 5
   m_Name: Tutorial2
@@ -13426,18 +13517,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 818647266}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1383223783}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -13500,6 +13579,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1383223783}
   m_CullTransparentMesh: 1
+--- !u!114 &1383223788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383223783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables: []
+  m_FirstSelected: {fileID: 1383223785}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &1398135425
 GameObject:
   m_ObjectHideFlags: 0
@@ -13510,6 +13606,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1398135426}
   - component: {fileID: 1398135428}
+  - component: {fileID: 1398135429}
   - component: {fileID: 1398135427}
   m_Layer: 5
   m_Name: Settings Panel
@@ -13579,6 +13676,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1398135425}
   m_CullTransparentMesh: 1
+--- !u!114 &1398135429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398135425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables:
+  - {fileID: 1582519426}
+  - {fileID: 560003063}
+  - {fileID: 952102245}
+  - {fileID: 1074871342}
+  - {fileID: 284977984}
+  - {fileID: 35350116}
+  - {fileID: 247665904}
+  - {fileID: 1399727756}
+  m_FirstSelected: {fileID: 1399727756}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &1399116483
 GameObject:
   m_ObjectHideFlags: 0
@@ -13700,6 +13822,7 @@ GameObject:
   - component: {fileID: 1399727757}
   - component: {fileID: 1399727756}
   - component: {fileID: 1399727759}
+  - component: {fileID: 1399727760}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -13795,18 +13918,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 2119591757}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1398135425}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -13882,6 +13993,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Delegates: []
+--- !u!114 &1399727760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399727754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d036897ffea8d4396326e02f27c7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InputActionReference: {fileID: 7727032971491509709, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &1459976106
 GameObject:
   m_ObjectHideFlags: 0
@@ -14059,7 +14183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 4
+    m_Mode: 3
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 21126525}
@@ -14895,6 +15019,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1567575845}
   - component: {fileID: 1567575847}
+  - component: {fileID: 1567575848}
   - component: {fileID: 1567575846}
   m_Layer: 5
   m_Name: Credits Panel
@@ -14964,6 +15089,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1567575844}
   m_CullTransparentMesh: 1
+--- !u!114 &1567575848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1567575844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables:
+  - {fileID: 1215329062}
+  m_FirstSelected: {fileID: 1215329062}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &1568124872
 GameObject:
   m_ObjectHideFlags: 0
@@ -14990,17 +15133,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1568124872}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.52, y: 2.52, z: 2.52}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2141554855}
-  m_Father: {fileID: 307792518}
+  m_Father: {fileID: 557489765}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -200}
+  m_AnchoredPosition: {x: 0, y: -440}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1568124874
@@ -19846,6 +19989,7 @@ GameObject:
   - component: {fileID: 2115936725}
   - component: {fileID: 2115936728}
   - component: {fileID: 2115936727}
+  - component: {fileID: 2115936729}
   - component: {fileID: 2115936726}
   m_Layer: 5
   m_Name: Tutorial1
@@ -19929,18 +20073,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1155756174}
-        m_TargetAssemblyTypeName: UnityEngine.EventSystems.EventSystem, UnityEngine.UI
-        m_MethodName: SetSelectedGameObject
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1383223783}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2115936724}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -20003,6 +20135,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2115936724}
   m_CullTransparentMesh: 1
+--- !u!114 &2115936729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2115936724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e33625eead531849854cdea17ae1e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Selectables: []
+  m_FirstSelected: {fileID: 2115936726}
+  m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_SelectedAnimationScale: 1.1
+  m_ScaleDuration: 0.25
 --- !u!1 &2117373711
 GameObject:
   m_ObjectHideFlags: 0

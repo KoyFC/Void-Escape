@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class InGameManager : MonoBehaviour
 {
@@ -21,7 +20,6 @@ public class InGameManager : MonoBehaviour
     private GameObject m_Player = null;
     private PlayerMovementScript m_PlayerMovement = null;
     private PlayerShootingScript m_PlayerShooting = null;
-    private PlayerHealthScript m_PlayerHealth = null;
     private Animator m_CameraStateAnimator = null;
 
     [Header("Game Stats")]
@@ -190,7 +188,6 @@ public class InGameManager : MonoBehaviour
         PlayerController playerController = m_Player.AddComponent<PlayerController>();
         m_PlayerMovement = playerController.PlayerMovement;
         m_PlayerShooting = playerController.PlayerShooting;
-        m_PlayerHealth = playerController.PlayerHealth;
     }
 
     private void StartGame()

@@ -3,7 +3,6 @@ using UnityEngine.UI;
 using System.Text;
 using System.Collections;
 using TMPro;
-using System;
 
 public class MainMenuManager : MonoBehaviour
 {

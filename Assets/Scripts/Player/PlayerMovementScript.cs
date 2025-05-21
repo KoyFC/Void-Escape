@@ -12,6 +12,8 @@ public class PlayerMovementScript : MonoBehaviour
     private int m_CurrentIndex = 0;
     private int m_PreviousIndex = 0;
     private bool m_IsMoving = false;
+
+    private Coroutine m_MovementCoroutine = null;
     #endregion
 
     #region Properties
@@ -74,7 +76,23 @@ public class PlayerMovementScript : MonoBehaviour
         InGameManager.Instance.OnPerspectiveChanged -= ResetPosition;
         InGameUIManager.OnConfidenceDepleted -= HandleGameOver;
     }
-#endregion
+    #endregion
+
+    private IEnumerator Start()
+    {
+        // Use a separate GameObject for shaking to avoid interfering with transform.position edits
+        GameObject shakeObject = new GameObject("ShakeObject");
+        shakeObject.transform.SetParent(transform.parent);
+        shakeObject.transform.position = transform.position;
+        transform.SetParent(shakeObject.transform);
+
+        // We don't use the DOTween loops feature because it apparently doesn't randomize the shake position correctly
+        while (m_IsAlive)
+        {
+            shakeObject.transform.DOShakePosition(1f, new Vector3(0.25f, 0.25f, 0f), 1).SetUpdate(true).SetEase(Ease.InOutSine);
+            yield return new WaitForSeconds(1f);
+        }
+    }
 
     #region Handling Methods
     private void HandleMovement()
@@ -95,9 +113,9 @@ public class PlayerMovementScript : MonoBehaviour
         // If we try to move to the same position (if we're already at the extremes) we don't continue.
         // If we did continue, player movement would get disabled for the duration of the movement,
         // even if we didn't physically move. Anyway, just leave this line here.
-        if (m_PreviousIndex == m_CurrentIndex) return; 
+        if (m_PreviousIndex == m_CurrentIndex) return;
 
-        StopAllCoroutines();
+        if (m_MovementCoroutine != null) StopCoroutine(m_MovementCoroutine); // We stop the previous movement coroutine
 
         Vector3 newPosition;
         Quaternion newRotation;
@@ -145,7 +163,7 @@ public class PlayerMovementScript : MonoBehaviour
         // If we try to move to the same position (if we're already at the extremes) we don't continue.
         if (m_PreviousIndex == m_CurrentIndex) return;
 
-        StopAllCoroutines(); // We stop the previous movement coroutine
+        if (m_MovementCoroutine != null) StopCoroutine(m_MovementCoroutine); // We stop the previous movement coroutine
 
         Vector3 newPosition;
         Quaternion newRotation;
@@ -162,7 +180,7 @@ public class PlayerMovementScript : MonoBehaviour
             newRotation = Quaternion.Euler(-indexDifference * 30, 0, 0);
         }
 
-        StartCoroutine(LerpToPosition(newPosition, true));
+        m_MovementCoroutine = StartCoroutine(LerpToPosition(newPosition, true));
         StartCoroutine(LerpRotation(newRotation));
     }
 
