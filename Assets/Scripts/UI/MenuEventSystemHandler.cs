@@ -162,8 +162,8 @@ public class MenuEventSystemHandler : MonoBehaviour
         if (pointerData == null)
         {
             return;
-        } 
-        
+        }
+
         // We do it this way to ensure we get ignore raycast targets like text
         Selectable selectable = pointerData.pointerEnter.GetComponentInParent<Selectable>();
         if (selectable == null)
@@ -202,6 +202,13 @@ public class MenuEventSystemHandler : MonoBehaviour
         {
             EventSystem.current.SetSelectedGameObject(m_LastSelected.gameObject);
         }
+    }
+    #endregion
+
+    #region Public Methods
+    public void SetFirstSelected(Selectable selectable)
+    {
+        m_FirstSelected = selectable;
     }
     #endregion
 }
