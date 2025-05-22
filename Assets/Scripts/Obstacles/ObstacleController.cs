@@ -61,9 +61,11 @@ public class ObstacleController : MonoBehaviour
         m_Speed = m_LocalDifficulty * UnityEngine.Random.Range(m_ObstacleData.m_MinSpeed, m_ObstacleData.m_MaxSpeed);
         m_RotationSpeed = UnityEngine.Random.Range(m_ObstacleData.m_MinRotationSpeed, m_ObstacleData.m_MaxRotationSpeed);
 
+        // We start the coroutine to deactivate the obstacle after a certain time
         StartCoroutine(DeactivateObstacle());
 
-        transform.DOScale(m_Scale, 0.35f).From(Vector3.zero).SetEase(Ease.OutCubic);
+        // We start a scale animation so that it appears the obstacle spawns from the portal
+        transform.DOScale(m_Scale, 0.5f).From(Vector3.zero).SetEase(Ease.OutCubic);
     }
 
     private void OnDisable()

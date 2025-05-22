@@ -103,10 +103,12 @@ public class PlayerItemController : MonoBehaviour
         {
             m_Shield = Instantiate(InGameManager.Instance.m_ShieldPrefab, transform.position, Quaternion.identity).GetComponent<ShieldController>();
             m_Shield.transform.SetParent(transform);
+            m_Shield.EnableShield();
         }
         else if (!m_Shield.gameObject.activeSelf)
         {
             m_Shield.gameObject.SetActive(true);
+            m_Shield.EnableShield();
         }
 
         float elapsedTime = 0f;

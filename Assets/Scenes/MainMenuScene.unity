@@ -924,12 +924,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 6e595c31f2ef3984b9f79c61dd0e81b3, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Scripts.ScriptableObjects
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
@@ -2489,7 +2489,6 @@ MonoBehaviour:
   - {fileID: 1581829146}
   - {fileID: 567342124}
   - {fileID: 311027178}
-  - {fileID: 1568124874}
   m_FirstSelected: {fileID: 940693840}
   m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_SelectedAnimationScale: 1.1
@@ -4245,12 +4244,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 59f9200242676cc439d1692d7098f94c, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Scripts.ScriptableObjects
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
@@ -4570,12 +4569,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 8795a057581b67c4da453bd4ee6b34e8, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Scripts.ScriptableObjects
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
@@ -6312,12 +6311,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: a877fd3f6a9909c499d6a6a22aa6fb4d, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Scripts.ScriptableObjects
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
@@ -15947,7 +15946,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: (2) v0.2.2
+  m_text: '(2) v0.2.3
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
@@ -17603,12 +17604,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 7e13ac2ec4c0ebb448ab0c709f1fca0e, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Scripts.ScriptableObjects
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
@@ -18087,12 +18088,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 990971a07b125fe48bd485e7a1fe0693, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Scripts.ScriptableObjects
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 

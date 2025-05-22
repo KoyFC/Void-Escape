@@ -22,11 +22,6 @@ public class ShieldController : MonoBehaviour
         AdjustShieldScale();
     }
 
-    void OnEnable()
-    {
-        transform.DOScale(m_TargetScale, 0.15f).From(Vector3.zero).SetEase(Ease.OutBack);
-    }
-
     void AdjustShieldScale()
     {
         foreach (ShieldAttributes shieldConfig in m_ShieldConfigurations)
@@ -39,9 +34,16 @@ public class ShieldController : MonoBehaviour
         }
     }
 
+    public void EnableShield()
+    {
+        transform.DOKill(true);
+        gameObject.SetActive(true);
+        transform.DOScale(m_TargetScale, 0.15f).From(Vector3.zero).SetEase(Ease.OutBack);
+    }
+
     public void DisableShield()
     {
-        transform.DOScale(Vector3.zero, 0.15f).SetEase(Ease.InBack).OnComplete(() =>
+        transform.DOScale(Vector3.zero, 0.3f).SetEase(Ease.InBack).OnComplete(() =>
         {
             gameObject.SetActive(false);
         });
