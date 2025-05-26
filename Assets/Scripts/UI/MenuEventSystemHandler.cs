@@ -139,7 +139,7 @@ public class MenuEventSystemHandler : MonoBehaviour
         eventData.selectedObject.transform.localScale = m_Scales[m_LastSelected];
 
         Vector3 newScale = eventData.selectedObject.transform.localScale * m_SelectedAnimationScale;
-        m_ScaleUpTween = eventData.selectedObject.transform.DOScale(newScale, m_ScaleDuration);
+        m_ScaleUpTween = eventData.selectedObject.transform.DOScale(newScale, m_ScaleDuration).SetUpdate(true);
 
         OnSelectEvent?.Invoke();
     }
@@ -148,7 +148,7 @@ public class MenuEventSystemHandler : MonoBehaviour
     {
         eventData.selectedObject.transform.DOKill();
         Selectable selectable = eventData.selectedObject.GetComponent<Selectable>();
-        m_ScaleDownTween = eventData.selectedObject.transform.DOScale(m_Scales[selectable], m_ScaleDuration);
+        m_ScaleDownTween = eventData.selectedObject.transform.DOScale(m_Scales[selectable], m_ScaleDuration).SetUpdate(true);
 
         OnDeselectEvent?.Invoke();
     }
