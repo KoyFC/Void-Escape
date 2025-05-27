@@ -95,7 +95,7 @@ public class PlayerShootingScript : MonoBehaviour
         {
             float xRotationDiff, zRotation;
 
-            if (InGameManager.Instance.m_IsHorizontal)
+            if (InGameManager.Instance.IsHorizontal)
             {
                 xRotationDiff = 0;
                 zRotation = m_MultiShootProjectileRotation;

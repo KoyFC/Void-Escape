@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using DG.Tweening;
 
 public class PlayerHealthScript : MonoBehaviour
 {
@@ -27,42 +28,27 @@ public class PlayerHealthScript : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Asteroid"))
         {
-            StartCoroutine(HitCoroutine());
+            StartCoroutine(HitCoroutineDOTween());
         }
     }
 
-    private IEnumerator HitCoroutine()
+    private IEnumerator HitCoroutineDOTween()
     {
-        // Lerp slightly backwards in the Z axis and then return to the original position
-        Vector3 originalPosition = transform.position;
-        Vector3 targetPosition = new Vector3(originalPosition.x, originalPosition.y, originalPosition.z - m_HitDisplacement);
-
-        float elapsedTime = 0f;
-
-        m_PlayerMovement.SetMoving(true);
         m_Hit = true;
+        m_PlayerMovement.SetMoving(true);
 
-        while (elapsedTime < m_HitDuration)
-        {
-            elapsedTime += Time.deltaTime;
-            transform.position = Vector3.Lerp(originalPosition, targetPosition, elapsedTime / m_HitDuration);
-            yield return null;
-        }
+        m_PlayerMovement.PauseAllTweens();
 
-        transform.position = targetPosition;
+        // Use DOPunchPosition to punch backwards in the Z axis
+        Vector3 punch = new Vector3(0, 0, -m_HitDisplacement);
+        float duration = m_HitDuration * 2f;
 
-        elapsedTime = 0f;
-
-        while (elapsedTime < m_HitDuration)
-        {
-            elapsedTime += Time.deltaTime;
-            transform.position = Vector3.Lerp(targetPosition, originalPosition, elapsedTime / m_HitDuration);
-            yield return null;
-        }
-
-        transform.position = originalPosition;
-
+        yield return m_PlayerMovement.PlayerShakeObject.DOPunchPosition(punch, duration, 1, 0).WaitForCompletion();
         m_PlayerMovement.SetMoving(false);
+        m_PlayerMovement.ResumeAllTweens();
+
+        // We wait a frame to reset the hit state for the movement script to properly handle the next movement (returning to the previous position)
+        yield return null;
         m_Hit = false;
     }
     #endregion

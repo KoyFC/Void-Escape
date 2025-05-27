@@ -1,24 +1,29 @@
 using UnityEngine;
 using System.Collections;
-using System;
 using DG.Tweening;
 
 public class PlayerMovementScript : MonoBehaviour
 {
     #region Variables
     private PlayerHealthScript m_PlayerHealth = null;
+    private Transform m_PlayerShakeObject = null;
 
     private bool m_IsAlive = true;
     private int m_CurrentIndex = 0;
     private int m_PreviousIndex = 0;
     private bool m_IsMoving = false;
 
-    private Coroutine m_MovementCoroutine = null;
+    private Tween m_ShakeTween = null;
+    private Tween m_MovementTween = null;
+    private Tween m_RotationTween = null;
     #endregion
 
     #region Properties
     public bool IsMoving => m_IsMoving;
     public bool SetMoving(bool value) => m_IsMoving = value;
+
+    public Transform PlayerShakeObject => m_PlayerShakeObject;
+    public Tween ShakeTween => m_ShakeTween;
     #endregion
 
     #region Initialization
@@ -34,12 +39,12 @@ public class PlayerMovementScript : MonoBehaviour
 
     #region Main Methods
     // Depending on the platform, we want to subscribe to different events.
-    // In the editor, we want to use the normal input. On Android, we want to use the accelerometer or touchscreen / KBM / controller depending on the settings.
+    // In the editor and other platforms, we want to use the normal input. On Android, we want to use the accelerometer or touchscreen / KBM / controller depending on the settings.
     private void OnEnable()
     {
 #if UNITY_EDITOR
         PlayerInputScript.Instance.OnMovementPressed += HandleMovement;
-#elif UNITY_ANDROID
+#elif UNITY_ANDROID || UNITY_IOS
         if (GameManager.Instance.m_MotionControls)
         {
             PlayerInputScript.Instance.OnMovementPressed += HandleMovementAccelerometer;
@@ -54,6 +59,8 @@ public class PlayerMovementScript : MonoBehaviour
 
         InGameManager.Instance.OnPerspectiveChanged += ResetPosition;
         InGameUIManager.OnConfidenceDepleted += HandleGameOver;
+
+        InGameManager.Instance.OnPause += HandlePause;
     }
 
     private void OnDisable()
@@ -80,17 +87,17 @@ public class PlayerMovementScript : MonoBehaviour
 
     private IEnumerator Start()
     {
-        // Use a separate GameObject for shaking to avoid interfering with transform.position edits
-        GameObject shakeObject = new GameObject("ShakeObject");
-        shakeObject.transform.SetParent(transform.parent);
-        shakeObject.transform.position = transform.position;
-        transform.SetParent(shakeObject.transform);
+        // Here we use a separate GameObject for shaking to avoid interfering with transform.position edits
+        m_PlayerShakeObject = new GameObject("Player Shake Object").transform;
+        m_PlayerShakeObject.SetParent(transform.parent);
+        m_PlayerShakeObject.position = transform.position;
+        transform.SetParent(m_PlayerShakeObject);
 
         // We don't use the DOTween loops feature because it apparently doesn't randomize the shake position correctly
         while (m_IsAlive)
         {
-            shakeObject.transform.DOShakePosition(1f, new Vector3(0.25f, 0.25f, 0f), 1).SetUpdate(true).SetEase(Ease.InOutSine);
-            yield return new WaitForSecondsRealtime(1f);
+            m_ShakeTween = m_PlayerShakeObject.DOShakePosition(1f, new Vector3(0.25f, 0.25f, 0f), 1).SetUpdate(true).SetEase(Ease.InOutSine);
+            yield return m_ShakeTween.WaitForCompletion(); // I love that DOTween can interact with coroutines like this
         }
     }
 
@@ -110,30 +117,7 @@ public class PlayerMovementScript : MonoBehaviour
             m_CurrentIndex--;
         }
 
-        // If we try to move to the same position (if we're already at the extremes) we don't continue.
-        // If we did continue, player movement would get disabled for the duration of the movement,
-        // even if we didn't physically move. Anyway, just leave this line here.
-        if (m_PreviousIndex == m_CurrentIndex) return;
-
-        if (m_MovementCoroutine != null) StopCoroutine(m_MovementCoroutine); // We stop the previous movement coroutine
-
-        Vector3 newPosition;
-        Quaternion newRotation;
-        int indexDifference = m_PreviousIndex - m_CurrentIndex; // Determining the multiplier that we apply to the rotation
-
-        if (InGameManager.Instance.m_IsHorizontal)
-        {
-            newPosition = UpdatePlayerPositionHorizontal();
-            newRotation = Quaternion.Euler(0, 0, indexDifference * 45);
-        }
-        else
-        {
-            newPosition = UpdatePlayerPositionVertical();
-            newRotation = Quaternion.Euler(-indexDifference * 30, 0, 0);
-        }
-
-        StartCoroutine(LerpToPosition(newPosition, true));
-        StartCoroutine(LerpRotation(newRotation));
+        MovePlayer();
     }
 
     private void HandleMovementAccelerometer()
@@ -160,36 +144,60 @@ public class PlayerMovementScript : MonoBehaviour
             m_CurrentIndex = 0;
         }
 
-        // If we try to move to the same position (if we're already at the extremes) we don't continue.
-        if (m_PreviousIndex == m_CurrentIndex) return;
+        MovePlayer();
+    }
 
-        if (m_MovementCoroutine != null) StopCoroutine(m_MovementCoroutine); // We stop the previous movement coroutine
+    private void MovePlayer()
+    {
+        // If we try to move to the same position (if we're already at the extremes) we don't continue.
+        // If we did continue, player movement would get disabled for the duration of the movement,
+        // even if we didn't physically move. Anyway, just leave this line here.
+        if (m_PreviousIndex == m_CurrentIndex) return;
 
         Vector3 newPosition;
         Quaternion newRotation;
-        int indexDifference = m_PreviousIndex - m_CurrentIndex;
+        int indexDifference = m_PreviousIndex - m_CurrentIndex; // Determining the multiplier that we apply to the rotation
 
-        if (InGameManager.Instance.m_IsHorizontal)
-        {
-            newPosition = UpdatePlayerPositionHorizontal();
-            newRotation = Quaternion.Euler(0, 0, indexDifference * 45);
-        }
-        else
-        {
-            newPosition = UpdatePlayerPositionVertical();
-            newRotation = Quaternion.Euler(-indexDifference * 30, 0, 0);
-        }
+        newPosition = GetPlayerPosition();
+        newRotation = GetPlayerRotation(indexDifference);
 
-        m_MovementCoroutine = StartCoroutine(LerpToPosition(newPosition, true));
-        StartCoroutine(LerpRotation(newRotation));
+        MovePlayerTo(newPosition, true);
+        RotatePlayerTo(newRotation);
     }
 
     // This method is called through events when the player loses all confidence, resulting in falling to the black hole.
     private void HandleGameOver()
     {
         m_IsAlive = false;
-        StartCoroutine(LerpToPosition(PointManager.Instance.m_GameOverPoint.position, false, 3f));
-        StartCoroutine(LerpScale(Vector3.zero));
+        MovePlayerTo(PointManager.Instance.m_GameOverPoint.position, false, 3f);
+        ScalePlayerTo(Vector3.zero);
+    }
+
+    private void HandlePause(bool isPaused)
+    {
+        // Pause the tweens if the game is paused.
+        if (isPaused)
+        {
+            if (m_MovementTween != null && m_MovementTween.IsActive())
+            {
+                m_MovementTween.Pause();
+            }
+            if (m_RotationTween != null && m_RotationTween.IsActive())
+            {
+                m_RotationTween.Pause();
+            }
+        }
+        else
+        {
+            if (m_MovementTween != null && m_MovementTween.IsActive())
+            {
+                m_MovementTween.Play();
+            }
+            if (m_RotationTween != null && m_RotationTween.IsActive())
+            {
+                m_RotationTween.Play();
+            }
+        }
     }
     #endregion
 
@@ -199,10 +207,24 @@ public class PlayerMovementScript : MonoBehaviour
     {
         m_CurrentIndex = 0;
         Vector3 centerPoint = PointManager.Instance.m_PlayerPoints.CenterPoint.position;
-        StartCoroutine(LerpToPosition(centerPoint, false));
+        MovePlayerTo(centerPoint, false);
     }
 
-    private Vector3 UpdatePlayerPositionHorizontal()
+    private Vector3 GetPlayerPosition()
+    {
+        return InGameManager.Instance.IsHorizontal
+            ? GetPlayerPositionHorizontal()
+            : GetPlayerPositionVertical();
+    }
+
+    private Quaternion GetPlayerRotation(int indexDifference)
+    {
+        return InGameManager.Instance.IsHorizontal
+            ? Quaternion.Euler(0, 0, indexDifference * 45)
+            : Quaternion.Euler(-indexDifference * 30, 0, 0);
+    }
+
+    private Vector3 GetPlayerPositionHorizontal()
     {
         Vector3 newPosition = new Vector3(0, 0, 10);
 
@@ -222,7 +244,7 @@ public class PlayerMovementScript : MonoBehaviour
         return newPosition;
     }
 
-    private Vector3 UpdatePlayerPositionVertical()
+    private Vector3 GetPlayerPositionVertical()
     {
         Vector3 newPosition = new Vector3(0, 0, 10);
 
@@ -242,94 +264,90 @@ public class PlayerMovementScript : MonoBehaviour
         return newPosition;
     }
 
-    private void MovePlayerToPosition(Vector3 targetPosition, bool blockMovement, float duration = 0)
+    private void MovePlayerTo(Vector3 targetPosition, bool blockMovement, float duration = 0)
     {
         if (blockMovement) m_IsMoving = true;
 
         duration = (duration == 0) ? InGameManager.Instance.m_MovementLerpDuration : duration;
 
-        // With SetUpdate(true) we ignore time scale
-        Tween myTween = transform.DOMove(targetPosition, duration).SetEase(Ease.InOutCubic).SetUpdate(true).OnComplete(() =>
-            {
-                if (blockMovement) m_IsMoving = false;
-            });
-    }
-
-    private IEnumerator LerpToPosition(Vector3 targetPosition, bool blockMovement, float duration = 0)
-    {
-        if (blockMovement) m_IsMoving = true; // During the perspective change, we want to block the player movement.
-
-        float elapsedTime = 0f;
-        // If the duration is the default value, we use the lerp duration from the InGameManager.
-        duration = (duration == 0) ? InGameManager.Instance.m_MovementLerpDuration : duration;
-        Vector3 startPosition = transform.position;
-
-        while (elapsedTime < duration)
+        // Kill any previous movement tween
+        if (m_MovementTween != null && m_MovementTween.IsActive())
         {
-            // If the player gets hit while moving, we stop the movement and return to the previous position when done
-            if (m_PlayerHealth.Hit && m_IsAlive)
-            {
-                while (m_PlayerHealth.Hit) yield return null;
-
-                m_CurrentIndex = m_PreviousIndex;
-                targetPosition = startPosition;
-                startPosition = transform.position;
-
-                elapsedTime = 0f;
-                duration /= 3f;
-            }
-
-            while (InGameManager.Instance.IsGamePaused()) yield return null; // Wait until the game is unpaused to continue moving
-
-            transform.position = Vector3.Lerp(startPosition, targetPosition, elapsedTime / duration);
-            elapsedTime += Time.unscaledDeltaTime;
-            yield return null;
+            m_MovementTween.Kill();
         }
 
-        transform.position = targetPosition;
+        m_MovementTween = transform.DOMove(targetPosition, duration).SetEase(Ease.InOutQuad).SetUpdate(true).OnUpdate(() =>
+        {
+            if (m_PlayerHealth != null && m_PlayerHealth.Hit && m_IsAlive)
+            {
+                // The ship needs to go back to previous point if it's hit while moving
+                Quaternion newRotation = GetPlayerRotation(m_PreviousIndex - m_CurrentIndex);
 
-        if (blockMovement) m_IsMoving = false;
+                m_CurrentIndex = m_PreviousIndex;
+                Vector3 previousPosition = InGameManager.Instance.IsHorizontal
+                    ? GetPlayerPositionHorizontal()
+                    : GetPlayerPositionVertical();
+
+                m_MovementTween.Kill();
+                m_RotationTween.Kill();
+                MovePlayerTo(previousPosition, true, duration * 0.5f);
+                RotatePlayerTo(newRotation, 0.5f);
+            }
+        })
+        .OnComplete(() =>
+        {
+            if (blockMovement && (m_MovementTween == null || !m_MovementTween.IsActive())) return;
+
+            if (blockMovement) m_IsMoving = false;
+        });
     }
     #endregion
 
     #region Other Helper Methods
-    private IEnumerator LerpRotation(Quaternion targetRotation)
+    private void RotatePlayerTo(Quaternion targetRotation, float durationMultiplier = 1f)
     {
-        float elapsedTime = 0;
-        float duration = InGameManager.Instance.m_RotationLerpDuration;
-        Quaternion originalRotation = transform.rotation;
-
-        while (elapsedTime < duration)
+        float duration = InGameManager.Instance.m_RotationLerpDuration * durationMultiplier;
+        m_RotationTween = transform.DORotateQuaternion(targetRotation, duration).SetEase(Ease.InOutQuad).SetUpdate(true).OnComplete(() =>
         {
-            while (InGameManager.Instance.IsGamePaused()) yield return null; // Wait until the game is unpaused to continue rotating
-
-            transform.rotation = Quaternion.Lerp(originalRotation, targetRotation, elapsedTime / duration);
-            elapsedTime += Time.unscaledDeltaTime;
-            yield return null;
-        }
-        transform.rotation = targetRotation;
-
-        elapsedTime = 0;
-        while (elapsedTime < duration)
-        {
-            while (InGameManager.Instance.IsGamePaused()) yield return null; // Same as before
-
-            transform.rotation = Quaternion.Lerp(targetRotation, Quaternion.identity, elapsedTime / duration);
-            elapsedTime += Time.unscaledDeltaTime;
-            yield return null;
-        }
-        transform.rotation = Quaternion.identity;
+            m_RotationTween = transform.DORotateQuaternion(Quaternion.identity, duration).SetEase(Ease.InOutQuad).SetUpdate(true);
+        });
     }
 
-    private IEnumerator LerpScale(Vector3 targetScale, float duration = 3f)
+    private void ScalePlayerTo(Vector3 targetScale, float duration = 3f)
     {
-        float elapsedTime = 0;
-        Vector3 originalScale = transform.localScale;
-        while (elapsedTime < duration)
+        transform.DOScale(targetScale, duration).SetEase(Ease.InOutQuad).SetUpdate(true);
+    }
+    #endregion
+
+    #region Tween Control Methods
+    public void PauseAllTweens()
+    {
+        if (m_MovementTween != null && m_MovementTween.IsActive())
         {
-            transform.localScale = Vector3.Lerp(originalScale, targetScale, elapsedTime / duration);
-            elapsedTime += Time.unscaledDeltaTime;
-            yield return null;
+            m_MovementTween.Pause();
+        }
+        if (m_RotationTween != null && m_RotationTween.IsActive())
+        {
+            m_RotationTween.Pause();
+        }
+        if (m_ShakeTween != null && m_ShakeTween.IsActive())
+        {
+            m_ShakeTween.Pause();
+        }
+    }
+    public void ResumeAllTweens()
+    {
+        if (m_MovementTween != null && m_MovementTween.IsActive())
+        {
+            m_MovementTween.Play();
+        }
+        if (m_RotationTween != null && m_RotationTween.IsActive())
+        {
+            m_RotationTween.Play();
+        }
+        if (m_ShakeTween != null && m_ShakeTween.IsActive())
+        {
+            m_ShakeTween.Play();
         }
     }
     #endregion

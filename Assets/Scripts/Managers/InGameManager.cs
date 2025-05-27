@@ -27,8 +27,6 @@ public class InGameManager : MonoBehaviour
     internal int m_ScoreMultiplier = 1;
     [HideInInspector] private int m_Difficulty = 1;
     public int m_MaxConfidence = 100;
-    public event Action<int> OnScoreChanged;
-    public event Action<int> OnDifficultyChanged;
 
     [Header("Game Settings")]
     [SerializeField] private float m_CinematicStateDuration = 2.5f;
@@ -40,15 +38,29 @@ public class InGameManager : MonoBehaviour
     private bool m_GamePaused = false; // The variable needs to be referenced by player scripts
     private float m_TimeScaleBeforePause = 1f;
 
-    [HideInInspector] public bool m_IsHorizontal = true;
+    private bool m_IsHorizontal = true;
     public bool m_InvertedControls = false;
-    public event Action OnAlmostPerspectiveChanged;
-    public event Action OnPerspectiveChanged; // Event that allows the player to know when to reset its position
 
     [Header("Player Settings")]
     public GameObject m_ShieldPrefab = null;
     public float m_MovementLerpDuration = 0.1f;
     public float m_RotationLerpDuration = 0.1f;
+    #endregion
+
+    #region Properties
+    public bool IsHorizontal => m_IsHorizontal;
+    #endregion
+
+    #region Events
+    // Game stats
+    public event Action<int> OnScoreChanged;
+    public event Action<int> OnDifficultyChanged;
+
+    // Game state
+    public event Action OnAlmostPerspectiveChanged;
+    public event Action OnPerspectiveChanged; // Event that allows the player to know when to reset its position
+
+    public event Action<bool> OnPause; // Event that allows the player to know when the game is paused or unpaused so their movement can stop
     #endregion
 
     #region Main Methods
@@ -253,6 +265,8 @@ public class InGameManager : MonoBehaviour
             Time.timeScale = m_TimeScaleBeforePause;
             m_GamePaused = false;
         }
+
+        OnPause?.Invoke(pause);
     }
 
     public int GetScore()

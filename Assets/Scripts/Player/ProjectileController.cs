@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using DG.Tweening;
 
 public class ProjectileController : MonoBehaviour
 {
@@ -24,7 +25,14 @@ public class ProjectileController : MonoBehaviour
     private IEnumerator DeactivateProjectile()
     {
         yield return new WaitForSeconds(m_LifeTime);
-        ProjectilePoolManager.Instance.ReturnToPool(gameObject);
+
+        Vector3 originalScale = transform.localScale;
+        
+        transform.DOScale(Vector3.zero, 0.25f).OnComplete(() =>
+        {
+            ProjectilePoolManager.Instance.ReturnToPool(gameObject);
+            transform.localScale = originalScale;
+        });
     }
     #endregion
 
