@@ -93,7 +93,7 @@ public class PlayerInputScript : MonoBehaviour
 
         m_PausePressed = m_PlayerInput.actions["Pause"].WasPressedThisFrame();
 
-        if (Accelerometer.current != null)
+        if (Accelerometer.current != null && !InGameManager.Instance.IsGamePaused())
         {
             m_Accelerometer = Accelerometer.current.acceleration.ReadValue();
         }
