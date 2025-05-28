@@ -19,6 +19,11 @@ public class PlayerInputScript : MonoBehaviour
     [SerializeField] private GameObject m_PauseButton = null;
 
     private PlayerInput m_PlayerInput = null;
+    private InputAction m_PreviousAction = null;
+    private InputAction m_NextAction = null;
+    private InputAction m_FireAction = null;
+    private InputAction m_Fire2Action = null;
+    private InputAction m_PauseAction = null;
 
     private bool m_PreviousPressed = false;
     private bool m_NextPressed = false;
@@ -61,6 +66,11 @@ public class PlayerInputScript : MonoBehaviour
     void Start()
     {
         m_PlayerInput = GetComponent<PlayerInput>();
+        m_PreviousAction = m_PlayerInput.actions["Previous"];
+        m_NextAction = m_PlayerInput.actions["Next"];
+        m_FireAction = m_PlayerInput.actions["Fire"];
+        m_Fire2Action = m_PlayerInput.actions["Fire2"];
+        m_PauseAction = m_PlayerInput.actions["Pause"];
     }
 
     void Update()
@@ -77,9 +87,9 @@ public class PlayerInputScript : MonoBehaviour
 
     private void HandleInput()
     {
-        m_PreviousPressed = m_PlayerInput.actions["Previous"].WasPressedThisFrame();
+        m_PreviousPressed = m_PreviousAction.WasPressedThisFrame();
 
-        m_NextPressed = m_PlayerInput.actions["Next"].WasPressedThisFrame();
+        m_NextPressed = m_NextAction.WasPressedThisFrame();
 
         if (InGameManager.Instance != null && InGameManager.Instance.m_InvertedControls)
         {
@@ -88,10 +98,10 @@ public class PlayerInputScript : MonoBehaviour
             m_NextPressed = aux;
         }
 
-        m_Fire2Held = m_PlayerInput.actions["Fire2"].IsPressed();
-        m_FireHeld = m_PlayerInput.actions["Fire"].IsPressed() && !m_Fire2Held;
+        m_Fire2Held = m_Fire2Action.IsPressed();
+        m_FireHeld = m_FireAction.IsPressed() && !m_Fire2Held;
 
-        m_PausePressed = m_PlayerInput.actions["Pause"].WasPressedThisFrame();
+        m_PausePressed = m_PauseAction.WasPressedThisFrame();
 
         if (Accelerometer.current != null && !InGameManager.Instance.IsGamePaused())
         {
