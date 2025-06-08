@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Text;
+using System.Linq;
 using System.Collections;
 using TMPro;
 
@@ -192,8 +193,8 @@ public class MainMenuManager : MonoBehaviour
 
     private void UpdateLeaderboard(LeaderboardSaveData data)
     {
-        // Sorting using the method that is already in the SaveSystem
-        data.leaderboard.Sort(SaveSystem.ComparePlayerScores);
+        // Sorting
+        data.leaderboard = data.leaderboard.OrderByDescending(score => score.score).ToList();
 
         StringBuilder sb = new();
 
@@ -215,6 +216,7 @@ public class MainMenuManager : MonoBehaviour
               .Append(". \n");
         }
 
+        // Finally, set the text of the leaderboard UI text
         m_LeaderboardText.text = sb.ToString();
     }
 
@@ -224,7 +226,7 @@ public class MainMenuManager : MonoBehaviour
         {
             ShipTypeButton button = m_ShipTypeSettingsButtons[i];
 
-            if (i < GameManager.Instance.m_UnlockedShips.Count && GameManager.Instance.m_UnlockedShips[(int)button.shipType])
+            if (i < GameManager.Instance.m_UnlockedShips.Count && GameManager.Instance.m_UnlockedShips[button.shipType])
             { // Can interact with the button
                 button.iconImage.enabled = false;
                 button.iconImage.raycastTarget = false;
@@ -256,7 +258,7 @@ public class MainMenuManager : MonoBehaviour
         {
             ShipColorButton button = m_ShipColorSettingsButtons[i];
 
-            if (i < GameManager.Instance.m_UnlockedColors.Count && GameManager.Instance.m_UnlockedColors[(int)button.shipColor])
+            if (i < GameManager.Instance.m_UnlockedColors.Count && GameManager.Instance.m_UnlockedColors[button.shipColor])
             { // Can interact
                 button.iconImage.enabled = false;
                 button.iconImage.raycastTarget = false;
@@ -277,7 +279,7 @@ public class MainMenuManager : MonoBehaviour
         for (int i = 0; i < m_ShipTypeShopButtons.Length; i++)
         {
             ShipTypeButton button = m_ShipTypeShopButtons[i];
-            if (i < GameManager.Instance.m_UnlockedShips.Count && GameManager.Instance.m_UnlockedShips[(int)button.shipType])
+            if (i < GameManager.Instance.m_UnlockedShips.Count && GameManager.Instance.m_UnlockedShips[button.shipType])
             { // Cannot interact with the button (ship unlocked)
                 button.iconImage.sprite = m_SoldImage;
                 button.iconImage.raycastTarget = true;
@@ -298,7 +300,7 @@ public class MainMenuManager : MonoBehaviour
         for (int i = 0; i < m_ShipColorShopButtons.Length; i++)
         {
             ShipColorButton button = m_ShipColorShopButtons[i];
-            if (i < GameManager.Instance.m_UnlockedColors.Count && GameManager.Instance.m_UnlockedColors[(int)button.shipColor])
+            if (i < GameManager.Instance.m_UnlockedColors.Count && GameManager.Instance.m_UnlockedColors[button.shipColor])
             { // Cannot interact with the button (color unlocked)
                 button.iconImage.sprite = m_SoldImage;
                 button.iconImage.raycastTarget = true;

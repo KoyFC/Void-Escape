@@ -1,14 +1,16 @@
 using UnityEngine;
+using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 
 // Script that handles the saving and loading of the game data.
 public class SaveSystem
 {
-    #region Variables
+    #region Save Data
     public static SaveData m_SaveData = new();
-
-    [System.Serializable]
+    
+    [Serializable]
     public struct SaveData
     {
         public PlayerSaveData playerData;
@@ -18,19 +20,19 @@ public class SaveSystem
     #endregion
 
     #region File Paths
-    public static string SaveDataFileName()
+    private static string SaveDataFileName()
     {
         string saveFile = Application.persistentDataPath + "/saveData.kfc";
         return saveFile;
     }
 
-    public static string LeaderboardFileName()
+    private static string LeaderboardFileName()
     {
         string leaderboardFile = Application.persistentDataPath + "/leaderboardData.kfc";
         return leaderboardFile;
     }
 
-    public static string SettingsFileName()
+    private static string SettingsFileName()
     {
         string settingsFile = Application.persistentDataPath + "/playerSettings.kfc";
         return settingsFile;
@@ -40,39 +42,37 @@ public class SaveSystem
     #region Save
     public static void Save()
     {
+        HandleSaveData();
         SavePlayerData();
         SaveLeaderboardData();
         SaveSettingsData();
     }
 
-    private static void SavePlayerData()
+    public static void SavePlayerData()
     {
-        HandleSaveData();
-        string saveFile = SaveDataFileName();
-        string playerDataJson = JsonUtility.ToJson(m_SaveData.playerData, true);
-        File.WriteAllText(saveFile, playerDataJson);
+        ES3.Save("currentName", m_SaveData.playerData.currentName, SaveDataFileName());
+        ES3.Save("credits", m_SaveData.playerData.credits, SaveDataFileName());
+        ES3.Save("unlockedShipTypes", m_SaveData.playerData.unlockedShipTypes, SaveDataFileName());
+        ES3.Save("unlockedShipColors", m_SaveData.playerData.unlockedShipColors, SaveDataFileName());
+        ES3.Save("currentSpaceship", m_SaveData.playerData.currentSpaceship, SaveDataFileName());
     }
 
-    private static void SaveLeaderboardData()
+    public static void SaveLeaderboardData()
     {
-        string leaderboardFile = LeaderboardFileName();
-        string leaderboardDataJson = JsonUtility.ToJson(m_SaveData.leaderboardData, true);
-        File.WriteAllText(leaderboardFile, leaderboardDataJson);
+        ES3.Save("leaderboard", m_SaveData.leaderboardData.leaderboard, LeaderboardFileName());
     }
 
-    private static void SaveSettingsData()
+    public static void SaveSettingsData()
     {
-        string settingsFile = SettingsFileName();
-        string settingsDataJson = JsonUtility.ToJson(m_SaveData.settingsData, true);
-        File.WriteAllText(settingsFile, settingsDataJson);
+        ES3.Save("targetFPS", m_SaveData.settingsData.targetFPS, SettingsFileName());
+        ES3.Save("motionControls", m_SaveData.settingsData.motionControls, SettingsFileName());
+        ES3.Save("touchControls", m_SaveData.settingsData.touchControls, SettingsFileName());
+        ES3.Save("dynamicResolution", m_SaveData.settingsData.dynamicResolution, SettingsFileName());
     }
 
     public static void HandleSaveData()
     {
-        GameManager.Instance.Save(
-            ref m_SaveData.playerData, 
-            ref m_SaveData.leaderboardData, 
-            ref m_SaveData.settingsData);
+        GameManager.Instance.Save(ref m_SaveData.playerData, ref m_SaveData.leaderboardData, ref m_SaveData.settingsData);
     }
     #endregion
 
@@ -84,102 +84,89 @@ public class SaveSystem
         LoadSettingsData();
     }
 
-    private static void LoadSaveData()
+    // POO Classes coming in clutch
+    private static T CheckAndLoad<T>(string key, string fileName, T defaultValue)
     {
-        string saveFile = SaveDataFileName();
-        if (!File.Exists(saveFile))
+        try
+        {
+            if (ES3.KeyExists(key, fileName))
+            {
+                T value = ES3.Load(key, fileName, defaultValue);
+                return value;
+            }
+        }
+        catch (Exception e)
         {
             #if UNITY_EDITOR
-                Debug.LogWarning("Save file not found, nothing to load.");
+            Debug.LogWarning($"Failed to load key '{key}' from '{fileName}': {e.Message}. Resetting to default.");
             #endif
 
-            // Create a new empty file and load again
-            SavePlayerData();
-            LoadSaveData();
+            // If the save is corrupt, we delete the file and re-save the default value.
+            if (File.Exists(fileName)) File.Delete(fileName);
+            ES3.Save(key, defaultValue, fileName);
         }
-        else
+
+        return defaultValue;
+    }
+
+    private static void LoadSaveData()
+    {
+        m_SaveData.playerData.currentName = CheckAndLoad("currentName", SaveDataFileName(), "CoolShip");
+        m_SaveData.playerData.credits = CheckAndLoad("credits", SaveDataFileName(), 0);
+
+        Dictionary<ShipType, bool> defaultShipTypes = new Dictionary<ShipType, bool>
         {
-            string saveContent = File.ReadAllText(saveFile);
-            m_SaveData.playerData = JsonUtility.FromJson<PlayerSaveData>(saveContent);
-            HandleLoadSaveData();
-        }
+            { ShipType.BIRD, true }, // Default ship is unlocked
+            { ShipType.FLAT, false },
+            { ShipType.STINGER, false },
+            { ShipType.DOUBLE_CANNON, false }
+        };
+        m_SaveData.playerData.unlockedShipTypes = CheckAndLoad("unlockedShipTypes", SaveDataFileName(), defaultShipTypes);
+
+        Dictionary<ShipColor, bool> defaultShipColors = new Dictionary<ShipColor, bool>
+        {
+            { ShipColor.NEUTRAL, true }, // Default color is unlocked
+            { ShipColor.RED, false },
+            { ShipColor.BLUE, false },
+            { ShipColor.YELLOW, false }
+        };
+        m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColors);
+
+        SpaceshipAttributes defaultSpaceship = new SpaceshipAttributes
+        {
+            shipType = ShipType.BIRD,
+            shipColor = ShipColor.NEUTRAL
+        };
+        m_SaveData.playerData.currentSpaceship = CheckAndLoad("currentSpaceship", SaveDataFileName(), defaultSpaceship);
+
+        GameManager.Instance.Load(m_SaveData.playerData);
     }
 
     private static void LoadLeaderboardData()
     {
-        string leaderboardFile = LeaderboardFileName();
-        if (!File.Exists(leaderboardFile))
-        {
-            #if UNITY_EDITOR
-                Debug.LogWarning("Leaderboard file not found, nothing to load.");
-            #endif
+        m_SaveData.leaderboardData.leaderboard = CheckAndLoad("leaderboard", LeaderboardFileName(), new List<PlayerScore>());
 
-            // Create a new empty file and load again
-            SaveLeaderboardData();
-            LoadLeaderboardData();
-        }
-        else
-        {
-            string leaderboardContent = File.ReadAllText(leaderboardFile);
-            m_SaveData.leaderboardData = JsonUtility.FromJson<LeaderboardSaveData>(leaderboardContent);
-            HandleLoadLeaderboardData();
-        }
+        // We don't really need to sort the leaderboard data before loading it, since it is handled in the MainMenuManager before displaying it.
+        // However, I'll leave this commented out in case we want to sort it here in the future.
+        // m_SaveData.leaderboardData.leaderboard = m_SaveData.leaderboardData.leaderboard.OrderByDescending(score => score.score).ToList();
+
+        GameManager.Instance.Load(m_SaveData.leaderboardData);
     }
 
     private static void LoadSettingsData()
     {
-        string settingsFile = SettingsFileName();
-        if (!File.Exists(settingsFile))
-        {
-#if UNITY_EDITOR
-            Debug.LogWarning("Settings file not found, nothing to load.");
-#endif
-            // Create a new empty file and load again
-            SaveSettingsData();
-            Application.targetFrameRate = 60;
-
 #if UNITY_ANDROID
-            m_SaveData.settingsData.motionControls = true;
+        m_SaveData.settingsData.targetFPS = CheckAndLoad("targetFPS", SettingsFileName(), 60);
+        m_SaveData.settingsData.motionControls = CheckAndLoad("motionControls", SettingsFileName(), true);
 #else
-            m_SaveData.settingsData.motionControls = false;
+        m_SaveData.settingsData.targetFPS = CheckAndLoad("targetFPS", SettingsFileName(), -1);
+        m_SaveData.settingsData.motionControls = CheckAndLoad("motionControls", SettingsFileName(), false);
 #endif
-            LoadSettingsData();
-        }
-        else
-        {
-            string settingsContent = File.ReadAllText(settingsFile);
-            m_SaveData.settingsData = JsonUtility.FromJson<SettingsSaveData>(settingsContent);
-            HandleLoadSettingsData();
-        }
-    }
+        m_SaveData.settingsData.touchControls = CheckAndLoad("touchControls", SettingsFileName(), false);
+        m_SaveData.settingsData.dynamicResolution = CheckAndLoad("dynamicResolution", SettingsFileName(), false);
 
-    private static void HandleLoadSaveData()
-    {
-        GameManager.Instance.Load(m_SaveData.playerData);
-    }
-
-    private static void HandleLoadLeaderboardData()
-    {
-        // We need to sort the leaderboard data before loading it
-        m_SaveData.leaderboardData.leaderboard.Sort(ComparePlayerScores);
-
-        GameManager.Instance.Load(m_SaveData.leaderboardData);
-        // We don't need to update the UI here because the leaderboard is only displayed in the main menu.
-    }
-
-    private static void HandleLoadSettingsData()
-    {
-        // Audio
+        // Apply settings
         GameManager.Instance.Load(m_SaveData.settingsData);
-    }
-
-    public static int ComparePlayerScores(GameManager.PlayerScore playerScore1, GameManager.PlayerScore playerScore2)
-    {
-        return playerScore2.score.CompareTo(playerScore1.score);
-
-        // Returns 1 if playerScore2 is greater than playerScore1
-        // Returns 0 if playerScore2 is equal to playerScore1
-        // Returns -1 if playerScore2 is less than playerScore1
     }
 
     public static void DeleteFile(int dataToDelete)
@@ -206,23 +193,30 @@ public class SaveSystem
 }
 
 #region Save Data Structs
-[System.Serializable]
+[Serializable]
 public struct PlayerSaveData
 {
     public string currentName;
     public int credits;
-    public List<bool> unlockedShips;
-    public List<bool> unlockedColors;
+    public Dictionary<ShipType, bool> unlockedShipTypes;
+    public Dictionary<ShipColor, bool> unlockedShipColors;
     public SpaceshipAttributes currentSpaceship;
 }
 
-[System.Serializable]
+[Serializable]
 public struct LeaderboardSaveData
 {
-    public List<GameManager.PlayerScore> leaderboard;
+    public List<PlayerScore> leaderboard;
 }
 
-[System.Serializable]
+[Serializable]
+public struct PlayerScore
+{
+    public string playerName;
+    public int score;
+}
+
+[Serializable]
 public struct SettingsSaveData
 {
     public int targetFPS;

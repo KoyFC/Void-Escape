@@ -1,20 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 // Script that handles the player data during the execution. Also saves and loads the data automatically.
 public class GameManager : MonoBehaviour
 {
-    #region Structures
-    [System.Serializable]
-    public struct PlayerScore
-    {
-        public string playerName;
-        public int score;
-    }
-    #endregion
-
     #region Singleton
     private static GameManager m_Instance = null;
     public static GameManager Instance => m_Instance;
@@ -22,9 +12,10 @@ public class GameManager : MonoBehaviour
 
     #region Variables
     public string m_CurrentName = "CoolShip";
+    // private List<PlayerScore> m_Leaderboard = new();
     private List<PlayerScore> m_Leaderboard = new();
-    public List<bool> m_UnlockedShips = new();
-    public List<bool> m_UnlockedColors = new();
+    public Dictionary<ShipType, bool> m_UnlockedShips = new();
+    public Dictionary<ShipColor, bool> m_UnlockedColors = new();
     public SpaceshipAttributes m_CurrentSpaceShip; // Holds the current spaceship attributes in order to instantiate it in the scene and save them
 
     [HideInInspector] public bool m_MotionControls = true; 
@@ -49,14 +40,7 @@ public class GameManager : MonoBehaviour
             m_Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            // Load the game data when the game starts
-            // This is the first time the game is loaded, so we want to initialize the default values.
-            m_CurrentName = "CoolShip";
-            InitializeDefaultShipTypes();
-            InitializeDefaultColors();
-            InitializeDefaultShip();
-
-            // Load the game data from the save files. If the files don't exist, the values will be the default ones initialized before.
+            // Load the game data from the save files. If the files don't exist, the values will be the default ones initialized inside the SaveSystem.
             SaveSystem.Load();
         }
         else
@@ -77,8 +61,8 @@ public class GameManager : MonoBehaviour
     {
         playerData.currentName = m_CurrentName;
         playerData.credits = CurrencyManager.Instance.Credits;
-        playerData.unlockedShips = m_UnlockedShips;
-        playerData.unlockedColors = m_UnlockedColors;
+        playerData.unlockedShipTypes = m_UnlockedShips;
+        playerData.unlockedShipColors = m_UnlockedColors;
         playerData.currentSpaceship = m_CurrentSpaceShip;
 
         leaderboardData.leaderboard = m_Leaderboard;
@@ -94,8 +78,10 @@ public class GameManager : MonoBehaviour
     {
         m_CurrentName = playerData.currentName;
         CurrencyManager.Instance.SetCredits(playerData.credits);
-        m_UnlockedShips = playerData.unlockedShips;
-        m_UnlockedColors = playerData.unlockedColors;
+        // m_UnlockedShips = playerData.unlockedShips;
+        // m_UnlockedColors = playerData.unlockedColors;
+        m_UnlockedShips = playerData.unlockedShipTypes;
+        m_UnlockedColors = playerData.unlockedShipColors;
 
         m_CurrentSpaceShip = playerData.currentSpaceship;
     }
@@ -114,44 +100,6 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    #region Helper Methods
-    private void InitializeDefaultShip()
-    {
-        m_CurrentSpaceShip.shipType = ShipType.BIRD;
-        m_CurrentSpaceShip.shipColor = ShipColor.NEUTRAL;
-    }
-
-    private void InitializeDefaultShipTypes()
-    {
-        for (int i = 0; i < Enum.GetValues(typeof(ShipType)).Length; i++)
-        {
-            if (i == 0) // Unlock the first ship by default
-            {
-                m_UnlockedShips.Add(true);
-            }
-            else
-            {
-                m_UnlockedShips.Add(false);
-            }
-        }
-    }
-
-    private void InitializeDefaultColors()
-    {
-        for (int i = 0; i < Enum.GetValues(typeof(ShipColor)).Length; i++)
-        {
-            if (i == 0) // Unlock the first color by default
-            {
-                m_UnlockedColors.Add(true);
-            }
-            else
-            {
-                m_UnlockedColors.Add(false);
-            }
-        }
-    }
-    #endregion
-
     #region Public Methods
     // This method is called to add a new player to the leaderboard when a game ends.
     public void AddToLeaderboard(int score)
@@ -166,17 +114,21 @@ public class GameManager : MonoBehaviour
     // These methods are called by the MainMenuManager, which are in turn called by buttons to unlock ships and colors.
     public void UnlockShipType(int shipType)
     {
+        ShipType selectedShipType = (ShipType)shipType;
+
         if (shipType >= 0 && shipType < m_UnlockedShips.Count)
         {
-            m_UnlockedShips[shipType] = true;
+            m_UnlockedShips[selectedShipType] = true;
         }
     }
 
     public void UnlockShipColor(int shipColor)
     {
+        ShipColor selectedShipColor = (ShipColor)shipColor;
+
         if (shipColor >= 0 && shipColor < m_UnlockedColors.Count)
         {
-            m_UnlockedColors[shipColor] = true;
+            m_UnlockedColors[selectedShipColor] = true;
         }
     }
 
@@ -201,6 +153,7 @@ public class GameManager : MonoBehaviour
                 ResetSettingsData();
                 break;
         }
+        SaveSystem.Save();
     }
     #endregion
 
@@ -211,12 +164,8 @@ public class GameManager : MonoBehaviour
         CurrencyManager.Instance.ResetCredits();
 
         m_UnlockedShips.Clear();
-        InitializeDefaultShipTypes();
 
         m_UnlockedColors.Clear();
-        InitializeDefaultColors();
-
-        InitializeDefaultShip();
     }
 
     private void ResetLeaderboardData()
