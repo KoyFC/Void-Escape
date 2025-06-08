@@ -15,3 +15,6 @@ MonoBehaviour:
   m_Price: 700
   m_ShipType: 1
   m_Prefab: {fileID: 212329997069218202, guid: f88313ee983712f4aaee8913fc38e7fb, type: 3}
+  m_SpawnOffset: {x: 0, y: 0.5, z: 0}
+  m_ShieldOffset: {x: 0, y: 0, z: 0}
+  m_ShieldScale: {x: 15.5, y: 15.5, z: 15.5}

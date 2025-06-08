@@ -35,7 +35,7 @@ public class PlayerHealthScript : MonoBehaviour
     private IEnumerator HitCoroutineDOTween()
     {
         m_Hit = true;
-        m_PlayerMovement.SetMoving(true);
+        m_PlayerMovement.SetCanMove(false);
 
         m_PlayerMovement.PauseAllTweens();
 
@@ -44,7 +44,7 @@ public class PlayerHealthScript : MonoBehaviour
         float duration = m_HitDuration * 2f;
 
         yield return m_PlayerMovement.PlayerShakeObject.DOPunchPosition(punch, duration, 1, 0).WaitForCompletion();
-        m_PlayerMovement.SetMoving(false);
+        m_PlayerMovement.SetCanMove(true);
         m_PlayerMovement.ResumeAllTweens();
 
         // We wait a frame to reset the hit state for the movement script to properly handle the next movement (returning to the previous position)

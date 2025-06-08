@@ -106,7 +106,7 @@ public class MainMenuManager : MonoBehaviour
             Destroy(m_Spaceship.gameObject);
         }
 
-        Vector3 spawnPosition = m_Spawnpoint.position + SpaceshipManager.Instance.GetSpawnOffset(currentSpaceShip.shipType);
+        Vector3 spawnPosition = m_Spawnpoint.position;
 
         m_Spaceship = SpaceshipManager.Instance.InstantiateCurrentSpaceship(spawnPosition, m_SpawnRotation);
     }

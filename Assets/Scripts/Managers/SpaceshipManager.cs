@@ -10,7 +10,7 @@ public class SpaceshipManager : MonoBehaviour
     {
         public ShipType type;
         public Vector3 spawnOffset;
-        public List<GameObject> colorVariants;
+        public List<GameObject> colorVariants; // Now unused. Remove.
     }
     #endregion
 
@@ -46,16 +46,18 @@ public class SpaceshipManager : MonoBehaviour
     #region Helper Methods
     public PlayerColorController InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation)
     {
-        SpaceshipAttributes currentSpaceShip = GameManager.Instance.m_CurrentSpaceShip;
+        var currentSpaceShip = GameManager.Instance.m_CurrentSpaceShip.shipDataSO;
 
-        GameObject spaceshipPrefab = currentSpaceShip.shipDataSO.Prefab;
+        GameObject spaceshipPrefab = currentSpaceShip.Prefab;
+        Vector3 spawnOffset = currentSpaceShip.SpawnOffset;
 
-        var colorController = Instantiate(spaceshipPrefab, position, rotation).AddComponent<PlayerColorController>();
+        var colorController = Instantiate(spaceshipPrefab, position + spawnOffset, rotation).AddComponent<PlayerColorController>();
 
         return colorController;
     }
     #endregion
 
+    /*
     #region Getters
     public GameObject GetSpaceshipPrefab(ShipType type, ShipColor color)
     {
@@ -81,6 +83,7 @@ public class SpaceshipManager : MonoBehaviour
         return Vector3.zero;
     }
     #endregion
+    */
 
     public void ChangeSpaceshipPart(ItemDataSO itemData)
     {

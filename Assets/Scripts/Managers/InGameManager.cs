@@ -95,7 +95,7 @@ public class InGameManager : MonoBehaviour
         ApplyPlayerComponents(); // For some reason this line can't be inside Awake
 
         InGameUIManager.Instance.DisableUIElements();
-        m_PlayerMovement.SetMoving(true); // This is to prevent the player from moving during the cinematic
+        m_PlayerMovement.SetCanMove(false); // This is to prevent the player from moving during the cinematic
 
         yield return new WaitForSeconds(m_CinematicStateDuration);
 
@@ -111,7 +111,7 @@ public class InGameManager : MonoBehaviour
         OnDifficultyChanged?.Invoke(m_Difficulty);
 
         m_GameStarted = true;
-        m_PlayerMovement.SetMoving(false); // The player can now move
+        m_PlayerMovement.SetCanMove(true); // The player can now move
 
         StartCoroutine(SpawnObstacles());
         StartCoroutine(AddScoreRepeatedly());
@@ -302,7 +302,7 @@ public class InGameManager : MonoBehaviour
             OnAlmostPerspectiveChanged?.Invoke();
             yield return new WaitForSeconds(3f);
 
-            yield return new WaitUntil(() => !m_PlayerMovement.IsMoving);
+            yield return new WaitUntil(() => m_PlayerMovement.CanMove);
             m_PlayerShooting.StopAllCoroutines(); // To prevent the player from shooting while changing perspective
 
             // Change perspective, moving obstacles out of the way and making the player unable to shoot or move
@@ -311,7 +311,7 @@ public class InGameManager : MonoBehaviour
             m_ChangingPerspective = true;
 
             m_PlayerShooting.m_CanFire = true;
-            m_PlayerMovement.SetMoving(true);
+            m_PlayerMovement.SetCanMove(false);
 
             ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal); // Move the obstacles out of the way, although sometimes they get stuck in the middle of the screen.
 
@@ -326,7 +326,7 @@ public class InGameManager : MonoBehaviour
             yield return new WaitForSeconds(0.25f);
 
             m_ChangingPerspective = false;
-            m_PlayerMovement.SetMoving(false);
+            m_PlayerMovement.SetCanMove(true);
 
             // Increasing difficulty every other perspective change, up until round 15. It doesn't increase past that point.
             if (returnToOriginal && m_Difficulty < 15)

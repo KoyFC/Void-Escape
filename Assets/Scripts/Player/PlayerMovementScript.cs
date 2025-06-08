@@ -8,10 +8,13 @@ public class PlayerMovementScript : MonoBehaviour
     private PlayerHealthScript m_PlayerHealth = null;
     private Transform m_PlayerShakeObject = null;
 
+    private Vector3 m_SpawnOffset = Vector3.zero;
+
     private bool m_IsAlive = true;
     private int m_CurrentIndex = 0;
     private int m_PreviousIndex = 0;
     private bool m_IsMoving = false;
+    private bool m_CanMove = false;
 
     private Tween m_ShakeTween = null;
     private Tween m_MovementTween = null;
@@ -19,8 +22,8 @@ public class PlayerMovementScript : MonoBehaviour
     #endregion
 
     #region Properties
-    public bool IsMoving => m_IsMoving;
-    public bool SetMoving(bool value) => m_IsMoving = value;
+    public bool CanMove => m_CanMove && !InGameManager.Instance.IsGamePaused();
+    public bool SetCanMove(bool value) => m_CanMove = value;
 
     public Transform PlayerShakeObject => m_PlayerShakeObject;
     public Tween ShakeTween => m_ShakeTween;
@@ -33,7 +36,9 @@ public class PlayerMovementScript : MonoBehaviour
 
         m_CurrentIndex = 0;
         m_PreviousIndex = 0;
-        m_IsMoving = false;
+        m_CanMove = true;
+
+        m_SpawnOffset = SpaceshipRegistry.Instance.GetSpawnOffset();
     }
     #endregion
 
@@ -104,7 +109,9 @@ public class PlayerMovementScript : MonoBehaviour
     #region Handling Methods
     private void HandleMovement()
     {
-        if (m_IsMoving || InGameManager.Instance.IsGamePaused()) return;
+        // WE WOULD STILL NEED TO CHECK IF THE PLAYER IS "MOVING". WE USE THIS TO PREVENT MOVEMENT DURING CINEMATICS
+        // if (m_IsMoving || InGameManager.Instance.IsGamePaused()) return;
+        if (!CanMove) return;
 
         m_PreviousIndex = m_CurrentIndex;
 
@@ -122,7 +129,8 @@ public class PlayerMovementScript : MonoBehaviour
 
     private void HandleMovementAccelerometer()
     {
-        if (m_IsMoving) return;
+        // if (m_IsMoving) return;
+        if (!CanMove) return;
 
         m_PreviousIndex = m_CurrentIndex;
 
@@ -154,12 +162,10 @@ public class PlayerMovementScript : MonoBehaviour
         // even if we didn't physically move. Anyway, just leave this line here.
         if (m_PreviousIndex == m_CurrentIndex) return;
 
-        Vector3 newPosition;
-        Quaternion newRotation;
         int indexDifference = m_PreviousIndex - m_CurrentIndex; // Determining the multiplier that we apply to the rotation
 
-        newPosition = GetPlayerPosition();
-        newRotation = GetPlayerRotation(indexDifference);
+        Vector3 newPosition = GetPlayerPosition() + m_SpawnOffset;
+        Quaternion newRotation = GetPlayerRotation(indexDifference);
 
         MovePlayerTo(newPosition, true);
         RotatePlayerTo(newRotation);
@@ -266,7 +272,7 @@ public class PlayerMovementScript : MonoBehaviour
 
     private void MovePlayerTo(Vector3 targetPosition, bool blockMovement, float duration = 0)
     {
-        if (blockMovement) m_IsMoving = true;
+        // if (blockMovement) m_IsMoving = true;
 
         duration = (duration == 0) ? InGameManager.Instance.m_MovementLerpDuration : duration;
 
@@ -298,7 +304,7 @@ public class PlayerMovementScript : MonoBehaviour
         {
             if (blockMovement && (m_MovementTween == null || !m_MovementTween.IsActive())) return;
 
-            if (blockMovement) m_IsMoving = false;
+            // if (blockMovement) m_IsMoving = false;
         });
     }
     #endregion

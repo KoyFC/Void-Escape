@@ -3,40 +3,22 @@ using UnityEngine;
 
 public class ShieldController : MonoBehaviour
 {
-    [System.Serializable]
-    public struct ShieldAttributes
-    {
-        public ShipType type;
-        public Vector3 scale;
-    }
-
-    [SerializeField] private ShieldAttributes[] m_ShieldConfigurations;
-
-    private ShipType m_CurrentShipType;
     private Vector3 m_TargetScale;
 
     void Awake()
     {
-        m_CurrentShipType = GameManager.Instance.m_CurrentSpaceShip.shipType;
-
-        AdjustShieldScale();
+        m_TargetScale = SpaceshipRegistry.Instance.GetShipSO().ShieldScale;
     }
 
-    void AdjustShieldScale()
+    void Start()
     {
-        foreach (ShieldAttributes shieldConfig in m_ShieldConfigurations)
-        {
-            if (shieldConfig.type == m_CurrentShipType)
-            {
-                m_TargetScale = shieldConfig.scale;
-                break;
-            }
-        }
+        transform.localPosition = SpaceshipRegistry.Instance.GetShipSO().ShieldOffset;
     }
 
+    // Methods called from the PlayerItemController
     public void EnableShield()
     {
-        transform.DOKill(true);
+        transform.DOKill();
         gameObject.SetActive(true);
         transform.DOScale(m_TargetScale, 0.15f).From(Vector3.zero).SetEase(Ease.OutBack);
     }
