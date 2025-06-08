@@ -9,13 +9,12 @@ public abstract class ItemDataSO : ScriptableObject
         Color
     }
     #region  Variables
-    [SerializeField] protected int m_ID;
     [SerializeField] protected int m_Price;
     #endregion
 
     #region Properties
     public abstract ItemType Type { get; }
-    public int ID => m_ID;
+    public abstract int ID { get; }
     public int Price => m_Price;
     #endregion
 }

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c2c5ab88e8c87d44919792261c4c9c4, type: 3}
   m_Name: Yellow
   m_EditorClassIdentifier: 
-  m_ID: 3
   m_Price: 500
+  m_Color: 3

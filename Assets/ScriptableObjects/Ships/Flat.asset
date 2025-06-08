@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d11931044a6f9b4590992687e53f2e7, type: 3}
   m_Name: Flat
   m_EditorClassIdentifier: 
-  m_ID: 1
   m_Price: 700
+  m_ShipType: 1
