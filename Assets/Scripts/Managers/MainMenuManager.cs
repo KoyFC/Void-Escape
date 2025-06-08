@@ -9,34 +9,12 @@ using DG.Tweening;
 
 public class MainMenuManager : MonoBehaviour
 {
-    #region Structures
-    [Serializable]
-    private struct ShipTypeButton
-    {
-        public ShipType shipType;
-        public Button button;
-        public GameObject iconObject;
-        public Image iconImage;
-    }
-
-    [Serializable]
-    private struct ShipColorButton
-    {
-        public ShipColor shipColor;
-        public Button button;
-        public GameObject iconObject;
-        public Image iconImage;
-    }
-    #endregion
-
     #region Singleton
     private static MainMenuManager m_Instance = null;
     public static MainMenuManager Instance => m_Instance;
     #endregion
 
     #region Variables
-    private MenuEventSystemHandler m_CurrentEventSystemHandler = null;
-
     [Header("Spaceship Model Settings")]
     [SerializeField] private Transform m_Spawnpoint = null;
     [SerializeField] private float m_RotationSpeed = 20f;
@@ -62,11 +40,6 @@ public class MainMenuManager : MonoBehaviour
     [Space]
     [SerializeField] private ShipTypeButton[] m_ShipTypeSettingsButtons = null;
     [SerializeField] private ShipColorButton[] m_ShipColorSettingsButtons = null;
-
-    [Space]
-    [SerializeField] private ShipTypeButton[] m_ShipTypeShopButtons = null;
-    [SerializeField] private ShipColorButton[] m_ShipColorShopButtons = null;
-    [SerializeField] private Sprite m_CartImage = null, m_SoldImage = null;
     #endregion
 
     #region Main Methods
@@ -87,7 +60,6 @@ public class MainMenuManager : MonoBehaviour
     private void Start()
     {
         UpdateLeaderboard(SaveSystem.m_SaveData.leaderboardData);
-        m_InputField.text = GameManager.Instance.m_CurrentName;
 
         InstantiateSpaceship();
         UpdateAllUIElements();
@@ -103,11 +75,21 @@ public class MainMenuManager : MonoBehaviour
     {
         CurrencyManager.Instance.OnCreditsChanged += UpdateCreditText;
         UpdateCreditText(CurrencyManager.Instance.Credits);
+
+        ShopManager.Instance.OnDataUnlocked += UpdateShipTypeLocks;
+        ShopManager.Instance.OnDataUnlocked += UpdateShipColorLocks;
+
+        SpaceshipManager.Instance.OnShipChanged += InstantiateSpaceship;
     }
 
     private void OnDisable()
     {
         CurrencyManager.Instance.OnCreditsChanged -= UpdateCreditText;
+
+        ShopManager.Instance.OnDataUnlocked -= UpdateShipTypeLocks;
+        ShopManager.Instance.OnDataUnlocked -= UpdateShipColorLocks;
+
+        SpaceshipManager.Instance.OnShipChanged -= InstantiateSpaceship;
     }
     #endregion
 
@@ -123,7 +105,7 @@ public class MainMenuManager : MonoBehaviour
         }
 
         Vector3 spawnPosition = m_Spawnpoint.position + SpaceshipManager.Instance.GetSpawnOffset(currentSpaceShip.shipType);
-        
+
         m_Spaceship = SpaceshipManager.Instance.InstantiateCurrentSpaceship(spawnPosition, m_SpawnRotation);
     }
     #endregion
@@ -139,91 +121,11 @@ public class MainMenuManager : MonoBehaviour
 
         UpdateShipTypeLocks();
         UpdateShipColorLocks();
-        UpdateShipTypeShop();
-        UpdateShipColorShop();
-
+        ShopManager.Instance.UpdateShipTypeShop();
+        ShopManager.Instance.UpdateShipColorShop();
     }
 
-    private void UpdateTargetFramerateDropdown()
-    {
-        switch (Application.targetFrameRate)
-        {
-            case -1:
-                m_TargetFramerateDropdown.value = 0;
-                break;
-            case 60:
-                m_TargetFramerateDropdown.value = 1;
-                break;
-            case 120:
-                m_TargetFramerateDropdown.value = 2;
-                break;
-            case 144:
-                m_TargetFramerateDropdown.value = 3;
-                break;
-            case 200:
-                m_TargetFramerateDropdown.value = 4;
-                break;
-            default:
-                m_TargetFramerateDropdown.value = 1;
-                break;
-        }
-    }
-
-    private void UpdateMotionControlsDropdown()
-    {
-        if (GameManager.Instance.m_MotionControls && !GameManager.Instance.m_TouchControls) // Gyro
-        {
-            m_MotionControlsDropdown.value = 0;
-        }
-        else if (!GameManager.Instance.m_MotionControls && GameManager.Instance.m_TouchControls) // Touch
-        {
-            m_MotionControlsDropdown.value = 1;
-        }
-        else
-        {
-            m_MotionControlsDropdown.value = 2;
-        }
-    }
-
-    private void UpdateDynamicResolutionDropdown()
-    {
-        m_DynamicResolutionDropdown.value = GameManager.Instance.m_DynamicResolutionActive ? 1 : 0;
-    }
-
-    private void UpdateCreditText(int newCredits)
-    {
-        m_CreditText.text = newCredits.ToString() + (newCredits == 1 ? " credit" : " credits");
-    }
-
-    private void UpdateLeaderboard(LeaderboardSaveData data)
-    {
-        // Sorting
-        data.leaderboard = data.leaderboard.OrderByDescending(score => score.score).ToList();
-
-        StringBuilder sb = new();
-
-        for (int i = 0; i < data.leaderboard.Count; i++)
-        {
-            if (i >= 10) break;
-
-            sb.Append((i + 1).ToString())
-              .Append(". ")
-              .Append(data.leaderboard[i].playerName)
-              .Append(" - ")
-              .Append(data.leaderboard[i].score.ToString())
-              .Append(" points\n");
-        }
-
-        for (int i = data.leaderboard.Count; i < 10; i++)
-        {
-            sb.Append((i + 1).ToString())
-              .Append(". \n");
-        }
-
-        // Finally, set the text of the leaderboard UI text
-        m_LeaderboardText.text = sb.ToString();
-    }
-
+    // Locks for the select screen, not the shop
     private void UpdateShipTypeLocks()
     {
         for (int i = 0; i < m_ShipTypeSettingsButtons.Length; i++)
@@ -277,47 +179,89 @@ public class MainMenuManager : MonoBehaviour
             m_ShipColorSettingsButtons[i] = button;
         }
     }
+    #endregion
 
-    private void UpdateShipTypeShop()
+    #region Settings UI Updates
+    private void UpdateTargetFramerateDropdown()
     {
-        for (int i = 0; i < m_ShipTypeShopButtons.Length; i++)
+        switch (Application.targetFrameRate)
         {
-            ShipTypeButton button = m_ShipTypeShopButtons[i];
-            if (i < GameManager.Instance.m_UnlockedShips.Count && GameManager.Instance.m_UnlockedShips[button.shipType])
-            { // Cannot interact with the button (ship unlocked)
-                button.iconImage.sprite = m_SoldImage;
-                button.iconImage.raycastTarget = true;
-                button.button.interactable = false;
-            }
-            else
-            { // Can interact with the button (ship locked)
-                button.iconImage.sprite = m_CartImage;
-                button.iconImage.raycastTarget = false;
-                button.button.interactable = true;
-            }
-            m_ShipTypeShopButtons[i] = button;
+            case -1:
+                m_TargetFramerateDropdown.value = 0;
+                break;
+            case 60:
+                m_TargetFramerateDropdown.value = 1;
+                break;
+            case 120:
+                m_TargetFramerateDropdown.value = 2;
+                break;
+            case 144:
+                m_TargetFramerateDropdown.value = 3;
+                break;
+            case 200:
+                m_TargetFramerateDropdown.value = 4;
+                break;
+            default:
+                m_TargetFramerateDropdown.value = 1;
+                break;
         }
     }
 
-    private void UpdateShipColorShop()
+    private void UpdateMotionControlsDropdown()
     {
-        for (int i = 0; i < m_ShipColorShopButtons.Length; i++)
+        if (GameManager.Instance.m_MotionControls && !GameManager.Instance.m_TouchControls) // Gyro
         {
-            ShipColorButton button = m_ShipColorShopButtons[i];
-            if (i < GameManager.Instance.m_UnlockedColors.Count && GameManager.Instance.m_UnlockedColors[button.shipColor])
-            { // Cannot interact with the button (color unlocked)
-                button.iconImage.sprite = m_SoldImage;
-                button.iconImage.raycastTarget = true;
-                button.button.interactable = false;
-            }
-            else
-            { // Can interact with the button (color locked)
-                button.iconImage.sprite = m_CartImage;
-                button.iconImage.raycastTarget = false;
-                button.button.interactable = true;
-            }
-            m_ShipColorShopButtons[i] = button;
+            m_MotionControlsDropdown.value = 0;
         }
+        else if (!GameManager.Instance.m_MotionControls && GameManager.Instance.m_TouchControls) // Touch
+        {
+            m_MotionControlsDropdown.value = 1;
+        }
+        else
+        {
+            m_MotionControlsDropdown.value = 2;
+        }
+    }
+
+    private void UpdateDynamicResolutionDropdown()
+    {
+        m_DynamicResolutionDropdown.value = GameManager.Instance.m_DynamicResolutionActive ? 1 : 0;
+    }
+    #endregion
+
+    #region Other UI Updates
+    private void UpdateCreditText(int newCredits)
+    {
+        m_CreditText.text = newCredits.ToString() + (newCredits == 1 ? " credit" : " credits");
+    }
+
+    private void UpdateLeaderboard(LeaderboardSaveData data)
+    {
+        // Sorting
+        data.leaderboard = data.leaderboard.OrderByDescending(score => score.score).ToList();
+
+        StringBuilder sb = new();
+
+        for (int i = 0; i < data.leaderboard.Count; i++)
+        {
+            if (i >= 10) break;
+
+            sb.Append((i + 1).ToString())
+              .Append(". ")
+              .Append(data.leaderboard[i].playerName)
+              .Append(" - ")
+              .Append(data.leaderboard[i].score.ToString())
+              .Append(" points\n");
+        }
+
+        for (int i = data.leaderboard.Count; i < 10; i++)
+        {
+            sb.Append((i + 1).ToString())
+              .Append(". \n");
+        }
+
+        // Finally, set the text of the leaderboard UI text
+        m_LeaderboardText.text = sb.ToString();
     }
     #endregion
 
@@ -331,30 +275,6 @@ public class MainMenuManager : MonoBehaviour
         }
 
         GameManager.Instance.m_CurrentName = name;
-
-        SaveSystem.Save();
-    }
-
-    public void ChangeCurrentSpaceshipType(int newShipType)
-    {
-        ShipType newShip = (ShipType)newShipType;
-        if (newShip == GameManager.Instance.m_CurrentSpaceShip.shipType) return;
-
-        GameManager.Instance.m_CurrentSpaceShip.shipType = newShip;
-        InstantiateSpaceship();
-        SoundManager.Instance.PlaySelectShipSound();
-
-        SaveSystem.Save();
-    }
-
-    public void ChangeCurrentSpaceshipColor(int newShipColor)
-    {
-        ShipColor newColor = (ShipColor)newShipColor;
-        if (newColor == GameManager.Instance.m_CurrentSpaceShip.shipColor) return;
-
-        GameManager.Instance.m_CurrentSpaceShip.shipColor = (ShipColor)newShipColor;
-        InstantiateSpaceship();
-        SoundManager.Instance.PlaySelectColorSound();
 
         SaveSystem.Save();
     }
@@ -446,63 +366,25 @@ public class MainMenuManager : MonoBehaviour
         // Fade in the black panel and load the new scene
         FadeManager.Instance.FadeInAndLoadScene(sceneName);
     }
-
-    public void SetEventSystemHandler(MenuEventSystemHandler handler)
-    {
-        if (handler == null)
-        {
-            Debug.LogError("MenuEventSystemHandler is null.");
-            return;
-        }
-
-        m_CurrentEventSystemHandler = handler;
-    }
-    #endregion
-
-    #region Unlockables
-    public void UnlockData(ItemData data)
-    {
-        if (CurrencyManager.Instance.Credits < data.m_Price)
-        {
-            Debug.LogWarning("Not enough credits to unlock this item.");
-            SoundManager.Instance.PlayErrorSound();
-            return;
-        }
-
-        switch (data.m_ItemType)
-        {
-            case ItemData.ItemType.Ship:
-                UnlockShip(data);
-                break;
-            case ItemData.ItemType.Color:
-                UnlockColor(data);
-                break;
-            default:
-                Debug.LogWarning("Invalid item type.");
-                break;
-        }
-
-        CurrencyManager.Instance.RemoveCredits(data.m_Price);
-        SoundManager.Instance.PlayBuySound();
-        m_CurrentEventSystemHandler.SelectDefaultGameObject();
-
-        SaveSystem.Save();
-    }
-
-    private void UnlockShip(ItemData data)
-    {
-        GameManager.Instance.UnlockShipType(data.m_ID);
-
-        UpdateShipTypeLocks();
-        UpdateShipTypeShop();
-    }
-
-    private void UnlockColor(ItemData data)
-    {
-        GameManager.Instance.UnlockShipColor(data.m_ID);
-
-        UpdateShipColorLocks();
-        UpdateShipColorShop();
-    }
     #endregion
 }
+
+#region Structures
+[Serializable]
+public struct ShipTypeButton
+{
+    public ShipType shipType;
+    public Button button;
+    public GameObject iconObject;
+    public Image iconImage;
+}
+
+[Serializable]
+public struct ShipColorButton
+{
+    public ShipColor shipColor;
+    public Button button;
+    public GameObject iconObject;
+    public Image iconImage;
+}
+#endregion

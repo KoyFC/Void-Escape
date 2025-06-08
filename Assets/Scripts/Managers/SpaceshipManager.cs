@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public class SpaceshipManager : MonoBehaviour
@@ -13,11 +14,18 @@ public class SpaceshipManager : MonoBehaviour
     }
     #endregion
 
-    #region Variables
+    #region Singleton
     private static SpaceshipManager m_Instance = null;
     public static SpaceshipManager Instance => m_Instance;
+    #endregion
 
+    #region Variables
+    [Header("Spaceship Prefabs")]
     [SerializeField] private List<SpaceshipVariant> spaceshipPrefabs;
+    #endregion
+
+    #region Events
+    public event Action OnShipChanged = null;
     #endregion
 
     #region Main Methods
@@ -45,6 +53,7 @@ public class SpaceshipManager : MonoBehaviour
     }
     #endregion
 
+    #region Getters
     public GameObject GetSpaceshipPrefab(ShipType type, ShipColor color)
     {
         foreach (SpaceshipVariant ship in spaceshipPrefabs)
@@ -68,17 +77,60 @@ public class SpaceshipManager : MonoBehaviour
         }
         return Vector3.zero;
     }
+    #endregion
+
+    public void ChangeSpaceshipPart(ItemData itemData)
+    {
+        if (itemData == null) return;
+
+        switch (itemData.m_ItemType)
+        {
+            case ItemData.ItemType.Ship:
+                ChangeCurrentSpaceshipType(itemData.m_ID);
+                break;
+            case ItemData.ItemType.Color:
+                ChangeCurrentSpaceshipColor(itemData.m_ID);
+                break;
+            default:
+                Debug.LogWarning("Invalid item type for spaceship part change.");
+                break;
+        }
+    }
+
+    private void ChangeCurrentSpaceshipType(int newShipType)
+    {
+        ShipType newShip = (ShipType)newShipType;
+        if (newShip == GameManager.Instance.m_CurrentSpaceShip.shipType) return;
+
+        GameManager.Instance.m_CurrentSpaceShip.shipType = newShip;
+        SoundManager.Instance.PlaySelectShipSound();
+        OnShipChanged?.Invoke();
+
+        SaveSystem.Save();
+    }
+
+    private void ChangeCurrentSpaceshipColor(int newShipColor)
+    {
+        ShipColor newColor = (ShipColor)newShipColor;
+        if (newColor == GameManager.Instance.m_CurrentSpaceShip.shipColor) return;
+
+        GameManager.Instance.m_CurrentSpaceShip.shipColor = (ShipColor)newShipColor;
+        SoundManager.Instance.PlaySelectColorSound();
+        OnShipChanged?.Invoke();
+
+        SaveSystem.Save();
+    }
 }
 
 #region Public Structures
-[System.Serializable]
+[Serializable]
 public struct SpaceshipAttributes
 {
     public ShipType shipType;
     public ShipColor shipColor;
 }
 
-[System.Serializable]
+[Serializable]
 public enum ShipType
 {
     BIRD,
@@ -87,7 +139,7 @@ public enum ShipType
     DOUBLE_CANNON
 }
 
-[System.Serializable]
+[Serializable]
 public enum ShipColor
 {
     NEUTRAL,

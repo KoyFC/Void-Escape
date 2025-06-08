@@ -278,13 +278,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
-        m_MethodName: ChangeCurrentSpaceshipType
-        m_Mode: 3
+      - m_Target: {fileID: 708469882}
+        m_TargetAssemblyTypeName: SpaceshipManager, Assembly-CSharp
+        m_MethodName: ChangeSpaceshipPart
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: 59f9200242676cc439d1692d7098f94c, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
@@ -630,13 +630,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
-        m_MethodName: ChangeCurrentSpaceshipColor
-        m_Mode: 3
+      - m_Target: {fileID: 708469882}
+        m_TargetAssemblyTypeName: SpaceshipManager, Assembly-CSharp
+        m_MethodName: ChangeSpaceshipPart
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: c99219a04e229ed41bd2af58a6febe52, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -899,14 +899,26 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1210338050}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 6e595c31f2ef3984b9f79c61dd0e81b3, type: 2}
           m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -2539,13 +2551,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
-        m_MethodName: ChangeCurrentSpaceshipColor
-        m_Mode: 3
+      - m_Target: {fileID: 708469882}
+        m_TargetAssemblyTypeName: SpaceshipManager, Assembly-CSharp
+        m_MethodName: ChangeSpaceshipPart
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: 7e13ac2ec4c0ebb448ab0c709f1fca0e, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
@@ -4195,14 +4207,26 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1210338050}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 59f9200242676cc439d1692d7098f94c, type: 2}
           m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 3
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -4508,8 +4532,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1210338050}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
@@ -4717,13 +4741,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
-        m_MethodName: ChangeCurrentSpaceshipType
-        m_Mode: 3
+      - m_Target: {fileID: 708469882}
+        m_TargetAssemblyTypeName: SpaceshipManager, Assembly-CSharp
+        m_MethodName: ChangeSpaceshipPart
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: a877fd3f6a9909c499d6a6a22aa6fb4d, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5432,13 +5456,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
-        m_MethodName: ChangeCurrentSpaceshipColor
-        m_Mode: 3
+      - m_Target: {fileID: 708469882}
+        m_TargetAssemblyTypeName: SpaceshipManager, Assembly-CSharp
+        m_MethodName: ChangeSpaceshipPart
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: 8795a057581b67c4da453bd4ee6b34e8, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
@@ -6226,14 +6250,26 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1210338050}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: a877fd3f6a9909c499d6a6a22aa6fb4d, type: 2}
           m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -6623,6 +6659,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 698191925}
   m_CullTransparentMesh: 1
+--- !u!114 &708469882 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4078727323876030712, guid: 9277b8cb76fc4ef44b2126b8062689b4, type: 3}
+  m_PrefabInstance: {fileID: 1660173991}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 653aec9a42d90e34ba80da14f4c2bee5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &728400032
 GameObject:
   m_ObjectHideFlags: 0
@@ -9026,34 +9073,6 @@ MonoBehaviour:
     button: {fileID: 311027178}
     iconObject: {fileID: 861678000}
     iconImage: {fileID: 861678003}
-  m_ShipTypeShopButtons:
-  - shipType: 1
-    button: {fileID: 79922771}
-    iconObject: {fileID: 28415890}
-    iconImage: {fileID: 28415892}
-  - shipType: 2
-    button: {fileID: 625530199}
-    iconObject: {fileID: 1342172845}
-    iconImage: {fileID: 1342172847}
-  - shipType: 3
-    button: {fileID: 424486109}
-    iconObject: {fileID: 908911826}
-    iconImage: {fileID: 908911828}
-  m_ShipColorShopButtons:
-  - shipColor: 1
-    button: {fileID: 1903527831}
-    iconObject: {fileID: 122533286}
-    iconImage: {fileID: 122533288}
-  - shipColor: 2
-    button: {fileID: 461365723}
-    iconObject: {fileID: 1292157468}
-    iconImage: {fileID: 1292157470}
-  - shipColor: 3
-    button: {fileID: 1887488505}
-    iconObject: {fileID: 112960998}
-    iconImage: {fileID: 112961000}
-  m_CartImage: {fileID: -53500078, guid: 20720c7f609ea9b42a5eb7dcc76d3e36, type: 3}
-  m_SoldImage: {fileID: -1093671998, guid: ab104ee4115d9a541a5ae7506ad13db9, type: 3}
 --- !u!4 &903250277
 Transform:
   m_ObjectHideFlags: 0
@@ -12249,6 +12268,78 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1199316008}
   m_CullTransparentMesh: 1
+--- !u!1 &1210338049
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1210338051}
+  - component: {fileID: 1210338050}
+  m_Layer: 0
+  m_Name: Shop Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1210338050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210338049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b446678f2abd97409771a5852a5d480, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ShipTypeShopButtons:
+  - shipType: 1
+    button: {fileID: 79922771}
+    iconObject: {fileID: 28415890}
+    iconImage: {fileID: 28415892}
+  - shipType: 2
+    button: {fileID: 625530199}
+    iconObject: {fileID: 1342172845}
+    iconImage: {fileID: 1342172847}
+  - shipType: 3
+    button: {fileID: 424486109}
+    iconObject: {fileID: 908911826}
+    iconImage: {fileID: 908911828}
+  m_ShipColorShopButtons:
+  - shipColor: 1
+    button: {fileID: 1903527831}
+    iconObject: {fileID: 122533286}
+    iconImage: {fileID: 122533288}
+  - shipColor: 2
+    button: {fileID: 461365723}
+    iconObject: {fileID: 1292157468}
+    iconImage: {fileID: 1292157470}
+  - shipColor: 3
+    button: {fileID: 1887488505}
+    iconObject: {fileID: 112960998}
+    iconImage: {fileID: 112961000}
+  m_CartImage: {fileID: -53500078, guid: 20720c7f609ea9b42a5eb7dcc76d3e36, type: 3}
+  m_SoldImage: {fileID: -1093671998, guid: ab104ee4115d9a541a5ae7506ad13db9, type: 3}
+--- !u!4 &1210338051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210338049}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 833.3734, y: 576.3964, z: 1820.2719}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1215329060
 GameObject:
   m_ObjectHideFlags: 0
@@ -14117,13 +14208,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
-        m_MethodName: ChangeCurrentSpaceshipType
-        m_Mode: 3
+      - m_Target: {fileID: 708469882}
+        m_TargetAssemblyTypeName: SpaceshipManager, Assembly-CSharp
+        m_MethodName: ChangeSpaceshipPart
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: 6e595c31f2ef3984b9f79c61dd0e81b3, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
@@ -15358,13 +15449,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
-        m_MethodName: ChangeCurrentSpaceshipColor
-        m_Mode: 3
+      - m_Target: {fileID: 708469882}
+        m_TargetAssemblyTypeName: SpaceshipManager, Assembly-CSharp
+        m_MethodName: ChangeSpaceshipPart
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: 990971a07b125fe48bd485e7a1fe0693, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
@@ -15826,7 +15917,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: v0.27.2
+  m_text: v0.27.3
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
@@ -17481,8 +17572,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1210338050}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
@@ -17953,8 +18044,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1210338050}
+        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
@@ -18229,13 +18320,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 903250276}
-        m_TargetAssemblyTypeName: MainMenuManager, Project.Scripts.Managers
-        m_MethodName: ChangeCurrentSpaceshipType
-        m_Mode: 3
+      - m_Target: {fileID: 708469882}
+        m_TargetAssemblyTypeName: SpaceshipManager, Assembly-CSharp
+        m_MethodName: ChangeSpaceshipPart
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: f38a689ab4b8dec4b8d8ae13250837a5, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -21236,6 +21327,7 @@ SceneRoots:
   - {fileID: 6189251973324598724}
   - {fileID: 1386254056287334798}
   - {fileID: 903250277}
+  - {fileID: 1210338051}
   - {fileID: 6211867105333800816}
   - {fileID: 1660173991}
   - {fileID: 1155756175}
