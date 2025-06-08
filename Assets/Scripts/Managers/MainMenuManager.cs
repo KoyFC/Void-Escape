@@ -336,16 +336,24 @@ public class MainMenuManager : MonoBehaviour
 
     public void ChangeCurrentSpaceshipType(int newShipType)
     {
-        GameManager.Instance.m_CurrentSpaceShip.shipType = (ShipType)newShipType;
+        ShipType newShip = (ShipType)newShipType;
+        if (newShip == GameManager.Instance.m_CurrentSpaceShip.shipType) return;
+
+        GameManager.Instance.m_CurrentSpaceShip.shipType = newShip;
         InstantiateSpaceship();
+        SoundManager.Instance.PlaySelectShipSound();
 
         SaveSystem.Save();
     }
 
     public void ChangeCurrentSpaceshipColor(int newShipColor)
     {
+        ShipColor newColor = (ShipColor)newShipColor;
+        if (newColor == GameManager.Instance.m_CurrentSpaceShip.shipColor) return;
+
         GameManager.Instance.m_CurrentSpaceShip.shipColor = (ShipColor)newShipColor;
         InstantiateSpaceship();
+        SoundManager.Instance.PlaySelectColorSound();
 
         SaveSystem.Save();
     }

@@ -46,28 +46,32 @@ public class SaveSystem
         SavePlayerData();
         SaveLeaderboardData();
         SaveSettingsData();
+
+        ES3.CreateBackup(SaveDataFileName());
+        ES3.CreateBackup(LeaderboardFileName());
+        ES3.CreateBackup(SettingsFileName());
     }
 
     public static void SavePlayerData()
     {
-        ES3.Save("currentName", m_SaveData.playerData.currentName, SaveDataFileName());
-        ES3.Save("credits", m_SaveData.playerData.credits, SaveDataFileName());
-        ES3.Save("unlockedShipTypes", m_SaveData.playerData.unlockedShipTypes, SaveDataFileName());
-        ES3.Save("unlockedShipColors", m_SaveData.playerData.unlockedShipColors, SaveDataFileName());
-        ES3.Save("currentSpaceship", m_SaveData.playerData.currentSpaceship, SaveDataFileName());
+        SaveDataToFile("currentName", m_SaveData.playerData.currentName, SaveDataFileName());
+        SaveDataToFile("credits", m_SaveData.playerData.credits, SaveDataFileName());
+        SaveDataToFile("unlockedShipTypes", m_SaveData.playerData.unlockedShipTypes, SaveDataFileName());
+        SaveDataToFile("unlockedShipColors", m_SaveData.playerData.unlockedShipColors, SaveDataFileName());
+        SaveDataToFile("currentSpaceship", m_SaveData.playerData.currentSpaceship, SaveDataFileName());
     }
 
     public static void SaveLeaderboardData()
     {
-        ES3.Save("leaderboard", m_SaveData.leaderboardData.leaderboard, LeaderboardFileName());
+        SaveDataToFile("leaderboard", m_SaveData.leaderboardData.leaderboard, LeaderboardFileName());
     }
 
     public static void SaveSettingsData()
     {
-        ES3.Save("targetFPS", m_SaveData.settingsData.targetFPS, SettingsFileName());
-        ES3.Save("motionControls", m_SaveData.settingsData.motionControls, SettingsFileName());
-        ES3.Save("touchControls", m_SaveData.settingsData.touchControls, SettingsFileName());
-        ES3.Save("dynamicResolution", m_SaveData.settingsData.dynamicResolution, SettingsFileName());
+        SaveDataToFile("targetFPS", m_SaveData.settingsData.targetFPS, SettingsFileName());
+        SaveDataToFile("motionControls", m_SaveData.settingsData.motionControls, SettingsFileName());
+        SaveDataToFile("touchControls", m_SaveData.settingsData.touchControls, SettingsFileName());
+        SaveDataToFile("dynamicResolution", m_SaveData.settingsData.dynamicResolution, SettingsFileName());
     }
 
     public static void HandleSaveData()
@@ -84,6 +88,11 @@ public class SaveSystem
         LoadSettingsData();
     }
 
+    private static void SaveDataToFile<T>(string key, T data, string fileName)
+    {
+        ES3.Save(key, data, fileName);
+    }
+
     // POO Classes coming in clutch
     private static T CheckAndLoad<T>(string key, string fileName, T defaultValue)
     {
@@ -97,9 +106,19 @@ public class SaveSystem
         }
         catch (Exception e)
         {
-            #if UNITY_EDITOR
-            Debug.LogWarning($"Failed to load key '{key}' from '{fileName}': {e.Message}. Resetting to default.");
-            #endif
+#if UNITY_EDITOR
+            Debug.LogWarning($"Failed to load key '{key}' from '{fileName}': {e.Message}. Trying to load backup.");
+#endif
+
+            if (ES3.RestoreBackup(fileName))
+            {
+                // If the backup was restored successfully, try loading again.
+                return CheckAndLoad(key, fileName, defaultValue);
+            }
+
+#if UNITY_EDITOR
+            Debug.LogWarning($"Failed to load backup of key '{key}' from '{fileName}': {e.Message}. Resetting to default.");
+#endif
 
             // If the save is corrupt, we delete the file and re-save the default value.
             if (File.Exists(fileName)) File.Delete(fileName);
