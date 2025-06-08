@@ -148,8 +148,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_SceneManager: {fileID: 11400000, guid: 606c4ba04b6821d47a88934ca09823f4, type: 2}
-  m_BlackPanel: {fileID: 4722334987020540652}
+  m_PanelImage: {fileID: 1182176428629034919}
   m_PanelFadeTime: 1
+  m_PanelFadeDelay: 0.5
   m_SceneLoadDelay: 0.5
 --- !u!1 &4722334987020540652
 GameObject:

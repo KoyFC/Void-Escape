@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 using System.Text;
 using System.Linq;
 using System.Collections;
 using TMPro;
-using System;
+using DG.Tweening;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -358,6 +359,7 @@ public class MainMenuManager : MonoBehaviour
         SaveSystem.Save();
     }
 
+    // Toggles the spaceship model visibility in the main menu. Called by some buttons
     public void SetShipModelActive(bool active)
     {
         m_Spaceship.SetActive(active);
@@ -429,7 +431,7 @@ public class MainMenuManager : MonoBehaviour
     {
         GameManager.Instance.ResetData(dataToReset);
 
-        FadeManager.Instance.FadeOutAndLoadScene("MainMenuScene");
+        FadeManager.Instance.FadeInAndLoadScene("MainMenuScene");
     }
 
     public void SceneTransitionForUI(string sceneName)
@@ -439,18 +441,10 @@ public class MainMenuManager : MonoBehaviour
 
     private IEnumerator SceneTransitionCoroutine(string sceneName)
     {
-        // Fade out the UI
-        float elapsedTime = 0f;
-        while (elapsedTime < m_UIFadeTime)
-        {
-            elapsedTime += Time.deltaTime;
-            m_MainMenuCanvas.alpha = Mathf.Lerp(1f, 0f, elapsedTime / m_UIFadeTime);
-            yield return null;
-        }
-        m_MainMenuCanvas.alpha = 0f;
+        yield return m_MainMenuCanvas.DOFade(0f, m_UIFadeTime).WaitForCompletion();
 
         // Fade in the black panel and load the new scene
-        FadeManager.Instance.FadeOutAndLoadScene(sceneName);
+        FadeManager.Instance.FadeInAndLoadScene(sceneName);
     }
 
     public void SetEventSystemHandler(MenuEventSystemHandler handler)
