@@ -6,6 +6,8 @@ public class ShipDataSO : ItemDataSO
     [Header("Ship Data")]
     [SerializeField] private ShipType m_ShipType = ShipType.BIRD;
 
-    public override ItemType Type => ItemType.Ship;
     public override int ID => (int)m_ShipType;
+
+    public override ItemType Type => ItemType.Ship;
+    public ShipType ShipType => m_ShipType;
 }

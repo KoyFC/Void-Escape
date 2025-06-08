@@ -102,7 +102,7 @@ public class SpaceshipManager : MonoBehaviour
         ShipType newShip = (ShipType)newShipType;
         if (newShip == GameManager.Instance.m_CurrentSpaceShip.shipType) return;
 
-        GameManager.Instance.m_CurrentSpaceShip.shipType = newShip;
+        GameManager.Instance.m_CurrentSpaceShip.SetShipType(newShip);
         SoundManager.Instance.PlaySelectShipSound();
         OnShipChanged?.Invoke();
 
@@ -114,37 +114,10 @@ public class SpaceshipManager : MonoBehaviour
         ShipColor newColor = (ShipColor)newShipColor;
         if (newColor == GameManager.Instance.m_CurrentSpaceShip.shipColor) return;
 
-        GameManager.Instance.m_CurrentSpaceShip.shipColor = (ShipColor)newShipColor;
+        GameManager.Instance.m_CurrentSpaceShip.SetShipColor(newColor);
         SoundManager.Instance.PlaySelectColorSound();
         OnShipChanged?.Invoke();
 
         SaveSystem.Save();
     }
 }
-
-#region Public Structures
-[Serializable]
-public struct SpaceshipAttributes
-{
-    public ShipType shipType;
-    public ShipColor shipColor;
-}
-
-[Serializable]
-public enum ShipType
-{
-    BIRD,
-    FLAT,
-    STINGER,
-    DOUBLE_CANNON
-}
-
-[Serializable]
-public enum ShipColor
-{
-    NEUTRAL,
-    RED,
-    BLUE,
-    YELLOW
-}
-#endregion

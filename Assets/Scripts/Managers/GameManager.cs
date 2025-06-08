@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +11,6 @@ public class GameManager : MonoBehaviour
 
     #region Variables
     public string m_CurrentName = "CoolShip";
-    // private List<PlayerScore> m_Leaderboard = new();
     private List<PlayerScore> m_Leaderboard = new();
     public Dictionary<ShipType, bool> m_UnlockedShips = new();
     public Dictionary<ShipColor, bool> m_UnlockedColors = new();
@@ -78,8 +76,6 @@ public class GameManager : MonoBehaviour
     {
         m_CurrentName = playerData.currentName;
         CurrencyManager.Instance.SetCredits(playerData.credits);
-        // m_UnlockedShips = playerData.unlockedShips;
-        // m_UnlockedColors = playerData.unlockedColors;
         m_UnlockedShips = playerData.unlockedShipTypes;
         m_UnlockedColors = playerData.unlockedShipColors;
 
@@ -111,7 +107,7 @@ public class GameManager : MonoBehaviour
         m_Leaderboard.Add(newPlayer);
     }
 
-    // These methods are called by the MainMenuManager, which are in turn called by buttons to unlock ships and colors.
+    // These methods are called by the ShopManager, which are in turn called by buttons to unlock ships and colors.
     public void UnlockShipType(int shipType)
     {
         ShipType selectedShipType = (ShipType)shipType;

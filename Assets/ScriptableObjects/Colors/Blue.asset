@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: Blue
   m_EditorClassIdentifier: 
   m_Price: 500
-  m_Color: 2
+  m_ShipColor: 2
+  m_Tint: {r: 1, g: 1, b: 1, a: 1}
+  m_HueShift: 0

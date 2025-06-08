@@ -151,11 +151,7 @@ public class SaveSystem
         };
         m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColors);
 
-        SpaceshipAttributes defaultSpaceship = new SpaceshipAttributes
-        {
-            shipType = ShipType.BIRD,
-            shipColor = ShipColor.NEUTRAL
-        };
+        SpaceshipAttributes defaultSpaceship = new SpaceshipAttributes(ShipType.BIRD, ShipColor.NEUTRAL);
         m_SaveData.playerData.currentSpaceship = CheckAndLoad("currentSpaceship", SaveDataFileName(), defaultSpaceship);
 
         GameManager.Instance.Load(m_SaveData.playerData);
