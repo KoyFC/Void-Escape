@@ -42,22 +42,22 @@ public class ShopManager : MonoBehaviour
     #endregion
 
     #region Public Methods
-    public void UnlockData(ItemData data)
+    public void UnlockData(ItemDataSO item)
     {
-        if (CurrencyManager.Instance.Credits < data.m_Price)
+        if (CurrencyManager.Instance.Credits < item.Price)
         {
             Debug.LogWarning("Not enough credits to unlock this item.");
             SoundManager.Instance.PlayErrorSound();
             return;
         }
 
-        switch (data.m_ItemType)
+        switch (item.Type)
         {
-            case ItemData.ItemType.Ship:
-                UnlockShip(data);
+            case ItemDataSO.ItemType.Ship:
+                UnlockShip(item);
                 break;
-            case ItemData.ItemType.Color:
-                UnlockColor(data);
+            case ItemDataSO.ItemType.Color:
+                UnlockColor(item);
                 break;
             default:
                 Debug.LogWarning("Invalid item type.");
@@ -65,7 +65,7 @@ public class ShopManager : MonoBehaviour
         }
         OnDataUnlocked?.Invoke();
 
-        CurrencyManager.Instance.RemoveCredits(data.m_Price);
+        CurrencyManager.Instance.RemoveCredits(item.Price);
         SoundManager.Instance.PlayBuySound();
 
         m_CurrentEventSystemHandler.SelectDefaultGameObject();
@@ -73,15 +73,15 @@ public class ShopManager : MonoBehaviour
         SaveSystem.Save();
     }
 
-    private void UnlockShip(ItemData data)
+    private void UnlockShip(ItemDataSO ship)
     {
-        GameManager.Instance.UnlockShipType(data.m_ID);
+        GameManager.Instance.UnlockShipType(ship.ID);
         UpdateShipTypeShop();
     }
 
-    private void UnlockColor(ItemData data)
+    private void UnlockColor(ItemDataSO color)
     {
-        GameManager.Instance.UnlockShipColor(data.m_ID);
+        GameManager.Instance.UnlockShipColor(color.ID);
         UpdateShipColorShop();
     }
 

@@ -283,8 +283,8 @@ MonoBehaviour:
         m_MethodName: ChangeSpaceshipPart
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 59f9200242676cc439d1692d7098f94c, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: 92e858bbaadf81e468a14e5ba42278ef, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
@@ -635,8 +635,8 @@ MonoBehaviour:
         m_MethodName: ChangeSpaceshipPart
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: c99219a04e229ed41bd2af58a6febe52, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: ea6ffa5b92da0c146868d71c8c6b16f0, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -904,21 +904,9 @@ MonoBehaviour:
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 6e595c31f2ef3984b9f79c61dd0e81b3, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: 634d64b15324a2040bf3209e4f60dd4e, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -2556,8 +2544,8 @@ MonoBehaviour:
         m_MethodName: ChangeSpaceshipPart
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 7e13ac2ec4c0ebb448ab0c709f1fca0e, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: fc816194a378c464fb427d2e204e37b4, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
@@ -4212,21 +4200,9 @@ MonoBehaviour:
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 59f9200242676cc439d1692d7098f94c, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: 92e858bbaadf81e468a14e5ba42278ef, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 3
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -4537,8 +4513,8 @@ MonoBehaviour:
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 8795a057581b67c4da453bd4ee6b34e8, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: ed25d13e10ba1f146a94ad8133dc389c, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
@@ -4746,8 +4722,8 @@ MonoBehaviour:
         m_MethodName: ChangeSpaceshipPart
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: a877fd3f6a9909c499d6a6a22aa6fb4d, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: cb3934642b6cfee4ba46101200bb5334, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5461,8 +5437,8 @@ MonoBehaviour:
         m_MethodName: ChangeSpaceshipPart
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 8795a057581b67c4da453bd4ee6b34e8, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: ed25d13e10ba1f146a94ad8133dc389c, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
@@ -6255,21 +6231,9 @@ MonoBehaviour:
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: a877fd3f6a9909c499d6a6a22aa6fb4d, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: cb3934642b6cfee4ba46101200bb5334, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 2
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -14213,8 +14177,8 @@ MonoBehaviour:
         m_MethodName: ChangeSpaceshipPart
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 6e595c31f2ef3984b9f79c61dd0e81b3, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: 634d64b15324a2040bf3209e4f60dd4e, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
@@ -15454,8 +15418,8 @@ MonoBehaviour:
         m_MethodName: ChangeSpaceshipPart
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 990971a07b125fe48bd485e7a1fe0693, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: c7dd86edcac8b0640b6ebbff6a50adad, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
@@ -15917,7 +15881,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: v0.27.3
+  m_text: v0.27.4
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
@@ -17577,8 +17541,8 @@ MonoBehaviour:
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 7e13ac2ec4c0ebb448ab0c709f1fca0e, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: fc816194a378c464fb427d2e204e37b4, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
@@ -18049,8 +18013,8 @@ MonoBehaviour:
         m_MethodName: UnlockData
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 990971a07b125fe48bd485e7a1fe0693, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: c7dd86edcac8b0640b6ebbff6a50adad, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
@@ -18325,8 +18289,8 @@ MonoBehaviour:
         m_MethodName: ChangeSpaceshipPart
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: f38a689ab4b8dec4b8d8ae13250837a5, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ItemData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 11400000, guid: f8a3f37e3e6c96a41b8ca858a8b3ca5d, type: 2}
+          m_ObjectArgumentAssemblyTypeName: ItemDataSO, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

@@ -79,17 +79,17 @@ public class SpaceshipManager : MonoBehaviour
     }
     #endregion
 
-    public void ChangeSpaceshipPart(ItemData itemData)
+    public void ChangeSpaceshipPart(ItemDataSO itemData)
     {
         if (itemData == null) return;
 
-        switch (itemData.m_ItemType)
+        switch (itemData.Type)
         {
-            case ItemData.ItemType.Ship:
-                ChangeCurrentSpaceshipType(itemData.m_ID);
+            case ItemDataSO.ItemType.Ship:
+                ChangeCurrentSpaceshipType(itemData.ID);
                 break;
-            case ItemData.ItemType.Color:
-                ChangeCurrentSpaceshipColor(itemData.m_ID);
+            case ItemDataSO.ItemType.Color:
+                ChangeCurrentSpaceshipColor(itemData.ID);
                 break;
             default:
                 Debug.LogWarning("Invalid item type for spaceship part change.");
