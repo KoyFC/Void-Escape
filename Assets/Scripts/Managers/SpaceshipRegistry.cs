@@ -38,8 +38,8 @@ public class SpaceshipRegistry : MonoBehaviour
 
     #region Variables
     [Header("Spaceship Registry")]
-    [SerializeField] private ShipDataSO[] m_ShipTypes;
-    [SerializeField] private ColorDataSO[] m_ShipColors;
+    [SerializeField] private ShipDataSO[] m_ShipTypes = null;
+    [SerializeField] private ColorDataSO[] m_ShipColors = null;
     #endregion
 
     #region Unity Methods

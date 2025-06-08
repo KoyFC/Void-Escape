@@ -160,8 +160,9 @@ public class GameManager : MonoBehaviour
         CurrencyManager.Instance.ResetCredits();
 
         m_UnlockedShips.Clear();
-
         m_UnlockedColors.Clear();
+
+        m_CurrentSpaceShip = new SpaceshipAttributes(ShipType.BIRD, ShipColor.NEUTRAL);
     }
 
     private void ResetLeaderboardData()
