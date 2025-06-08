@@ -9,6 +9,7 @@ public abstract class ItemDataSO : ScriptableObject
         Color
     }
     #region  Variables
+    [Header("Item Data")]
     [SerializeField] protected int m_Price;
     #endregion
 
