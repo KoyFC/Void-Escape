@@ -159,10 +159,12 @@ public class GameManager : MonoBehaviour
         m_CurrentName = "CoolShip";
         CurrencyManager.Instance.ResetCredits();
 
-        m_UnlockedShips.Clear();
-        m_UnlockedColors.Clear();
+        m_UnlockedShips = null;
+        m_UnlockedColors = null;
 
         m_CurrentSpaceShip = new SpaceshipAttributes(ShipType.BIRD, ShipColor.NEUTRAL);
+
+        Destroy(gameObject); // This is so that the GameManager will re-initialize properly. It otherwise causes NullReferenceExceptions when trying to access from MainMenuManager and ShopManager.
     }
 
     private void ResetLeaderboardData()

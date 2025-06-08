@@ -18,7 +18,7 @@ public class MainMenuManager : MonoBehaviour
     [Header("Spaceship Model Settings")]
     [SerializeField] private Transform m_Spawnpoint = null;
     [SerializeField] private float m_RotationSpeed = 20f;
-    private GameObject m_Spaceship = null;
+    private PlayerColorController m_Spaceship = null;
     private Quaternion m_SpawnRotation = Quaternion.identity;
 
     [Header("Fading")]
@@ -79,7 +79,8 @@ public class MainMenuManager : MonoBehaviour
         ShopManager.Instance.OnDataUnlocked += UpdateShipTypeLocks;
         ShopManager.Instance.OnDataUnlocked += UpdateShipColorLocks;
 
-        SpaceshipManager.Instance.OnShipChanged += InstantiateSpaceship;
+        SpaceshipManager.Instance.OnShipTypeChanged += InstantiateSpaceship;
+        SpaceshipManager.Instance.OnShipColorChanged += () => m_Spaceship.SetColor(GameManager.Instance.m_CurrentSpaceShip.colorDataSO);
     }
 
     private void OnDisable()
@@ -89,7 +90,8 @@ public class MainMenuManager : MonoBehaviour
         ShopManager.Instance.OnDataUnlocked -= UpdateShipTypeLocks;
         ShopManager.Instance.OnDataUnlocked -= UpdateShipColorLocks;
 
-        SpaceshipManager.Instance.OnShipChanged -= InstantiateSpaceship;
+        SpaceshipManager.Instance.OnShipTypeChanged -= InstantiateSpaceship;
+        SpaceshipManager.Instance.OnShipColorChanged -= () => m_Spaceship.SetColor(GameManager.Instance.m_CurrentSpaceShip.colorDataSO);
     }
     #endregion
 
@@ -101,7 +103,7 @@ public class MainMenuManager : MonoBehaviour
         if (m_Spaceship != null)
         {
             m_SpawnRotation = m_Spaceship.transform.rotation;
-            Destroy(m_Spaceship);
+            Destroy(m_Spaceship.gameObject);
         }
 
         Vector3 spawnPosition = m_Spawnpoint.position + SpaceshipManager.Instance.GetSpawnOffset(currentSpaceShip.shipType);
@@ -282,7 +284,7 @@ public class MainMenuManager : MonoBehaviour
     // Toggles the spaceship model visibility in the main menu. Called by some buttons
     public void SetShipModelActive(bool active)
     {
-        m_Spaceship.SetActive(active);
+        m_Spaceship.gameObject.SetActive(active);
     }
 
     public void SetTargetFramerate(int fps)

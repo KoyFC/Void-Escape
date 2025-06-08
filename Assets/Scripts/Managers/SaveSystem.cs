@@ -58,7 +58,8 @@ public class SaveSystem
         SaveDataToFile("credits", m_SaveData.playerData.credits, SaveDataFileName());
         SaveDataToFile("unlockedShipTypes", m_SaveData.playerData.unlockedShipTypes, SaveDataFileName());
         SaveDataToFile("unlockedShipColors", m_SaveData.playerData.unlockedShipColors, SaveDataFileName());
-        SaveDataToFile("currentSpaceship", m_SaveData.playerData.currentSpaceship, SaveDataFileName());
+        SaveDataToFile("currentShipType", m_SaveData.playerData.currentSpaceship.shipType, SaveDataFileName());
+        SaveDataToFile("currentShipColor", m_SaveData.playerData.currentSpaceship.shipColor, SaveDataFileName());
     }
 
     public static void SaveLeaderboardData()
@@ -101,6 +102,7 @@ public class SaveSystem
             if (ES3.KeyExists(key, fileName))
             {
                 T value = ES3.Load(key, fileName, defaultValue);
+                if (value == null) value = defaultValue; // Ensure we return a valid default if the loaded value is null.
                 return value;
             }
         }
@@ -151,8 +153,9 @@ public class SaveSystem
         };
         m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColors);
 
-        SpaceshipAttributes defaultSpaceship = new SpaceshipAttributes(ShipType.BIRD, ShipColor.NEUTRAL);
-        m_SaveData.playerData.currentSpaceship = CheckAndLoad("currentSpaceship", SaveDataFileName(), defaultSpaceship);
+        ShipType currentShipType = CheckAndLoad("currentShipType", SaveDataFileName(), ShipType.BIRD);
+        ShipColor currentShipColor = CheckAndLoad("currentShipColor", SaveDataFileName(), ShipColor.NEUTRAL);
+        m_SaveData.playerData.currentSpaceship = new SpaceshipAttributes(currentShipType, currentShipColor);
 
         GameManager.Instance.Load(m_SaveData.playerData);
     }

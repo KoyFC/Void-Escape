@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Price: 500
   m_ShipColor: 2
-  m_Tint: {r: 1, g: 1, b: 1, a: 1}
+  m_Tint: {r: 0.29411766, g: 0.4509804, b: 0.83137256, a: 1}
   m_HueShift: 0

@@ -192,7 +192,7 @@ public class InGameManager : MonoBehaviour
     {
         Transform spawnPoint = PointManager.Instance.m_PlayerPoints.CenterPoint;
 
-        m_Player = SpaceshipManager.Instance.InstantiateCurrentSpaceship(spawnPoint.position, spawnPoint.rotation);
+        m_Player = SpaceshipManager.Instance.InstantiateCurrentSpaceship(spawnPoint.position, spawnPoint.rotation).gameObject;
     }
 
     private void ApplyPlayerComponents()

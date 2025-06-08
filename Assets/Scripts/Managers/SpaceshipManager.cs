@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class SpaceshipManager : MonoBehaviour
 {
     #region Structures
-    [System.Serializable]
+    [Serializable]
     public struct SpaceshipVariant
     {
         public ShipType type;
@@ -25,7 +25,8 @@ public class SpaceshipManager : MonoBehaviour
     #endregion
 
     #region Events
-    public event Action OnShipChanged = null;
+    public event Action OnShipTypeChanged = null;
+    public event Action OnShipColorChanged = null;
     #endregion
 
     #region Main Methods
@@ -43,13 +44,15 @@ public class SpaceshipManager : MonoBehaviour
     #endregion
 
     #region Helper Methods
-    public GameObject InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation)
+    public PlayerColorController InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation)
     {
         SpaceshipAttributes currentSpaceShip = GameManager.Instance.m_CurrentSpaceShip;
 
-        GameObject spaceshipPrefab = GetSpaceshipPrefab(currentSpaceShip.shipType, currentSpaceShip.shipColor);
+        GameObject spaceshipPrefab = currentSpaceShip.shipDataSO.Prefab;
 
-        return Instantiate(spaceshipPrefab, position, rotation);
+        var colorController = Instantiate(spaceshipPrefab, position, rotation).AddComponent<PlayerColorController>();
+
+        return colorController;
     }
     #endregion
 
@@ -104,7 +107,7 @@ public class SpaceshipManager : MonoBehaviour
 
         GameManager.Instance.m_CurrentSpaceShip.SetShipType(newShip);
         SoundManager.Instance.PlaySelectShipSound();
-        OnShipChanged?.Invoke();
+        OnShipTypeChanged?.Invoke();
 
         SaveSystem.Save();
     }
@@ -116,7 +119,7 @@ public class SpaceshipManager : MonoBehaviour
 
         GameManager.Instance.m_CurrentSpaceShip.SetShipColor(newColor);
         SoundManager.Instance.PlaySelectColorSound();
-        OnShipChanged?.Invoke();
+        OnShipColorChanged?.Invoke();
 
         SaveSystem.Save();
     }

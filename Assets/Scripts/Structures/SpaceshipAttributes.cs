@@ -22,37 +22,33 @@ public enum ShipColor
 [Serializable]
 public struct SpaceshipAttributes
 {
-    [ES3NonSerializable]
     public ShipDataSO shipDataSO;
-    [ES3NonSerializable]
     public ColorDataSO colorDataSO;
 
     // Used for saving and loading
-    [ES3Serializable]
-    private ShipType _shipType;
-    [ES3Serializable]
-    private ShipColor _shipColor;
+    private ShipType m_ShipType;
+    private ShipColor m_ShipColor;
 
-    public ShipType shipType => _shipType;
-    public ShipColor shipColor => _shipColor;
+    public ShipType shipType => m_ShipType;
+    public ShipColor shipColor => m_ShipColor;
 
     public SpaceshipAttributes(ShipType type, ShipColor color)
     {
+        m_ShipType = type;
+        m_ShipColor = color;
         shipDataSO = SpaceshipRegistry.Instance.GetShipSO(type);
         colorDataSO = SpaceshipRegistry.Instance.GetColorSO(color);
-        _shipType = type;
-        _shipColor = color;
     }
 
     public void SetShipType(ShipType newType)
     {
         shipDataSO = SpaceshipRegistry.Instance.GetShipSO(newType);
-        _shipType = newType;
+        m_ShipType = newType;
     }
 
     public void SetShipColor(ShipColor newColor)
     {
         colorDataSO = SpaceshipRegistry.Instance.GetColorSO(newColor);
-        _shipColor = newColor;
+        m_ShipColor = newColor;
     }
 }

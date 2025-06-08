@@ -46,12 +46,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_CurrentName: 
-  m_UnlockedShips: 
-  m_UnlockedColors: 
   m_CurrentSpaceShip:
-    shipType: 0
-    shipColor: 0
+    shipDataSO: {fileID: 11400000, guid: f8a3f37e3e6c96a41b8ca858a8b3ca5d, type: 2}
+    colorDataSO: {fileID: 11400000, guid: ea6ffa5b92da0c146868d71c8c6b16f0, type: 2}
   m_MotionControls: 1
+  m_TouchControls: 0
   m_DynamicResolutionActive: 0
 --- !u!114 &6904794913009163963
 MonoBehaviour:

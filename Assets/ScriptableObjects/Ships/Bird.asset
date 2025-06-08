@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d11931044a6f9b4590992687e53f2e7, type: 3}
   m_Name: Bird
   m_EditorClassIdentifier: 
-  m_ID: 0
   m_Price: 0
+  m_ShipType: 0
+  m_Prefab: {fileID: 2590961875585455753, guid: 5d81943a5d0b7eb4ab83ad585b835f55, type: 3}

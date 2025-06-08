@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Price: 900
   m_ShipType: 3
+  m_Prefab: {fileID: 1884456511693476945, guid: 5cf02936db1f9244abbbf28e191ed952, type: 3}
