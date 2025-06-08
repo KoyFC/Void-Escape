@@ -47,6 +47,8 @@ public class MenuEventSystemHandler : MonoBehaviour
 
     private void OnEnable()
     {
+        if (MainMenuManager.Instance != null) MainMenuManager.Instance.SetEventSystemHandler(this);
+
         m_NavigationReference.action.performed += OnNavigate;
 
         // Ensure the selectables are enabled when the script is enabled
@@ -55,7 +57,7 @@ public class MenuEventSystemHandler : MonoBehaviour
             m_Selectables[i].transform.localScale = m_Scales[m_Selectables[i]];
         }
 
-        StartCoroutine(SelectFirstAfterDelay());
+        SelectDefaultGameObject();
     }
 
     private void OnDisable()
@@ -67,6 +69,11 @@ public class MenuEventSystemHandler : MonoBehaviour
         m_ScaleDownTween?.Kill(true);
     }
     #endregion
+
+    public void SelectDefaultGameObject()
+    {
+        StartCoroutine(SelectFirstAfterDelay());
+    }
 
     private IEnumerator SelectFirstAfterDelay()
     {

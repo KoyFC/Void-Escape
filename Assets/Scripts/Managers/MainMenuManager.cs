@@ -4,11 +4,12 @@ using System.Text;
 using System.Linq;
 using System.Collections;
 using TMPro;
+using System;
 
 public class MainMenuManager : MonoBehaviour
 {
     #region Structures
-    [System.Serializable]
+    [Serializable]
     private struct ShipTypeButton
     {
         public ShipType shipType;
@@ -17,7 +18,7 @@ public class MainMenuManager : MonoBehaviour
         public Image iconImage;
     }
 
-    [System.Serializable]
+    [Serializable]
     private struct ShipColorButton
     {
         public ShipColor shipColor;
@@ -33,6 +34,8 @@ public class MainMenuManager : MonoBehaviour
     #endregion
 
     #region Variables
+    private MenuEventSystemHandler m_CurrentEventSystemHandler = null;
+
     [Header("Spaceship Model Settings")]
     [SerializeField] private Transform m_Spawnpoint = null;
     [SerializeField] private float m_RotationSpeed = 20f;
@@ -441,6 +444,17 @@ public class MainMenuManager : MonoBehaviour
         // Fade in the black panel and load the new scene
         FadeManager.Instance.FadeOutAndLoadScene(sceneName);
     }
+
+    public void SetEventSystemHandler(MenuEventSystemHandler handler)
+    {
+        if (handler == null)
+        {
+            Debug.LogError("MenuEventSystemHandler is null.");
+            return;
+        }
+
+        m_CurrentEventSystemHandler = handler;
+    }
     #endregion
 
     #region Unlockables
@@ -452,7 +466,7 @@ public class MainMenuManager : MonoBehaviour
             SoundManager.Instance.PlayErrorSound();
             return;
         }
-        
+
         switch (data.m_ItemType)
         {
             case ItemData.ItemType.Ship:
@@ -468,6 +482,7 @@ public class MainMenuManager : MonoBehaviour
 
         CurrencyManager.Instance.RemoveCredits(data.m_Price);
         SoundManager.Instance.PlayBuySound();
+        m_CurrentEventSystemHandler.SelectDefaultGameObject();
 
         SaveSystem.Save();
     }
