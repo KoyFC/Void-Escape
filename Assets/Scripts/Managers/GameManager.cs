@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     public void SetCurrentName(string newName) => m_CurrentName = newName;
     public IReadOnlyDictionary<ShipType, bool> UnlockedShips => m_UnlockedShips;
     public IReadOnlyDictionary<ShipColor, bool> UnlockedColors => m_UnlockedColors;
-    public SpaceshipAttributes CurrentSpaceShip => m_CurrentSpaceShip;
+    public SpaceshipAttributes CurrentSpaceShip => m_CurrentSpaceShip; // SpaceshipAttributes must be a class and not a struct (or use ref) to ensure we can modify it properly.
 
     public bool MotionControls => m_MotionControls;
     public bool TouchControls => m_TouchControls;

@@ -20,7 +20,7 @@ public enum ShipColor
 }
 
 [Serializable]
-public struct SpaceshipAttributes
+public class SpaceshipAttributes
 {
     public ShipDataSO shipDataSO;
     public ColorDataSO colorDataSO;
