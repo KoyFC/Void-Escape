@@ -16,3 +16,6 @@ MonoBehaviour:
   m_ShipColor: 2
   m_Tint: {r: 0.29411766, g: 0.4509804, b: 0.83137256, a: 1}
   m_HueShift: 0
+  m_RoughnessColor: {r: 1, g: 1, b: 1, a: 1}
+  m_EmissionColor: {r: 20, g: 1.0437739, b: 0, a: 20}
+  m_EmissionIntensity: 4.5

@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: f63b7c8096e6096419fea72d5d4e5c2e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ShipMaterial: {fileID: 2100000, guid: d8542e719c6654e41a0710969336625f, type: 2}
+  - m_RoughnessMaterial: {fileID: 6057460604720863840, guid: 3b015cfe2450a734097b3a732b95a87e, type: 3}
+  - m_EmissionMaterial: {fileID: 8578623709543112088, guid: 3b015cfe2450a734097b3a732b95a87e, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

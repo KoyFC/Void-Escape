@@ -80,7 +80,6 @@ public class MainMenuManager : MonoBehaviour
         ShopManager.Instance.OnDataUnlocked += UpdateShipColorLocks;
 
         SpaceshipManager.Instance.OnShipTypeChanged += InstantiateSpaceship;
-        SpaceshipManager.Instance.OnShipColorChanged += () => m_Spaceship.SetColor(GameManager.Instance.CurrentSpaceShip.colorDataSO);
     }
 
     private void OnDisable()
@@ -91,7 +90,6 @@ public class MainMenuManager : MonoBehaviour
         ShopManager.Instance.OnDataUnlocked -= UpdateShipColorLocks;
 
         SpaceshipManager.Instance.OnShipTypeChanged -= InstantiateSpaceship;
-        SpaceshipManager.Instance.OnShipColorChanged -= () => m_Spaceship.SetColor(GameManager.Instance.CurrentSpaceShip.colorDataSO);
     }
     #endregion
 

@@ -51,7 +51,7 @@ public class SpaceshipManager : MonoBehaviour
         GameObject spaceshipPrefab = currentSpaceShip.Prefab;
         Vector3 spawnOffset = currentSpaceShip.SpawnOffset;
 
-        var colorController = Instantiate(spaceshipPrefab, position + spawnOffset, rotation).AddComponent<PlayerColorController>();
+        var colorController = Instantiate(spaceshipPrefab, position + spawnOffset, rotation).GetComponent<PlayerColorController>();
 
         return colorController;
     }

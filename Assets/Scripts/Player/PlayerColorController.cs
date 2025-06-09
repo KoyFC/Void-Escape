@@ -1,25 +1,82 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System;
 
 public class PlayerColorController : MonoBehaviour
 {
-    private Material m_PlayerMaterial = null;
 
-    public void Awake()
+    private enum MaterialType
     {
-        m_PlayerMaterial = GetComponent<Renderer>().material;
-
-        SetColor(GameManager.Instance.CurrentSpaceShip.colorDataSO);
+        Ship,
+        Roughness,
+        Emission
     }
 
-    public void SetColor(ColorDataSO colorData)
+    [SerializeField] private List<MaterialType> m_MaterialOrder = new List<MaterialType> // This list is used to determine the order in which materials are inside the renderer, set through the inspector.
     {
-        m_PlayerMaterial.color = colorData.Tint;
-        m_PlayerMaterial.SetFloat("_HueShift", colorData.HueShift);
+        MaterialType.Ship
+    };
+
+    [SerializeField] private Renderer m_Renderer;
+    private Material m_ShipMaterial;
+    private Material m_RoughnessMaterial;
+    private Material m_EmissionMaterial;
+
+    private Material[] m_PlayerMaterials = null;
+
+    private void Start()
+    {
+        if (m_Renderer == null) m_Renderer = GetComponent<Renderer>();
+
+        m_PlayerMaterials = m_Renderer.materials;
+
+        for (int i = 0; i < m_PlayerMaterials.Length; i++)
+        {
+            switch (m_MaterialOrder[i])
+            {
+                case MaterialType.Ship:
+                    m_ShipMaterial = m_PlayerMaterials[i];
+                    break;
+                case MaterialType.Roughness:
+                    m_RoughnessMaterial = m_PlayerMaterials[i];
+                    break;
+                case MaterialType.Emission:
+                    m_EmissionMaterial = m_PlayerMaterials[i];
+                    break;
+            }
+        }
+
+        SetColors(); // Call on start to ensure colors are set when the ship type is changed.
     }
-    
-    // void Update()
-    // {
-    //     float hue = Mathf.Repeat(Time.time * 0.2f, 1f); // cambia entre 0 y 1
-    //     m_PlayerMaterial.SetFloat("_HueShift", hue);
-    // }
+
+    private void OnEnable()
+    {
+        SpaceshipManager.Instance.OnShipColorChanged += SetColors; // Call on color changed for obvious reasons.
+    }
+
+    private void OnDisable()
+    {
+        SpaceshipManager.Instance.OnShipColorChanged -= SetColors;
+    }
+
+    private void SetColors()
+    {
+        ColorDataSO colorData = GameManager.Instance.CurrentSpaceShip.colorDataSO;
+
+        if (m_ShipMaterial != null)
+        {
+            m_ShipMaterial.color = colorData.Tint;
+            m_ShipMaterial.SetFloat("_HueShift", colorData.HueShift);
+        }
+
+        if (m_RoughnessMaterial != null)
+        {
+            m_RoughnessMaterial.color = colorData.GlassColor;
+        }
+
+        if (m_EmissionMaterial != null)
+        {
+            m_EmissionMaterial.SetColor("_EmissionColor", colorData.EmissionColor * colorData.EmissionIntensity); // Multiplying increases the emission intensity.
+        }
+    }
 }
