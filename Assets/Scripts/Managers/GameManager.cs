@@ -10,15 +10,34 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Variables
-    public string m_CurrentName = "CoolShip";
+    // Even if these variables are SerializeField, they are not meant to be modified in the inspector. They are here to be saved and loaded and check the values on the inspector.
+    [SerializeField] private string m_CurrentName = "CoolShip";
     private List<PlayerScore> m_Leaderboard = new();
-    public Dictionary<ShipType, bool> m_UnlockedShips = new();
-    public Dictionary<ShipColor, bool> m_UnlockedColors = new();
-    public SpaceshipAttributes m_CurrentSpaceShip; // Holds the current spaceship attributes in order to instantiate it in the scene and save them
+    [SerializeField] private Dictionary<ShipType, bool> m_UnlockedShips = new();
+    [SerializeField] private Dictionary<ShipColor, bool> m_UnlockedColors = new();
+    [SerializeField] private SpaceshipAttributes m_CurrentSpaceShip; // Holds the current spaceship attributes in order to instantiate it in the scene and save them
 
-    [HideInInspector] public bool m_MotionControls = true; 
-    [HideInInspector] public bool m_TouchControls = false;
-    [HideInInspector] public bool m_DynamicResolutionActive = false;
+    private bool m_MotionControls = true; 
+    private bool m_TouchControls = false;
+    private bool m_DynamicResolutionActive = false;
+    #endregion
+
+    #region Properties
+    public string CurrentName => m_CurrentName;
+    public void SetCurrentName(string newName) => m_CurrentName = newName;
+    public IReadOnlyDictionary<ShipType, bool> UnlockedShips => m_UnlockedShips;
+    public IReadOnlyDictionary<ShipColor, bool> UnlockedColors => m_UnlockedColors;
+    public SpaceshipAttributes CurrentSpaceShip => m_CurrentSpaceShip;
+
+    public bool MotionControls => m_MotionControls;
+    public bool TouchControls => m_TouchControls;
+    public void SetControls(bool motionControls, bool touchControls)
+    {
+        m_MotionControls = motionControls;
+        m_TouchControls = touchControls;
+    }
+    public bool DynamicResolutionActive => m_DynamicResolutionActive;
+    public void SetDynamicResolution(bool active) => m_DynamicResolutionActive = active;
     #endregion
 
     #region Main Methods

@@ -80,7 +80,7 @@ public class MainMenuManager : MonoBehaviour
         ShopManager.Instance.OnDataUnlocked += UpdateShipColorLocks;
 
         SpaceshipManager.Instance.OnShipTypeChanged += InstantiateSpaceship;
-        SpaceshipManager.Instance.OnShipColorChanged += () => m_Spaceship.SetColor(GameManager.Instance.m_CurrentSpaceShip.colorDataSO);
+        SpaceshipManager.Instance.OnShipColorChanged += () => m_Spaceship.SetColor(GameManager.Instance.CurrentSpaceShip.colorDataSO);
     }
 
     private void OnDisable()
@@ -91,15 +91,13 @@ public class MainMenuManager : MonoBehaviour
         ShopManager.Instance.OnDataUnlocked -= UpdateShipColorLocks;
 
         SpaceshipManager.Instance.OnShipTypeChanged -= InstantiateSpaceship;
-        SpaceshipManager.Instance.OnShipColorChanged -= () => m_Spaceship.SetColor(GameManager.Instance.m_CurrentSpaceShip.colorDataSO);
+        SpaceshipManager.Instance.OnShipColorChanged -= () => m_Spaceship.SetColor(GameManager.Instance.CurrentSpaceShip.colorDataSO);
     }
     #endregion
 
     #region Helper Methods
     private void InstantiateSpaceship()
     {
-        SpaceshipAttributes currentSpaceShip = GameManager.Instance.m_CurrentSpaceShip;
-
         if (m_Spaceship != null)
         {
             m_SpawnRotation = m_Spaceship.transform.rotation;
@@ -115,7 +113,7 @@ public class MainMenuManager : MonoBehaviour
     #region UI Methods
     private void UpdateAllUIElements()
     {
-        m_InputField.text = GameManager.Instance.m_CurrentName;
+        m_InputField.text = GameManager.Instance.CurrentName;
 
         UpdateTargetFramerateDropdown();
         UpdateMotionControlsDropdown();
@@ -134,7 +132,7 @@ public class MainMenuManager : MonoBehaviour
         {
             ShipTypeButton button = m_ShipTypeSettingsButtons[i];
 
-            if (i < GameManager.Instance.m_UnlockedShips.Count && GameManager.Instance.m_UnlockedShips[button.shipType])
+            if (i < GameManager.Instance.UnlockedShips.Count && GameManager.Instance.UnlockedShips[button.shipType])
             { // Can interact with the button
                 button.iconImage.enabled = false;
                 button.iconImage.raycastTarget = false;
@@ -166,7 +164,7 @@ public class MainMenuManager : MonoBehaviour
         {
             ShipColorButton button = m_ShipColorSettingsButtons[i];
 
-            if (i < GameManager.Instance.m_UnlockedColors.Count && GameManager.Instance.m_UnlockedColors[button.shipColor])
+            if (i < GameManager.Instance.UnlockedColors.Count && GameManager.Instance.UnlockedColors[button.shipColor])
             { // Can interact
                 button.iconImage.enabled = false;
                 button.iconImage.raycastTarget = false;
@@ -211,11 +209,11 @@ public class MainMenuManager : MonoBehaviour
 
     private void UpdateMotionControlsDropdown()
     {
-        if (GameManager.Instance.m_MotionControls && !GameManager.Instance.m_TouchControls) // Gyro
+        if (GameManager.Instance.MotionControls && !GameManager.Instance.TouchControls) // Gyro
         {
             m_MotionControlsDropdown.value = 0;
         }
-        else if (!GameManager.Instance.m_MotionControls && GameManager.Instance.m_TouchControls) // Touch
+        else if (!GameManager.Instance.MotionControls && GameManager.Instance.TouchControls) // Touch
         {
             m_MotionControlsDropdown.value = 1;
         }
@@ -227,7 +225,7 @@ public class MainMenuManager : MonoBehaviour
 
     private void UpdateDynamicResolutionDropdown()
     {
-        m_DynamicResolutionDropdown.value = GameManager.Instance.m_DynamicResolutionActive ? 1 : 0;
+        m_DynamicResolutionDropdown.value = GameManager.Instance.DynamicResolutionActive ? 1 : 0;
     }
     #endregion
 
@@ -272,11 +270,11 @@ public class MainMenuManager : MonoBehaviour
     {
         if (name == "")
         {
-            m_InputField.text = GameManager.Instance.m_CurrentName;
+            m_InputField.text = GameManager.Instance.CurrentName;
             return;
         }
 
-        GameManager.Instance.m_CurrentName = name;
+        GameManager.Instance.SetCurrentName(name);
 
         SaveSystem.Save();
     }
@@ -318,16 +316,13 @@ public class MainMenuManager : MonoBehaviour
         switch (motionControls)
         {
             case 0: // Gyro
-                GameManager.Instance.m_MotionControls = true;
-                GameManager.Instance.m_TouchControls = false;
+                GameManager.Instance.SetControls(true, false);
                 break;
             case 1: // Touch
-                GameManager.Instance.m_MotionControls = false;
-                GameManager.Instance.m_TouchControls = true;
+                GameManager.Instance.SetControls(false, true);
                 break;
             case 2: // No gyro, no touch buttons (controller or keyboard)
-                GameManager.Instance.m_MotionControls = false;
-                GameManager.Instance.m_TouchControls = false;
+                GameManager.Instance.SetControls(false, false);
                 break;
         }
 
@@ -336,15 +331,8 @@ public class MainMenuManager : MonoBehaviour
 
     public void SetGraphicsMode(int graphicsMode)
     {
-        switch (graphicsMode)
-        {
-            case 0:
-                GameManager.Instance.m_DynamicResolutionActive = false;
-                break;
-            case 1:
-                GameManager.Instance.m_DynamicResolutionActive = true;
-                break;
-        }
+        bool active = graphicsMode == 1 ? true : false;
+        GameManager.Instance.SetDynamicResolution(active);
 
         SaveSystem.Save();
     }

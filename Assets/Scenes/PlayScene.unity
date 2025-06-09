@@ -544,6 +544,8 @@ GameObject:
   - component: {fileID: 70303056}
   - component: {fileID: 70303055}
   - component: {fileID: 70303054}
+  - component: {fileID: 70303057}
+  - component: {fileID: 70303058}
   m_Layer: 5
   m_Name: Pause Button
   m_TagString: Untagged
@@ -700,6 +702,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 70303052}
   m_CullTransparentMesh: 1
+--- !u!114 &70303057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70303052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19bcf400e9e600b4e99337490cb060f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &70303058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70303052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d036897ffea8d4396326e02f27c7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InputActionReference: {fileID: -8480101317770366828, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &77025244
 GameObject:
   m_ObjectHideFlags: 0
@@ -15721,10 +15748,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46690722aa10b224ab49ea6e6ed15c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_PauseCanvas: {fileID: 1191736937}
-  m_PauseMenuPanel: {fileID: 2064222147}
-  m_ReturnToMainMenuPanel: {fileID: 933617672}
-  m_PauseButton: {fileID: 70303052}
 --- !u!4 &1181089105
 Transform:
   m_ObjectHideFlags: 0

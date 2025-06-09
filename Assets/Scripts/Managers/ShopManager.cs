@@ -90,7 +90,7 @@ public class ShopManager : MonoBehaviour
         for (int i = 0; i < m_ShipTypeShopButtons.Length; i++)
         {
             ShipTypeButton button = m_ShipTypeShopButtons[i];
-            if (i < GameManager.Instance.m_UnlockedShips.Count && GameManager.Instance.m_UnlockedShips[button.shipType])
+            if (i < GameManager.Instance.UnlockedShips.Count && GameManager.Instance.UnlockedShips[button.shipType])
             { // Cannot interact with the button (ship unlocked)
                 button.iconImage.sprite = m_SoldImage;
                 button.iconImage.raycastTarget = true;
@@ -111,7 +111,7 @@ public class ShopManager : MonoBehaviour
         for (int i = 0; i < m_ShipColorShopButtons.Length; i++)
         {
             ShipColorButton button = m_ShipColorShopButtons[i];
-            if (i < GameManager.Instance.m_UnlockedColors.Count && GameManager.Instance.m_UnlockedColors[button.shipColor])
+            if (i < GameManager.Instance.UnlockedColors.Count && GameManager.Instance.UnlockedColors[button.shipColor])
             { // Cannot interact with the button (color unlocked)
                 button.iconImage.sprite = m_SoldImage;
                 button.iconImage.raycastTarget = true;

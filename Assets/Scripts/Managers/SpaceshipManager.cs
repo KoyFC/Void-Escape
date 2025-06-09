@@ -46,7 +46,7 @@ public class SpaceshipManager : MonoBehaviour
     #region Helper Methods
     public PlayerColorController InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation)
     {
-        var currentSpaceShip = GameManager.Instance.m_CurrentSpaceShip.shipDataSO;
+        var currentSpaceShip = GameManager.Instance.CurrentSpaceShip.shipDataSO;
 
         GameObject spaceshipPrefab = currentSpaceShip.Prefab;
         Vector3 spawnOffset = currentSpaceShip.SpawnOffset;
@@ -56,34 +56,6 @@ public class SpaceshipManager : MonoBehaviour
         return colorController;
     }
     #endregion
-
-    /*
-    #region Getters
-    public GameObject GetSpaceshipPrefab(ShipType type, ShipColor color)
-    {
-        foreach (SpaceshipVariant ship in spaceshipPrefabs)
-        {
-            if (ship.type == type)
-            {
-                return ship.colorVariants[(int)color];
-            }
-        }
-        return null;
-    }
-
-    public Vector3 GetSpawnOffset(ShipType type)
-    {
-        foreach (SpaceshipVariant ship in spaceshipPrefabs)
-        {
-            if (ship.type == type)
-            {
-                return ship.spawnOffset;
-            }
-        }
-        return Vector3.zero;
-    }
-    #endregion
-    */
 
     public void ChangeSpaceshipPart(ItemDataSO itemData)
     {
@@ -106,9 +78,9 @@ public class SpaceshipManager : MonoBehaviour
     private void ChangeCurrentSpaceshipType(int newShipType)
     {
         ShipType newShip = (ShipType)newShipType;
-        if (newShip == GameManager.Instance.m_CurrentSpaceShip.shipType) return;
+        if (newShip == GameManager.Instance.CurrentSpaceShip.shipType) return;
 
-        GameManager.Instance.m_CurrentSpaceShip.SetShipType(newShip);
+        GameManager.Instance.CurrentSpaceShip.SetShipType(newShip);
         SoundManager.Instance.PlaySelectShipSound();
         OnShipTypeChanged?.Invoke();
 
@@ -118,9 +90,9 @@ public class SpaceshipManager : MonoBehaviour
     private void ChangeCurrentSpaceshipColor(int newShipColor)
     {
         ShipColor newColor = (ShipColor)newShipColor;
-        if (newColor == GameManager.Instance.m_CurrentSpaceShip.shipColor) return;
+        if (newColor == GameManager.Instance.CurrentSpaceShip.shipColor) return;
 
-        GameManager.Instance.m_CurrentSpaceShip.SetShipColor(newColor);
+        GameManager.Instance.CurrentSpaceShip.SetShipColor(newColor);
         SoundManager.Instance.PlaySelectColorSound();
         OnShipColorChanged?.Invoke();
 

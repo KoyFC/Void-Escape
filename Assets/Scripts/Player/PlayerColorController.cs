@@ -8,7 +8,7 @@ public class PlayerColorController : MonoBehaviour
     {
         m_PlayerMaterial = GetComponent<Renderer>().material;
 
-        SetColor(GameManager.Instance.m_CurrentSpaceShip.colorDataSO);
+        SetColor(GameManager.Instance.CurrentSpaceShip.colorDataSO);
     }
 
     public void SetColor(ColorDataSO colorData)
