@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System;
+using System.Collections.Generic;
 
 public class PlayerItemController : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class PlayerItemController : MonoBehaviour
     private Coroutine m_NoCooldownCoroutine = null;
     private Coroutine m_ShieldCoroutine = null;
     private Coroutine m_SlowMoCoroutine = null;
+    private Coroutine m_ScoreMultiplierCoroutine = null;
+
+    private List<float> m_ScoreMultiplierTimers = new();
     #endregion
 
     #region Events
@@ -19,6 +23,7 @@ public class PlayerItemController : MonoBehaviour
     public static event Action<float> OnShieldTimeChanged;
     public static event Action<float> OnSlowMoTimeChanged;
     public static event Action<int> OnScoreMultiplierChanged;
+    public static event Action<float> OnScoreMultiplierTimeChanged;
     #endregion
 
     #region Unity Methods
@@ -46,32 +51,23 @@ public class PlayerItemController : MonoBehaviour
         switch (type)
         {
             case PowerUpType.NO_FIRE_COOLDOWN:
-                if (m_NoCooldownCoroutine != null)
-                {
-                    StopCoroutine(m_NoCooldownCoroutine);
-                }
+                if (m_NoCooldownCoroutine != null) StopCoroutine(m_NoCooldownCoroutine);
                 m_NoCooldownCoroutine = StartCoroutine(NoFireCooldown(7.5f));
                 break;
 
             case PowerUpType.SHIELD:
-                if (m_ShieldCoroutine != null)
-                {
-                    StopCoroutine(m_ShieldCoroutine);
-                }
+                if (m_ShieldCoroutine != null) StopCoroutine(m_ShieldCoroutine);
                 m_ShieldCoroutine = StartCoroutine(SpawnShield(10f));
                 break;
 
             case PowerUpType.SLOW_MO:
-                if (m_SlowMoCoroutine != null)
-                {
-                    StopCoroutine(m_SlowMoCoroutine);
-                }
+                if (m_SlowMoCoroutine != null) StopCoroutine(m_SlowMoCoroutine);
                 m_SlowMoCoroutine = StartCoroutine(SlowMo(10f));
                 break;
 
             case PowerUpType.SCORE_MULTIPLIER:
-                StopCoroutine(nameof(ScoreMultiplier));
-                StartCoroutine(ScoreMultiplier(10f));
+                if (m_ScoreMultiplierCoroutine != null) StopCoroutine(m_ScoreMultiplierCoroutine);
+                m_ScoreMultiplierCoroutine = StartCoroutine(ScoreMultiplier(10f));
                 break;
         }
     }
@@ -144,13 +140,34 @@ public class PlayerItemController : MonoBehaviour
     // It also doesn't need to check for the game paused for the same reason as the SlowMo coroutine
     private IEnumerator ScoreMultiplier(float duration)
     {
-        InGameManager.Instance.m_ScoreMultiplier *= 2;
-        OnScoreMultiplierChanged?.Invoke(InGameManager.Instance.m_ScoreMultiplier);
+        m_ScoreMultiplierTimers.Add(duration);
 
-        yield return new WaitForSeconds(duration);
+        InGameManager.Instance.MultiplyScoreMultiplier(2);
+        OnScoreMultiplierChanged?.Invoke(InGameManager.Instance.ScoreMultiplier);
 
-        InGameManager.Instance.m_ScoreMultiplier /= 2;
-        OnScoreMultiplierChanged?.Invoke(InGameManager.Instance.m_ScoreMultiplier);
+        while (true)
+        {
+            for (int i = m_ScoreMultiplierTimers.Count - 1; i >= 0; i--)
+            {
+                float timer = m_ScoreMultiplierTimers[i];
+                if (timer <= 0f)
+                {
+                    m_ScoreMultiplierTimers.RemoveAt(i);
+                    InGameManager.Instance.MultiplyScoreMultiplier(0.5f);
+                    OnScoreMultiplierChanged?.Invoke(InGameManager.Instance.ScoreMultiplier);
+                    continue;
+                }
+                else
+                {
+                    m_ScoreMultiplierTimers[i] -= Time.deltaTime;
+                }
+            }
+            
+            if (m_ScoreMultiplierTimers.Count == 0) break;
+            
+            OnScoreMultiplierTimeChanged?.Invoke(m_ScoreMultiplierTimers[0]);
+            yield return null;
+        }
     }
     #endregion
 }

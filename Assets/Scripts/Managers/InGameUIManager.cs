@@ -46,6 +46,7 @@ public class InGameUIManager : MonoBehaviour
     [SerializeField] private Slider m_ShieldSlider = null;
     [SerializeField] private Slider m_SlowMoSlider = null;
     [SerializeField] private TextMeshProUGUI m_ScoreMultiplierText = null;
+    [SerializeField] private Slider m_ScoreMultiplierSlider = null;
 
     [Header("Perspective Change Indicator")]
     [SerializeField] private GameObject m_PerspectiveChangeIndicator = null;
@@ -96,6 +97,7 @@ public class InGameUIManager : MonoBehaviour
         PlayerItemController.OnShieldTimeChanged += UpdateShieldSlider;
         PlayerItemController.OnSlowMoTimeChanged += UpdateSlowMoSlider;
         PlayerItemController.OnScoreMultiplierChanged += UpdateScoreMultiplierText;
+        PlayerItemController.OnScoreMultiplierTimeChanged += UpdateScoreMultiplierSlider;
     }
 
     private void OnDisable()
@@ -110,11 +112,12 @@ public class InGameUIManager : MonoBehaviour
         PlayerItemController.OnShieldTimeChanged -= UpdateShieldSlider;
         PlayerItemController.OnSlowMoTimeChanged -= UpdateSlowMoSlider;
         PlayerItemController.OnScoreMultiplierChanged -= UpdateScoreMultiplierText;
+        PlayerItemController.OnScoreMultiplierTimeChanged -= UpdateScoreMultiplierSlider;
     }
 
     void Start()
     {
-        float maxConfidence = InGameManager.Instance.m_MaxConfidence;
+        float maxConfidence = InGameManager.Instance.MaxConfidence;
 
         m_ConfidenceSlider.maxValue = maxConfidence;
         m_ConfidenceSlider.value = maxConfidence;
@@ -130,15 +133,19 @@ public class InGameUIManager : MonoBehaviour
         m_SlowMoSlider.maxValue = 10f;
         m_SlowMoSlider.value = 0f;
         m_SlowMoSlider.gameObject.SetActive(false);
+
+        m_ScoreMultiplierSlider.maxValue = 10f;
+        m_ScoreMultiplierSlider.value = 0f;
+        m_ScoreMultiplierText.gameObject.SetActive(false);
     }
     
     // I generally don't like the Update method but it is what it is
     private void Update()
     {
-        if (m_ConfidenceSlider.gameObject.activeInHierarchy && !InGameManager.Instance.m_ChangingPerspective)
+        if (m_ConfidenceSlider.gameObject.activeInHierarchy && !InGameManager.Instance.ChangingPerspective)
         {
             // We deplete the confidence slider over time using the depletion rate as a percentage.
-            m_ConfidenceSlider.value -= (m_ConfidenceDepletionRate / 100f) * InGameManager.Instance.m_MaxConfidence * Time.deltaTime; 
+            m_ConfidenceSlider.value -= (m_ConfidenceDepletionRate / 100f) * InGameManager.Instance.MaxConfidence * Time.deltaTime; 
         }
 
         // Cheking if the game is over.
@@ -245,6 +252,12 @@ public class InGameUIManager : MonoBehaviour
         {
             m_ScoreMultiplierText.gameObject.SetActive(true);
         }
+    }
+
+    private void UpdateScoreMultiplierSlider(float newValue)
+    {
+        m_ScoreMultiplierSlider.value = newValue;
+        SetSliderActive(m_ScoreMultiplierSlider);
     }
 
     private void SetSliderActive(Slider slider)

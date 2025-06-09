@@ -25,7 +25,7 @@ public class ObstaclePortalScript : MonoBehaviour
 
     private IEnumerator HandleObstacle()
     {
-        yield return new WaitUntil(() => !InGameManager.Instance.m_ChangingPerspective);
+        yield return new WaitUntil(() => !InGameManager.Instance.ChangingPerspective);
 
         ChangeScaleDOTween(Vector3.zero, m_OriginalScale);
 

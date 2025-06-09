@@ -24,15 +24,15 @@ public class InGameManager : MonoBehaviour
 
     [Header("Game Stats")]
     [SerializeField] private int m_Score = 0;
-    internal int m_ScoreMultiplier = 1;
-    [HideInInspector] private int m_Difficulty = 1;
-    public int m_MaxConfidence = 100;
+    private int m_ScoreMultiplier = 1;
+    private int m_Difficulty = 1;
+    [SerializeField] private int m_MaxConfidence = 100;
 
     [Header("Game Settings")]
     [SerializeField] private float m_CinematicStateDuration = 2.5f;
     [Min(8)][SerializeField] private float m_GameStateDuration = 10f;
     private bool m_GameStarted = false;
-    public bool m_ChangingPerspective = false;
+    private bool m_ChangingPerspective = false;
     [SerializeField] private float m_ObstacleSpawnRate = 1.5f;
 
     private bool m_GamePaused = false; // The variable needs to be referenced by player scripts
@@ -48,6 +48,13 @@ public class InGameManager : MonoBehaviour
     #endregion
 
     #region Properties
+    public int ScoreMultiplier => m_ScoreMultiplier;
+    public void MultiplyScoreMultiplier(float multiplier) => m_ScoreMultiplier = (int)(m_ScoreMultiplier * multiplier);
+
+    public float MaxConfidence => m_MaxConfidence;
+    public bool ChangingPerspective => m_ChangingPerspective;
+    public void SetChangingPerspective(bool changing) => m_ChangingPerspective = changing;
+
     public bool IsHorizontal => m_IsHorizontal;
     #endregion
 
