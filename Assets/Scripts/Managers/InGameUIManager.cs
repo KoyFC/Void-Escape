@@ -68,7 +68,7 @@ public class InGameUIManager : MonoBehaviour
         m_RightArrow = m_MotionRightArrowImage;
 #elif UNITY_ANDROID
 
-        if (GameManager.Instance.m_TouchControls)
+        if (GameManager.Instance.TouchControls)
         {
             m_LeftArrow = m_NoMotionLeftArrowImage;
             m_RightArrow = m_NoMotionRightArrowImage;
@@ -270,7 +270,7 @@ public class InGameUIManager : MonoBehaviour
         m_MotionCanvas.SetActive(true);
         m_NoMotionCanvas.SetActive(false);
 #elif UNITY_ANDROID
-        if (GameManager.Instance.m_TouchControls)
+        if (GameManager.Instance.TouchControls)
         {
             m_MotionCanvas.SetActive(false);
             m_NoMotionCanvas.SetActive(true);

@@ -50,7 +50,7 @@ public class PlayerMovementScript : MonoBehaviour
 #if UNITY_EDITOR
         PlayerInputScript.Instance.OnMovementPressed += HandleMovement;
 #elif UNITY_ANDROID || UNITY_IOS
-        if (GameManager.Instance.m_MotionControls)
+        if (GameManager.Instance.MotionControls)
         {
             PlayerInputScript.Instance.OnMovementPressed += HandleMovementAccelerometer;
         }
@@ -73,7 +73,7 @@ public class PlayerMovementScript : MonoBehaviour
 #if UNITY_EDITOR
         PlayerInputScript.Instance.OnMovementPressed -= HandleMovement;
 #elif UNITY_ANDROID
-        if (GameManager.Instance.m_MotionControls)
+        if (GameManager.Instance.MotionControls)
         {
             PlayerInputScript.Instance.OnMovementPressed -= HandleMovementAccelerometer;
         }
