@@ -15,7 +15,6 @@ public class GameManager : MonoBehaviour
     private List<PlayerScore> m_Leaderboard = new();
     [SerializeField] private Dictionary<ShipType, bool> m_UnlockedShips = new();
     [SerializeField] private Dictionary<ShipColor, bool> m_UnlockedColors = new();
-    [SerializeField] private SpaceshipAttributes m_CurrentSpaceShip; // Holds the current spaceship attributes in order to instantiate it in the scene and save them
 
     private bool m_MotionControls = true; 
     private bool m_TouchControls = false;
@@ -27,7 +26,6 @@ public class GameManager : MonoBehaviour
     public void SetCurrentName(string newName) => m_CurrentName = newName;
     public IReadOnlyDictionary<ShipType, bool> UnlockedShips => m_UnlockedShips;
     public IReadOnlyDictionary<ShipColor, bool> UnlockedColors => m_UnlockedColors;
-    public SpaceshipAttributes CurrentSpaceShip => m_CurrentSpaceShip; // SpaceshipAttributes must be a class and not a struct (or use ref) to ensure we can modify it properly.
 
     public bool MotionControls => m_MotionControls;
     public bool TouchControls => m_TouchControls;
@@ -80,7 +78,6 @@ public class GameManager : MonoBehaviour
         playerData.credits = CurrencyManager.Instance.Credits;
         playerData.unlockedShipTypes = m_UnlockedShips;
         playerData.unlockedShipColors = m_UnlockedColors;
-        playerData.currentSpaceship = m_CurrentSpaceShip;
 
         leaderboardData.leaderboard = m_Leaderboard;
 
@@ -97,8 +94,6 @@ public class GameManager : MonoBehaviour
         CurrencyManager.Instance.SetCredits(playerData.credits);
         m_UnlockedShips = playerData.unlockedShipTypes;
         m_UnlockedColors = playerData.unlockedShipColors;
-
-        m_CurrentSpaceShip = playerData.currentSpaceship;
     }
 
     public void Load(LeaderboardSaveData leaderboardData)
@@ -181,7 +176,7 @@ public class GameManager : MonoBehaviour
         m_UnlockedShips = null;
         m_UnlockedColors = null;
 
-        m_CurrentSpaceShip = new SpaceshipAttributes(ShipType.BIRD, ShipColor.NEUTRAL);
+        CurrentSpaceship.Initialize(ShipType.BIRD, ShipColor.NEUTRAL);
 
         Destroy(gameObject); // This is so that the GameManager will re-initialize properly. It otherwise causes NullReferenceExceptions when trying to access from MainMenuManager and ShopManager.
     }

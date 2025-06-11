@@ -7,12 +7,12 @@ public class ShieldController : MonoBehaviour
 
     void Awake()
     {
-        m_TargetScale = SpaceshipRegistry.Instance.GetShipSO().ShieldScale;
+        m_TargetScale = CurrentSpaceship.ShieldScale;
     }
 
     void Start()
     {
-        transform.localPosition = SpaceshipRegistry.Instance.GetShipSO().ShieldOffset;
+        transform.localPosition = CurrentSpaceship.ShieldOffset;
     }
 
     // Methods called from the PlayerItemController

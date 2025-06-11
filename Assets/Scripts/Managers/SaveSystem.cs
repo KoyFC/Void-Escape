@@ -58,8 +58,8 @@ public class SaveSystem
         SaveDataToFile("credits", m_SaveData.playerData.credits, SaveDataFileName());
         SaveDataToFile("unlockedShipTypes", m_SaveData.playerData.unlockedShipTypes, SaveDataFileName());
         SaveDataToFile("unlockedShipColors", m_SaveData.playerData.unlockedShipColors, SaveDataFileName());
-        SaveDataToFile("currentShipType", m_SaveData.playerData.currentSpaceship.shipType, SaveDataFileName());
-        SaveDataToFile("currentShipColor", m_SaveData.playerData.currentSpaceship.shipColor, SaveDataFileName());
+        SaveDataToFile("currentShipType", CurrentSpaceship.ShipType, SaveDataFileName());
+        SaveDataToFile("currentShipColor", CurrentSpaceship.ShipColor, SaveDataFileName());
     }
 
     public static void SaveLeaderboardData()
@@ -155,7 +155,7 @@ public class SaveSystem
 
         ShipType currentShipType = CheckAndLoad("currentShipType", SaveDataFileName(), ShipType.BIRD);
         ShipColor currentShipColor = CheckAndLoad("currentShipColor", SaveDataFileName(), ShipColor.NEUTRAL);
-        m_SaveData.playerData.currentSpaceship = new SpaceshipAttributes(currentShipType, currentShipColor);
+        CurrentSpaceship.Initialize(currentShipType, currentShipColor);
 
         GameManager.Instance.Load(m_SaveData.playerData);
     }
@@ -218,7 +218,6 @@ public struct PlayerSaveData
     public int credits;
     public Dictionary<ShipType, bool> unlockedShipTypes;
     public Dictionary<ShipColor, bool> unlockedShipColors;
-    public SpaceshipAttributes currentSpaceship;
 }
 
 [Serializable]

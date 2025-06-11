@@ -46,7 +46,7 @@ public class SpaceshipManager : MonoBehaviour
     #region Helper Methods
     public PlayerColorController InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation)
     {
-        var currentSpaceShip = GameManager.Instance.CurrentSpaceShip.shipDataSO;
+        var currentSpaceShip = CurrentSpaceship.shipDataSO;
 
         GameObject spaceshipPrefab = currentSpaceShip.Prefab;
         Vector3 spawnOffset = currentSpaceShip.SpawnOffset;
@@ -78,9 +78,9 @@ public class SpaceshipManager : MonoBehaviour
     private void ChangeCurrentSpaceshipType(int newShipType)
     {
         ShipType newShip = (ShipType)newShipType;
-        if (newShip == GameManager.Instance.CurrentSpaceShip.shipType) return;
+        if (newShip == CurrentSpaceship.ShipType) return;
 
-        GameManager.Instance.CurrentSpaceShip.SetShipType(newShip);
+        CurrentSpaceship.SetShipType(newShip);
         SoundManager.Instance.PlaySelectShipSound();
         OnShipTypeChanged?.Invoke();
 
@@ -90,9 +90,9 @@ public class SpaceshipManager : MonoBehaviour
     private void ChangeCurrentSpaceshipColor(int newShipColor)
     {
         ShipColor newColor = (ShipColor)newShipColor;
-        if (newColor == GameManager.Instance.CurrentSpaceShip.shipColor) return;
+        if (newColor == CurrentSpaceship.ShipColor) return;
 
-        GameManager.Instance.CurrentSpaceShip.SetShipColor(newColor);
+        CurrentSpaceship.SetShipColor(newColor);
         SoundManager.Instance.PlaySelectColorSound();
         OnShipColorChanged?.Invoke();
 

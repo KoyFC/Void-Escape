@@ -38,7 +38,7 @@ public class PlayerMovementScript : MonoBehaviour
         m_PreviousIndex = 0;
         m_CanMove = true;
 
-        m_SpawnOffset = SpaceshipRegistry.Instance.GetSpawnOffset();
+        m_SpawnOffset = CurrentSpaceship.SpawnOffset;
     }
     #endregion
 

@@ -61,7 +61,7 @@ public class PlayerColorController : MonoBehaviour
 
     private void SetColors()
     {
-        ColorDataSO colorData = GameManager.Instance.CurrentSpaceShip.colorDataSO;
+        ColorDataSO colorData = CurrentSpaceship.colorDataSO;
 
         if (m_ShipMaterial != null)
         {

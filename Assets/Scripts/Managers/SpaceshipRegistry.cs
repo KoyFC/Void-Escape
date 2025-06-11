@@ -58,11 +58,6 @@ public class SpaceshipRegistry : MonoBehaviour
     #endregion
 
     #region Getters
-    public ShipDataSO GetShipSO()
-    {
-        return GameManager.Instance.CurrentSpaceShip.shipDataSO;
-    }
-
     public ShipDataSO GetShipSO(ShipType shipType)
     {
         foreach (ShipDataSO ship in m_ShipTypes)
@@ -75,11 +70,6 @@ public class SpaceshipRegistry : MonoBehaviour
         return null;
     }
 
-    public ColorDataSO GetColorSO()
-    {
-        return GameManager.Instance.CurrentSpaceShip.colorDataSO;
-    }
-
     public ColorDataSO GetColorSO(ShipColor shipColor)
     {
         foreach (ColorDataSO color in m_ShipColors)
@@ -90,23 +80,6 @@ public class SpaceshipRegistry : MonoBehaviour
             }
         }
         return null;
-    }
-
-    public Vector3 GetSpawnOffset()
-    {
-        return GameManager.Instance.CurrentSpaceShip.shipDataSO.SpawnOffset;
-    }
-
-    public Vector3 GetSpawnOffset(ShipType shipType)
-    {
-        foreach (ShipDataSO ship in m_ShipTypes)
-        {
-            if (ship.ShipType == shipType)
-            {
-                return ship.SpawnOffset;
-            }
-        }
-        return Vector3.zero; // Default offset if not found
     }
     #endregion
 }

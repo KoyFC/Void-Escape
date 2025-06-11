@@ -1,3 +1,4 @@
+using UnityEngine;
 using System;
 
 // Behold: The backbone of the whole code.
@@ -20,18 +21,27 @@ public enum ShipColor
 }
 
 [Serializable]
-public class SpaceshipAttributes
+public static class CurrentSpaceship
 {
-    public ShipDataSO shipDataSO;
-    public ColorDataSO colorDataSO;
+    #region Variables
+    public static ShipDataSO shipDataSO;
+    public static ColorDataSO colorDataSO;
 
     // Used for saving and loading
-    private ShipType m_ShipType;
-    private ShipColor m_ShipColor;
+    private static ShipType m_ShipType;
+    private static ShipColor m_ShipColor;
+    #endregion
 
-    public ShipType shipType => m_ShipType;
-    public ShipColor shipColor => m_ShipColor;
+    #region Properties
+    public static ShipType ShipType => m_ShipType;
+    public static ShipColor ShipColor => m_ShipColor;
+    
+    public static Vector3 SpawnOffset => shipDataSO.SpawnOffset;
+    public static Vector3 ShieldOffset => shipDataSO.ShieldOffset;
+    public static Vector3 ShieldScale => shipDataSO.ShieldScale;
+    #endregion
 
+    /*
     public SpaceshipAttributes(ShipType type, ShipColor color)
     {
         m_ShipType = type;
@@ -39,14 +49,21 @@ public class SpaceshipAttributes
         shipDataSO = SpaceshipRegistry.Instance.GetShipSO(type);
         colorDataSO = SpaceshipRegistry.Instance.GetColorSO(color);
     }
+    */
 
-    public void SetShipType(ShipType newType)
+    public static void Initialize(ShipType type, ShipColor color)
+    {
+        SetShipType(type);
+        SetShipColor(color);
+    }
+
+    public static void SetShipType(ShipType newType)
     {
         shipDataSO = SpaceshipRegistry.Instance.GetShipSO(newType);
         m_ShipType = newType;
     }
 
-    public void SetShipColor(ShipColor newColor)
+    public static void SetShipColor(ShipColor newColor)
     {
         colorDataSO = SpaceshipRegistry.Instance.GetColorSO(newColor);
         m_ShipColor = newColor;
