@@ -9,6 +9,7 @@ public class PlayerHealthScript : MonoBehaviour
 
     private bool m_Hit = false;
     private float m_HitDisplacement = 5.5f;
+    private Vector3 m_PunchVector = Vector3.zero;
     private float m_HitDuration = 0.075f;
     #endregion
 
@@ -20,6 +21,8 @@ public class PlayerHealthScript : MonoBehaviour
     public void Initialize(PlayerController playerController)
     {
         m_PlayerMovement = playerController.PlayerMovement;
+        
+        m_PunchVector = new Vector3(0, 0, -m_HitDisplacement);
     }
     #endregion
 
@@ -28,22 +31,18 @@ public class PlayerHealthScript : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Asteroid"))
         {
-            StartCoroutine(HitCoroutineDOTween());
+            StartCoroutine(HitCoroutine());
         }
     }
 
-    private IEnumerator HitCoroutineDOTween()
+    private IEnumerator HitCoroutine()
     {
         m_Hit = true;
         m_PlayerMovement.SetCanMove(false);
-
         m_PlayerMovement.PauseAllTweens();
 
         // Use DOPunchPosition to punch backwards in the Z axis
-        Vector3 punch = new Vector3(0, 0, -m_HitDisplacement);
-        float duration = m_HitDuration * 2f;
-
-        yield return m_PlayerMovement.PlayerShakeObject.DOPunchPosition(punch, duration, 1, 0).WaitForCompletion();
+        yield return m_PlayerMovement.PlayerShakeObject.DOPunchPosition(m_PunchVector, m_HitDuration * 2f, 1, 0).WaitForCompletion();
         m_PlayerMovement.SetCanMove(true);
         m_PlayerMovement.ResumeAllTweens();
 

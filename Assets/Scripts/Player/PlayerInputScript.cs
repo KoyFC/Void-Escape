@@ -11,13 +11,10 @@ public class PlayerInputScript : MonoBehaviour
     #endregion
 
     #region Variables
-    [Header("Pause Menu")]
-    // [Space, SerializeField] private GameObject m_PauseCanvas = null;
-    // [SerializeField] private GameObject m_PauseMenuPanel = null;
-    // [SerializeField] private GameObject m_ReturnToMainMenuPanel = null;
-    // [SerializeField] private GameObject m_PauseButton = null;
-
+    [Header("References")]
     private PlayerInput m_PlayerInput = null;
+
+    [Header("Input Actions")]
     private InputAction m_PreviousAction = null;
     private InputAction m_NextAction = null;
     private InputAction m_FireAction = null;
@@ -45,6 +42,7 @@ public class PlayerInputScript : MonoBehaviour
     public event Action OnMovementPressed;
     #endregion
 
+    #region Unity Methods
     void Awake()
     {
         if (m_Instance == null)
@@ -76,14 +74,15 @@ public class PlayerInputScript : MonoBehaviour
     {
         HandleInput();
         HandleEvents();
-        // CheckForPause();
     }
 
     void OnDisable()
     {
         m_FireHeld = false;
     }
+    #endregion
 
+    #region Handling Methods
     private void HandleInput()
     {
         m_PreviousPressed = m_PreviousAction.WasPressedThisFrame();
@@ -115,32 +114,9 @@ public class PlayerInputScript : MonoBehaviour
             OnMovementPressed?.Invoke();
         }
     }
+    #endregion
 
-    // private void CheckForPause()
-    // {
-    //     // We don't want to pause the gameif the game has not started yet or if the escape menu is active
-    //     if (!m_PausePressed || !InGameManager.Instance.HasGameStarted() || InGameUIManager.Instance.IsEscapeCanvasActive()) return;
-        
-    //     if (InGameManager.Instance.IsGamePaused()) // Unpause
-    //     {
-    //         InGameManager.Instance.PauseGame(false);
-
-    //         m_PauseCanvas.SetActive(false); // Since the menus are children of the canvas, we don't need to disable them individually
-    //         m_PauseButton.SetActive(true);
-    //     }
-    //     else // Pause
-    //     {
-    //         InGameManager.Instance.PauseGame(true);
-
-    //         m_PauseCanvas.SetActive(true);
-    //         m_PauseMenuPanel.SetActive(true);
-    //         m_ReturnToMainMenuPanel.SetActive(false); // We need to ensure that the return panel is disabled and the pause panel is enabled
-    //         m_PauseButton.SetActive(false);
-    //     }
-
-    //     SoundManager.Instance.PlayButtonClickSound();
-    // }
-
+    #region Public Methods
     public void SetInputEnabled(bool enabled)
     {
         this.enabled = enabled;
@@ -158,4 +134,5 @@ public class PlayerInputScript : MonoBehaviour
     {
         this.enabled = false;
     }
+    #endregion
 }

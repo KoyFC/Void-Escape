@@ -42,6 +42,7 @@ public static class CurrentSpaceship
     #endregion
 
     /*
+    // We don't need a constructor since it is now a static class.
     public SpaceshipAttributes(ShipType type, ShipColor color)
     {
         m_ShipType = type;

@@ -71,6 +71,7 @@ public class PlayerShootingScript : MonoBehaviour
 
         if (m_MultiShoot)
         {
+            MultiShoot();
             yield return new WaitForSecondsRealtime(m_CurrentFireRate);
         }
 
@@ -85,43 +86,43 @@ public class PlayerShootingScript : MonoBehaviour
         bullet.transform.position = m_FirePoint.position;
         bullet.transform.rotation = Quaternion.Euler(90, 0, 0);
 
+        SoundManager.Instance.PlayFireSound();
+
+#if UNITY_ANDROID || UNITY_IOS
+        HapticFeedback.LightFeedback();
+#endif
+    }
+
+    private void MultiShoot()
+    {
+        float xRotationDiff, zRotation;
+
+        if (InGameManager.Instance.IsHorizontal)
+        {
+            xRotationDiff = 0;
+            zRotation = m_MultiShootProjectileRotation;
+        }
+        else
+        {
+            xRotationDiff = m_MultiShootProjectileRotation;
+            zRotation = 0f;
+        }
+
+        GameObject bullet1 = ProjectilePoolManager.Instance.GetProjectile();
+        bullet1.transform.position = m_FirePoint.position;
+        bullet1.transform.rotation = Quaternion.Euler(90 - xRotationDiff, 0, -zRotation);
+
 #if UNITY_ANDROID || UNITY_IOS
         HapticFeedback.LightFeedback();
 #endif
 
-        SoundManager.Instance.PlayFireSound();
-
-        if (m_MultiShoot)
-        {
-            float xRotationDiff, zRotation;
-
-            if (InGameManager.Instance.IsHorizontal)
-            {
-                xRotationDiff = 0;
-                zRotation = m_MultiShootProjectileRotation;
-            }
-            else
-            {
-                xRotationDiff = m_MultiShootProjectileRotation;
-                zRotation = 0f;
-            }
-
-            GameObject bullet1 = ProjectilePoolManager.Instance.GetProjectile();
-            bullet1.transform.position = m_FirePoint.position;
-            bullet1.transform.rotation = Quaternion.Euler(90 - xRotationDiff, 0, -zRotation);
+        GameObject bullet2 = ProjectilePoolManager.Instance.GetProjectile();
+        bullet2.transform.position = m_FirePoint.position;
+        bullet2.transform.rotation = Quaternion.Euler(90 + xRotationDiff, 0, zRotation);
 
 #if UNITY_ANDROID || UNITY_IOS
-            HapticFeedback.LightFeedback();
+        HapticFeedback.LightFeedback();
 #endif
-
-            GameObject bullet2 = ProjectilePoolManager.Instance.GetProjectile();
-            bullet2.transform.position = m_FirePoint.position;
-            bullet2.transform.rotation = Quaternion.Euler(90 + xRotationDiff, 0, zRotation);
-
-#if UNITY_ANDROID || UNITY_IOS
-            HapticFeedback.LightFeedback();
-#endif
-        }
     }
     #endregion
 }

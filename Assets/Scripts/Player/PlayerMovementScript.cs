@@ -13,7 +13,6 @@ public class PlayerMovementScript : MonoBehaviour
     private bool m_IsAlive = true;
     private int m_CurrentIndex = 0;
     private int m_PreviousIndex = 0;
-    private bool m_IsMoving = false;
     private bool m_CanMove = false;
 
     private Tween m_ShakeTween = null;
@@ -167,7 +166,7 @@ public class PlayerMovementScript : MonoBehaviour
         Vector3 newPosition = GetPlayerPosition() + m_SpawnOffset;
         Quaternion newRotation = GetPlayerRotation(indexDifference);
 
-        MovePlayerTo(newPosition, true);
+        MovePlayerTo(newPosition);
         RotatePlayerTo(newRotation);
     }
 
@@ -175,7 +174,7 @@ public class PlayerMovementScript : MonoBehaviour
     private void HandleGameOver()
     {
         m_IsAlive = false;
-        MovePlayerTo(PointManager.Instance.m_GameOverPoint.position, false, 3f);
+        MovePlayerTo(PointManager.Instance.m_GameOverPoint.position, 3f);
         ScalePlayerTo(Vector3.zero);
     }
 
@@ -184,25 +183,11 @@ public class PlayerMovementScript : MonoBehaviour
         // Pause the tweens if the game is paused.
         if (isPaused)
         {
-            if (m_MovementTween != null && m_MovementTween.IsActive())
-            {
-                m_MovementTween.Pause();
-            }
-            if (m_RotationTween != null && m_RotationTween.IsActive())
-            {
-                m_RotationTween.Pause();
-            }
+            PauseAllTweens();
         }
         else
         {
-            if (m_MovementTween != null && m_MovementTween.IsActive())
-            {
-                m_MovementTween.Play();
-            }
-            if (m_RotationTween != null && m_RotationTween.IsActive())
-            {
-                m_RotationTween.Play();
-            }
+            ResumeAllTweens();
         }
     }
     #endregion
@@ -213,7 +198,7 @@ public class PlayerMovementScript : MonoBehaviour
     {
         m_CurrentIndex = 0;
         Vector3 centerPoint = PointManager.Instance.m_PlayerPoints.CenterPoint.position;
-        MovePlayerTo(centerPoint, false);
+        MovePlayerTo(centerPoint);
     }
 
     private Vector3 GetPlayerPosition()
@@ -221,13 +206,6 @@ public class PlayerMovementScript : MonoBehaviour
         return InGameManager.Instance.IsHorizontal
             ? GetPlayerPositionHorizontal()
             : GetPlayerPositionVertical();
-    }
-
-    private Quaternion GetPlayerRotation(int indexDifference)
-    {
-        return InGameManager.Instance.IsHorizontal
-            ? Quaternion.Euler(0, 0, indexDifference * 45)
-            : Quaternion.Euler(-indexDifference * 30, 0, 0);
     }
 
     private Vector3 GetPlayerPositionHorizontal()
@@ -270,10 +248,16 @@ public class PlayerMovementScript : MonoBehaviour
         return newPosition;
     }
 
-    private void MovePlayerTo(Vector3 targetPosition, bool blockMovement, float duration = 0)
+    private Quaternion GetPlayerRotation(int indexDifference)
     {
-        // if (blockMovement) m_IsMoving = true;
+        return InGameManager.Instance.IsHorizontal
+            ? Quaternion.Euler(0, 0, indexDifference * 45)
+            : Quaternion.Euler(-indexDifference * 30, 0, 0);
+    }
 
+
+    private void MovePlayerTo(Vector3 targetPosition, float duration = 0)
+    {
         duration = (duration == 0) ? InGameManager.Instance.m_MovementLerpDuration : duration;
 
         // Kill any previous movement tween
@@ -296,16 +280,14 @@ public class PlayerMovementScript : MonoBehaviour
 
                 m_MovementTween.Kill();
                 m_RotationTween.Kill();
-                MovePlayerTo(previousPosition, true, duration * 0.5f);
+                MovePlayerTo(previousPosition, duration * 0.5f);
                 RotatePlayerTo(newRotation, 0.5f);
             }
-        })
-        .OnComplete(() =>
-        {
-            if (blockMovement && (m_MovementTween == null || !m_MovementTween.IsActive())) return;
-
-            // if (blockMovement) m_IsMoving = false;
         });
+        // .OnComplete(() =>
+        // {
+        //     if (blockMovement && (m_MovementTween == null || !m_MovementTween.IsActive())) return;
+        // });
     }
     #endregion
 
@@ -313,6 +295,7 @@ public class PlayerMovementScript : MonoBehaviour
     private void RotatePlayerTo(Quaternion targetRotation, float durationMultiplier = 1f)
     {
         float duration = InGameManager.Instance.m_RotationLerpDuration * durationMultiplier;
+
         m_RotationTween = transform.DORotateQuaternion(targetRotation, duration).SetEase(Ease.InOutQuad).SetUpdate(true).OnComplete(() =>
         {
             m_RotationTween = transform.DORotateQuaternion(Quaternion.identity, duration).SetEase(Ease.InOutQuad).SetUpdate(true);

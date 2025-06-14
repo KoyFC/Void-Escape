@@ -136,8 +136,7 @@ public class PlayerItemController : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    // Coroutine that doesn't need events since it has no associated UI element
-    // It also doesn't need to check for the game paused for the same reason as the SlowMo coroutine
+    // It also doesn't need to check for the game paused for the same reason as the Shield coroutine
     private IEnumerator ScoreMultiplier(float duration)
     {
         m_ScoreMultiplierTimers.Add(duration);

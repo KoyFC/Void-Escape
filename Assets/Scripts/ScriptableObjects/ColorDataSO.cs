@@ -1,9 +1,9 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "Color Data", menuName = "Scriptable Objects/Color Data", order = 1)]
 public class ColorDataSO : ItemDataSO
 {
+    #region Variables
     [Header("Ship Color Data")]
     [SerializeField] private ShipColor m_ShipColor = ShipColor.NEUTRAL;
     [SerializeField] private Color m_Tint = Color.white;
@@ -15,7 +15,9 @@ public class ColorDataSO : ItemDataSO
     [Header("Emission Color Data")]
     [SerializeField] private Color m_EmissionColor = Color.white; // In order to 
     [SerializeField] private float m_EmissionIntensity = 4.5f;
+    #endregion
 
+    #region Properties
     public override int ID => (int)m_ShipColor;
 
     public override ItemType Type => ItemType.Color;
@@ -26,4 +28,5 @@ public class ColorDataSO : ItemDataSO
     public Color GlassColor => m_RoughnessColor;
     public Color EmissionColor => m_EmissionColor;
     public float EmissionIntensity => m_EmissionIntensity;
+    #endregion
 }
