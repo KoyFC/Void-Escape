@@ -13,6 +13,7 @@ public class ColorDataSO : ItemDataSO
     [SerializeField] private Color m_RoughnessColor = Color.white;
 
     [Header("Emission Color Data")]
+    [ColorUsage(true, true)]
     [SerializeField] private Color m_EmissionColor = Color.white; // In order to 
     [SerializeField] private float m_EmissionIntensity = 4.5f;
     #endregion
