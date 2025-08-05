@@ -4,24 +4,9 @@ using System.Collections.Generic;
 
 public class SpaceshipManager : MonoBehaviour
 {
-    #region Structures
-    [Serializable]
-    public struct SpaceshipVariant
-    {
-        public ShipType type;
-        public Vector3 spawnOffset;
-        public List<GameObject> colorVariants; // Now unused. Remove.
-    }
-    #endregion
-
     #region Singleton
     private static SpaceshipManager m_Instance = null;
     public static SpaceshipManager Instance => m_Instance;
-    #endregion
-
-    #region Variables
-    [Header("Spaceship Prefabs")]
-    [SerializeField] private List<SpaceshipVariant> spaceshipPrefabs;
     #endregion
 
     #region Events

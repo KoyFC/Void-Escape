@@ -145,11 +145,13 @@ public class InGameManager : MonoBehaviour
     #region Obstacle Methods
     private IEnumerator SpawnObstacles()
     {
+        WaitForSecondsRealtime wait = new WaitForSecondsRealtime(m_ObstacleSpawnRate);
+        
         // We don't want to spawn obstacles while the game is paused or while the player is changing perspective. 
         // Not checking for the game pause results in a specially funny situation since we use unscaled time (realtime).
         while (true)
         {
-            yield return new WaitForSecondsRealtime(m_ObstacleSpawnRate);
+            yield return wait;
             yield return new WaitUntil(() => !m_ChangingPerspective);
             yield return new WaitUntil(() => !IsGamePaused());
             SpawnRandomPortal();
