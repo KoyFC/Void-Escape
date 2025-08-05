@@ -17860,20 +17860,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2c5c80235a6056449cf1925ebd0be9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_PlayOnStart: 1
-  m_StartDelay: 0
-  m_Loop: 0
-  m_LoopCount: 1
+  m_PlayOnStart: 0
+  m_StartDelay: 1
+  m_Loop: 1
+  m_LoopCount: -1
   OnSequenceStart:
     m_PersistentCalls:
       m_Calls: []
-  m_Steps: []
+  m_Steps:
+  - rid: 9107499027176096123
+  - rid: 9107499027176096124
+  - rid: 9107499027176096125
+  - rid: 9107499027176096126
   OnSequenceEnd:
     m_PersistentCalls:
       m_Calls: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 9107499027176096123
+      type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitTime: 14
+    - rid: 9107499027176096124
+      type: {class: InvokeEventStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Event:
+          m_PersistentCalls:
+            m_Calls: []
+    - rid: 9107499027176096125
+      type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitTime: 3
+    - rid: 9107499027176096126
+      type: {class: SetAnimatorParameterStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Animator: {fileID: 4939366962292491232}
+        m_Type: 0
+        m_ParameterName: ChangePerspective
+        m_BoolValue: 0
+        m_IntValue: 0
+        m_FloatValue: 0
 --- !u!4 &1477306057
 Transform:
   m_ObjectHideFlags: 0
@@ -18034,7 +18061,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Steps:
-  - rid: 9107499027176096085
+  - rid: 9107499027176096135
   - rid: 9107499027176096090
   - rid: 9107499027176096087
   - rid: 9107499027176096091
@@ -18043,52 +18070,10 @@ MonoBehaviour:
   - rid: 9107499027176096098
   OnSequenceEnd:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1477306056}
-        m_TargetAssemblyTypeName: SequenceController, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   references:
     version: 2
     RefIds:
-    - rid: 9107499027176096085
-      type: {class: InvokeEventStep, ns: , asm: Assembly-CSharp}
-      data:
-        m_Event:
-          m_PersistentCalls:
-            m_Calls:
-            - m_Target: {fileID: 5294651029427229296}
-              m_TargetAssemblyTypeName: InGameUIManager, Assembly-CSharp
-              m_MethodName: DisableUIElements
-              m_Mode: 1
-              m_Arguments:
-                m_ObjectArgument: {fileID: 0}
-                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-                m_IntArgument: 0
-                m_FloatArgument: 0
-                m_StringArgument: 
-                m_BoolArgument: 0
-              m_CallState: 2
-            - m_Target: {fileID: 2596671554446158156}
-              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
-              m_MethodName: SetPlayerCanMove
-              m_Mode: 6
-              m_Arguments:
-                m_ObjectArgument: {fileID: 0}
-                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-                m_IntArgument: 0
-                m_FloatArgument: 0
-                m_StringArgument: 
-                m_BoolArgument: 0
-              m_CallState: 2
     - rid: 9107499027176096087
       type: {class: SetAnimatorParameterStep, ns: , asm: Assembly-CSharp}
       data:
@@ -18115,14 +18100,14 @@ MonoBehaviour:
             - m_Target: {fileID: 2596671554446158156}
               m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
               m_MethodName: SetStartParameters
-              m_Mode: 1
+              m_Mode: 6
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
                 m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
                 m_IntArgument: 0
                 m_FloatArgument: 0
                 m_StringArgument: 
-                m_BoolArgument: 0
+                m_BoolArgument: 1
               m_CallState: 2
     - rid: 9107499027176096094
       type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
@@ -18134,30 +18119,6 @@ MonoBehaviour:
         m_Event:
           m_PersistentCalls:
             m_Calls:
-            - m_Target: {fileID: 5294651029427229296}
-              m_TargetAssemblyTypeName: InGameUIManager, Assembly-CSharp
-              m_MethodName: EnableUIElements
-              m_Mode: 1
-              m_Arguments:
-                m_ObjectArgument: {fileID: 0}
-                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-                m_IntArgument: 0
-                m_FloatArgument: 0
-                m_StringArgument: 
-                m_BoolArgument: 0
-              m_CallState: 2
-            - m_Target: {fileID: 2596671554446158156}
-              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
-              m_MethodName: SetPlayerCanMove
-              m_Mode: 6
-              m_Arguments:
-                m_ObjectArgument: {fileID: 0}
-                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-                m_IntArgument: 0
-                m_FloatArgument: 0
-                m_StringArgument: 
-                m_BoolArgument: 1
-              m_CallState: 2
             - m_Target: {fileID: 2596671554446158156}
               m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
               m_MethodName: StartGame
@@ -18169,6 +18130,24 @@ MonoBehaviour:
                 m_FloatArgument: 0
                 m_StringArgument: 
                 m_BoolArgument: 1
+              m_CallState: 2
+    - rid: 9107499027176096135
+      type: {class: InvokeEventStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Event:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: SetStartParameters
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
               m_CallState: 2
 --- !u!4 &1497850774
 Transform:

@@ -184,14 +184,23 @@ public class InGameManager : MonoBehaviour
         m_PlayerShooting = playerController.PlayerShooting;
     }
 
-    public void SetStartParameters()
+    // This method is called in the starting sequence. If false, disables the player movement and shooting, otherwise it enables them and calls relevant methods.
+    public void SetStartParameters(bool enableGameStart)
     {
-        OnDifficultyChanged?.Invoke(m_Difficulty);
-        m_Score = 0;
-        m_CameraStateAnimator.SetTrigger("StartGame");
+        if (enableGameStart)
+        {
+            OnDifficultyChanged?.Invoke(m_Difficulty);
+            m_Score = 0;
+            m_CameraStateAnimator.SetTrigger("StartGame");
 
-        StartCoroutine(ChangePerspective());
-        m_PlayerShooting.m_CanFire = true;
+            StartCoroutine(ChangePerspective());
+            m_PlayerShooting.m_CanFire = true;
+        }
+        else
+        {
+            InGameUIManager.Instance.DisableUIElements();
+            m_PlayerMovement.SetCanMove(false);
+        }
     }
 
     public void StartGame()
@@ -236,7 +245,7 @@ public class InGameManager : MonoBehaviour
             Debug.LogWarning("PlayerMovement is null, cannot set canMove.");
         }
     }
-    
+
     // This method is called when the player dies or when the game ends. It stops all coroutines and disables the player input.
     // It also adds the score to the leaderboard and adds credits to the player based on the score.
     public void EndGame()
@@ -300,7 +309,6 @@ public class InGameManager : MonoBehaviour
     // It also moves the obstacles out of the way and makes the player unable to shoot or move.
     private IEnumerator ChangePerspective()
     {
-        bool returnToOriginal = false; // Used to determine if the arrows should rotate back to their original position
         yield return new WaitForSeconds(1);
 
         while (true)
@@ -325,7 +333,7 @@ public class InGameManager : MonoBehaviour
             ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal); // Move the obstacles out of the way, although sometimes they get stuck in the middle of the screen.
 
             // Rotating the UI arrows
-            InGameUIManager.Instance.RotateArrows(returnToOriginal);
+            InGameUIManager.Instance.RotateArrows(m_IsHorizontal);
 
             yield return new WaitForSeconds(0.75f);
 
@@ -338,7 +346,7 @@ public class InGameManager : MonoBehaviour
             m_PlayerMovement.SetCanMove(true);
 
             // Increasing difficulty every other perspective change, up until round 15. It doesn't increase past that point.
-            if (returnToOriginal && m_Difficulty < 15)
+            if (m_IsHorizontal && m_Difficulty < 15)
             {
                 m_MaxConfidence = (int) (m_MaxConfidence * 1.05f);
                 InGameUIManager.Instance.m_ConfidenceDepletionRate *= 1.025f;
@@ -353,8 +361,6 @@ public class InGameManager : MonoBehaviour
                     InGameUIManager.Instance.EnableEscapeCanvas();
                 }
             }
-
-            returnToOriginal = !returnToOriginal;
         }
     }
 

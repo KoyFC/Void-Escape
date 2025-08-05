@@ -21,8 +21,9 @@ public class SequenceController : MonoBehaviour
 
     [Space, SerializeReference, HideReferenceObjectPicker]
     public List<SequenceStep> m_Steps = new(); // NEEDS to be a PUBLIC SERIALIZE REFERENCE for it to not reset on reload
-    
-    [Space, SerializeField] private UnityEvent OnSequenceEnd = null;
+
+    [Tooltip("This event is invoked when the sequence ends. It is not invoked if the sequence is stopped manually nor if the sequence loops.")]
+    [Space, SerializeField, HideIf("@m_Loop == true && m_LoopCount < 0")] private UnityEvent OnSequenceEnd = null;
 
     private Coroutine m_SequenceCoroutine = null;
 
