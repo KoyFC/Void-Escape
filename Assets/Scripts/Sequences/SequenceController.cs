@@ -17,8 +17,12 @@ public class SequenceController : MonoBehaviour
     [ShowIf("@m_Loop == true"), SerializeField, Min(-1)] private int m_LoopCount = 1;
 
     [Header("Sequence Steps")]
-    [SerializeReference] public List<SequenceStep> m_Steps = new(); // NEEDS to be a PUBLIC SERIALIZE REFERENCE for it to not reset on reload
-    [Space, SerializeField] private UnityEvent OnSequenceEnd;
+    [SerializeField] private UnityEvent OnSequenceStart = null;
+
+    [Space, SerializeReference, HideReferenceObjectPicker]
+    public List<SequenceStep> m_Steps = new(); // NEEDS to be a PUBLIC SERIALIZE REFERENCE for it to not reset on reload
+    
+    [Space, SerializeField] private UnityEvent OnSequenceEnd = null;
 
     private Coroutine m_SequenceCoroutine = null;
 
@@ -35,6 +39,7 @@ public class SequenceController : MonoBehaviour
         if (m_SequenceCoroutine != null) StopCoroutine(m_SequenceCoroutine);
 
         m_SequenceCoroutine = StartCoroutine(RunSequence());
+        OnSequenceStart?.Invoke();
     }
 
     public void Stop()

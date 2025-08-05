@@ -1,7 +1,9 @@
 using UnityEngine;
 using System.Collections;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 
+[Title("Move to Position", "Moves a transform to a specific world position", TitleAlignments.Centered)]
 public class MoveToPositionStep : SequenceStep
 {
     [SerializeField] private Transform m_Target;
@@ -28,6 +30,7 @@ public class MoveToPositionStep : SequenceStep
     }
 }
 
+[Title("Move to Transform", "Moves and rotates a transform to match another transform", TitleAlignments.Centered)]
 public class MoveToTransformStep : SequenceStep
 {
     [SerializeField] private Transform m_Target;

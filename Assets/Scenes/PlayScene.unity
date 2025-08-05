@@ -17864,6 +17864,9 @@ MonoBehaviour:
   m_StartDelay: 0
   m_Loop: 0
   m_LoopCount: 1
+  OnSequenceStart:
+    m_PersistentCalls:
+      m_Calls: []
   m_Steps: []
   OnSequenceEnd:
     m_PersistentCalls:
@@ -18027,6 +18030,9 @@ MonoBehaviour:
   m_StartDelay: 0
   m_Loop: 0
   m_LoopCount: 1
+  OnSequenceStart:
+    m_PersistentCalls:
+      m_Calls: []
   m_Steps:
   - rid: 9107499027176096085
   - rid: 9107499027176096090

@@ -3,6 +3,7 @@ using UnityEngine.Events;
 using System.Collections;
 using Sirenix.OdinInspector;
 
+[Title("Wait for Seconds", "Pauses the sequence for a specified duration", TitleAlignments.Centered)]
 public class WaitForSecondsStep : SequenceStep
 {
     [SerializeField] private float m_WaitTime = 1f;
@@ -13,6 +14,7 @@ public class WaitForSecondsStep : SequenceStep
     }
 }
 
+[Title("Invoke Event", "Triggers a UnityEvent when executed", TitleAlignments.Centered)]
 public class InvokeEventStep : SequenceStep
 {
     [SerializeField] private UnityEvent m_Event = null;
@@ -24,13 +26,14 @@ public class InvokeEventStep : SequenceStep
     }
 }
 
+[Title("Set Animator Parameter", "Sets a parameter value on an Animator component", TitleAlignments.Centered)]
 public class SetAnimatorParameterStep : SequenceStep
 {
     private enum ParameterType
     {
         Trigger,
         Bool,
-        Int,
+        Integer,
         Float
     }
 
@@ -39,7 +42,7 @@ public class SetAnimatorParameterStep : SequenceStep
     [Space, SerializeField, EnumButtons] private ParameterType m_Type = ParameterType.Trigger;
     [Space, SerializeField] private string m_ParameterName = string.Empty;
     [ShowIf("@m_Type == ParameterType.Bool"), SerializeField] private bool m_BoolValue;
-    [ShowIf("@m_Type == ParameterType.Int"), SerializeField] private int m_IntValue;
+    [ShowIf("@m_Type == ParameterType.Integer"), SerializeField] private int m_IntValue;
     [ShowIf("@m_Type == ParameterType.Float"), SerializeField] private float m_FloatValue;
 
     public override IEnumerator Run(SequenceController controller)
@@ -54,7 +57,7 @@ public class SetAnimatorParameterStep : SequenceStep
             case ParameterType.Bool:
                 m_Animator.SetBool(m_ParameterName, m_BoolValue);
                 break;
-            case ParameterType.Int:
+            case ParameterType.Integer:
                 m_Animator.SetInteger(m_ParameterName, m_IntValue);
                 break;
             case ParameterType.Float:
