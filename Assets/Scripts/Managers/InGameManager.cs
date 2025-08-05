@@ -96,37 +96,10 @@ public class InGameManager : MonoBehaviour
         m_GameStarted = false; // We set this to false since we don't want the player to be able to pause the game before it starts
     }
 
-    // On start, there's a slight delay before the game starts for a cinematic where the player can't move
-    private IEnumerator Start()
+    // On start, there's a slight delay before the game starts for a cinematic where the player can't move. This is handled in a Sequence Controller.
+    private void Start()
     {
         ApplyPlayerComponents(); // For some reason this line can't be inside Awake
-
-        InGameUIManager.Instance.DisableUIElements();
-        m_PlayerMovement.SetCanMove(false); // This is to prevent the player from moving during the cinematic
-
-        yield return new WaitForSeconds(m_CinematicStateDuration);
-
-        m_CameraStateAnimator.SetTrigger("ContinueCinematic");
-
-        yield return new WaitForSeconds(m_CinematicStateDuration + 1f);
-
-        StartGame(); // Basically setting the initial parameters for the game
-
-        yield return new WaitForSeconds(0.9f);
-
-        InGameUIManager.Instance.EnableUIElements();
-        OnDifficultyChanged?.Invoke(m_Difficulty);
-
-        m_GameStarted = true;
-        m_PlayerMovement.SetCanMove(true); // The player can now move
-
-        StartCoroutine(SpawnObstacles());
-        StartCoroutine(AddScoreRepeatedly());
-        StartCoroutine(HandleParticleSpawn());
-        
-        // We start the speed particles at the beginning of the game
-        m_CameraPos1Particles.gameObject.SetActive(true);
-
     }
 
     private void OnEnable()
@@ -146,7 +119,7 @@ public class InGameManager : MonoBehaviour
     private IEnumerator SpawnObstacles()
     {
         WaitForSecondsRealtime wait = new WaitForSecondsRealtime(m_ObstacleSpawnRate);
-        
+
         // We don't want to spawn obstacles while the game is paused or while the player is changing perspective. 
         // Not checking for the game pause results in a specially funny situation since we use unscaled time (realtime).
         while (true)
@@ -211,13 +184,28 @@ public class InGameManager : MonoBehaviour
         m_PlayerShooting = playerController.PlayerShooting;
     }
 
-    private void StartGame()
+    public void SetStartParameters()
     {
+        OnDifficultyChanged?.Invoke(m_Difficulty);
         m_Score = 0;
         m_CameraStateAnimator.SetTrigger("StartGame");
 
         StartCoroutine(ChangePerspective());
         m_PlayerShooting.m_CanFire = true;
+    }
+
+    public void StartGame()
+    {
+        InGameUIManager.Instance.EnableUIElements();
+        SetPlayerCanMove(true);
+        m_GameStarted = true;
+
+        StartCoroutine(SpawnObstacles());
+        StartCoroutine(AddScoreRepeatedly());
+        StartCoroutine(HandleParticleSpawn());
+
+        // We start the speed particles at the beginning of the game
+        m_CameraPos1Particles.gameObject.SetActive(true);
     }
 
     // This method is called when the player changes perspective. It is used to toggle the particles on and off based on the current perspective.
@@ -237,6 +225,18 @@ public class InGameManager : MonoBehaviour
     #endregion
 
     #region Public Methods
+    public void SetPlayerCanMove(bool canMove)
+    {
+        if (m_PlayerMovement != null)
+        {
+            m_PlayerMovement.SetCanMove(canMove);
+        }
+        else
+        {
+            Debug.LogWarning("PlayerMovement is null, cannot set canMove.");
+        }
+    }
+    
     // This method is called when the player dies or when the game ends. It stops all coroutines and disables the player input.
     // It also adds the score to the leaderboard and adds credits to the player based on the score.
     public void EndGame()

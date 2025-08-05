@@ -7,7 +7,7 @@ using Sirenix.OdinInspector;
 public class SequenceController : MonoBehaviour
 {
     [Header("Sequence Settings")]
-    [SerializeField] private bool m_PlayOnAwake = true;
+    [SerializeField] private bool m_PlayOnStart = true;
 
     [Space, SerializeField, Min(0f)] private float m_StartDelay = 0f;
 
@@ -17,14 +17,14 @@ public class SequenceController : MonoBehaviour
     [ShowIf("@m_Loop == true"), SerializeField, Min(-1)] private int m_LoopCount = 1;
 
     [Header("Sequence Steps")]
-    [SerializeReference] private List<SequenceStep> m_Steps = new();
+    [SerializeReference] public List<SequenceStep> m_Steps = new(); // NEEDS to be a PUBLIC SERIALIZE REFERENCE for it to not reset on reload
     [Space, SerializeField] private UnityEvent OnSequenceEnd;
 
-    private Coroutine m_SequenceCoroutine;
+    private Coroutine m_SequenceCoroutine = null;
 
     private void Start()
     {
-        if (m_PlayOnAwake)
+        if (m_PlayOnStart)
         {
             Play();
         }

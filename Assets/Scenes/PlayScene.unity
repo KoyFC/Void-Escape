@@ -3284,6 +3284,39 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 539392083}
   m_CullTransparentMesh: 1
+--- !u!1 &564922429
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 564922430}
+  m_Layer: 0
+  m_Name: Sequences
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &564922430
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 564922429}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1497850774}
+  - {fileID: 1477306057}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &592733350
 GameObject:
   m_ObjectHideFlags: 0
@@ -17809,7 +17842,7 @@ GameObject:
   - component: {fileID: 1477306057}
   - component: {fileID: 1477306056}
   m_Layer: 0
-  m_Name: Perspective Sequence Controller
+  m_Name: Perspective Sequence
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17827,13 +17860,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2c5c80235a6056449cf1925ebd0be9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_PlayOnAwake: 0
+  m_PlayOnStart: 1
   m_StartDelay: 0
   m_Loop: 0
   m_LoopCount: 1
+  m_Steps: []
   OnSequenceEnd:
     m_PersistentCalls:
       m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!4 &1477306057
 Transform:
   m_ObjectHideFlags: 0
@@ -17842,12 +17879,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1477306055}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.801304, y: -20.038275, z: -106.36143}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 564922430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1488430968
 GameObject:
@@ -17968,7 +18005,7 @@ GameObject:
   - component: {fileID: 1497850774}
   - component: {fileID: 1497850773}
   m_Layer: 0
-  m_Name: Start Sequence Controller
+  m_Name: Start Sequence
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17986,10 +18023,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2c5c80235a6056449cf1925ebd0be9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_PlayOnAwake: 1
+  m_PlayOnStart: 1
   m_StartDelay: 0
   m_Loop: 0
   m_LoopCount: 1
+  m_Steps:
+  - rid: 9107499027176096085
+  - rid: 9107499027176096090
+  - rid: 9107499027176096087
+  - rid: 9107499027176096091
+  - rid: 9107499027176096092
+  - rid: 9107499027176096094
+  - rid: 9107499027176096098
   OnSequenceEnd:
     m_PersistentCalls:
       m_Calls:
@@ -18005,6 +18050,120 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  references:
+    version: 2
+    RefIds:
+    - rid: 9107499027176096085
+      type: {class: InvokeEventStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Event:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 5294651029427229296}
+              m_TargetAssemblyTypeName: InGameUIManager, Assembly-CSharp
+              m_MethodName: DisableUIElements
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: SetPlayerCanMove
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+    - rid: 9107499027176096087
+      type: {class: SetAnimatorParameterStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Animator: {fileID: 4939366962292491232}
+        m_Type: 0
+        m_ParameterName: ContinueCinematic
+        m_BoolValue: 0
+        m_IntValue: 0
+        m_FloatValue: 0
+    - rid: 9107499027176096090
+      type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitTime: 2
+    - rid: 9107499027176096091
+      type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitTime: 3
+    - rid: 9107499027176096092
+      type: {class: InvokeEventStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Event:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: SetStartParameters
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+    - rid: 9107499027176096094
+      type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitTime: 0.9
+    - rid: 9107499027176096098
+      type: {class: InvokeEventStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Event:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 5294651029427229296}
+              m_TargetAssemblyTypeName: InGameUIManager, Assembly-CSharp
+              m_MethodName: EnableUIElements
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: SetPlayerCanMove
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: StartGame
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
 --- !u!4 &1497850774
 Transform:
   m_ObjectHideFlags: 0
@@ -18013,12 +18172,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1497850772}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.801304, y: -20.038275, z: -106.36143}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 564922430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1512856373
 GameObject:
@@ -21639,8 +21798,7 @@ SceneRoots:
   - {fileID: 690444618}
   - {fileID: 754605257}
   - {fileID: 958434183}
-  - {fileID: 1497850774}
-  - {fileID: 1477306057}
+  - {fileID: 564922430}
   - {fileID: 1181089105}
   - {fileID: 1726691279}
   - {fileID: 854255152}
