@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class InGameManager : MonoBehaviour
+public class InGameManager : MonoBehaviour, IWaitable
 {
     #region Singleton
     private static InGameManager m_Instance = null;
@@ -56,6 +56,8 @@ public class InGameManager : MonoBehaviour
     public void SetChangingPerspective(bool changing) => m_ChangingPerspective = changing;
 
     public bool IsHorizontal => m_IsHorizontal;
+
+    public bool WaitableValue => m_PlayerMovement != null && m_PlayerMovement.CanMove;
     #endregion
 
     #region Events
@@ -193,7 +195,7 @@ public class InGameManager : MonoBehaviour
             m_Score = 0;
             m_CameraStateAnimator.SetTrigger("StartGame");
 
-            StartCoroutine(ChangePerspective());
+            // StartCoroutine(ChangePerspectiveCoroutine());
             m_PlayerShooting.m_CanFire = true;
         }
         else
@@ -303,27 +305,78 @@ public class InGameManager : MonoBehaviour
     }
     #endregion
 
-    #region Coroutines
+    #region Perspective Change
     // We get to the good part :)
     // This method is called when the player changes perspective. It is used to change the perspective of the camera and the player.
     // It also moves the obstacles out of the way and makes the player unable to shoot or move.
-    private IEnumerator ChangePerspective()
+    // private IEnumerator ChangePerspectiveCoroutine()
+    // {
+    //     yield return new WaitForSeconds(1);
+
+    //     while (true)
+    //     {
+    //         yield return new WaitForSeconds(m_GameStateDuration - 4f); // We subtract 4 seconds for the rest of the coroutine to run in that time
+
+    //         // Wait for a bit to allow the player to get ready for the perspective change
+    //         OnAlmostPerspectiveChanged?.Invoke();
+    //         yield return new WaitForSeconds(3f);
+
+    //         yield return new WaitUntil(() => m_PlayerMovement.CanMove);
+    //         m_PlayerShooting.StopAllCoroutines(); // To prevent the player from shooting while changing perspective
+
+    //         // Change perspective, moving obstacles out of the way and making the player unable to shoot or move
+    //         m_CameraStateAnimator.SetTrigger("ChangePerspective");
+    //         m_IsHorizontal = !m_IsHorizontal;
+    //         m_ChangingPerspective = true;
+
+    //         m_PlayerShooting.m_CanFire = true;
+    //         m_PlayerMovement.SetCanMove(false);
+
+    //         ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal); // Move the obstacles out of the way, although sometimes they get stuck in the middle of the screen.
+
+    //         // Rotating the UI arrows
+    //         InGameUIManager.Instance.RotateArrows(m_IsHorizontal);
+
+    //         yield return new WaitForSeconds(0.75f);
+
+    //         OnPerspectiveChanged?.Invoke();
+    //         ToggleParticles();
+
+    //         yield return new WaitForSeconds(0.25f);
+
+    //         m_ChangingPerspective = false;
+    //         m_PlayerMovement.SetCanMove(true);
+
+    //         // Increasing difficulty every other perspective change, up until round 15. It doesn't increase past that point.
+    //         if (m_IsHorizontal && m_Difficulty < 15)
+    //         {
+    //             m_MaxConfidence = (int) (m_MaxConfidence * 1.05f);
+    //             InGameUIManager.Instance.m_ConfidenceDepletionRate *= 1.025f;
+    //             m_ObstacleSpawnRate *= 0.95f;
+    //             m_Difficulty++;
+    //             OnDifficultyChanged?.Invoke(m_Difficulty);
+    //             Debug.Log("Increased difficulty");
+
+    //             if (m_Difficulty == 15) // On round 15, we want to give the player the chance to escape
+    //             {
+    //                 PauseGame(true);
+    //                 InGameUIManager.Instance.EnableEscapeCanvas();
+    //             }
+    //         }
+    //     }
+    // }
+
+    public void InvokeOnAlmostPerspectiveChanged()
     {
-        yield return new WaitForSeconds(1);
+        OnAlmostPerspectiveChanged?.Invoke();
+    }
 
-        while (true)
+    public void ChangePerspective(bool doIt)
+    {
+        if (doIt)
         {
-            yield return new WaitForSeconds(m_GameStateDuration - 4f); // We subtract 4 seconds for the rest of the coroutine to run in that time
-
-            // Wait for a bit to allow the player to get ready for the perspective change
-            OnAlmostPerspectiveChanged?.Invoke();
-            yield return new WaitForSeconds(3f);
-
-            yield return new WaitUntil(() => m_PlayerMovement.CanMove);
             m_PlayerShooting.StopAllCoroutines(); // To prevent the player from shooting while changing perspective
-
-            // Change perspective, moving obstacles out of the way and making the player unable to shoot or move
-            m_CameraStateAnimator.SetTrigger("ChangePerspective");
+            
             m_IsHorizontal = !m_IsHorizontal;
             m_ChangingPerspective = true;
 
@@ -332,34 +385,32 @@ public class InGameManager : MonoBehaviour
 
             ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal); // Move the obstacles out of the way, although sometimes they get stuck in the middle of the screen.
 
-            // Rotating the UI arrows
-            InGameUIManager.Instance.RotateArrows(m_IsHorizontal);
-
-            yield return new WaitForSeconds(0.75f);
-
             OnPerspectiveChanged?.Invoke();
             ToggleParticles();
-
-            yield return new WaitForSeconds(0.25f);
-
+        }
+        else
+        {
             m_ChangingPerspective = false;
             m_PlayerMovement.SetCanMove(true);
+        }
+    }
 
-            // Increasing difficulty every other perspective change, up until round 15. It doesn't increase past that point.
-            if (m_IsHorizontal && m_Difficulty < 15)
+    public void TryIncreaseDifficulty()
+    {
+        // Increasing difficulty every other perspective change, up until round 15. It doesn't increase past that point.
+        if (m_IsHorizontal && m_Difficulty < 15)
+        {
+            m_MaxConfidence = (int) (m_MaxConfidence * 1.05f);
+            InGameUIManager.Instance.m_ConfidenceDepletionRate *= 1.025f;
+            m_ObstacleSpawnRate *= 0.95f;
+            m_Difficulty++;
+            OnDifficultyChanged?.Invoke(m_Difficulty);
+            Debug.Log("Increased difficulty");
+
+            if (m_Difficulty == 15) // On round 15, we want to give the player the chance to escape
             {
-                m_MaxConfidence = (int) (m_MaxConfidence * 1.05f);
-                InGameUIManager.Instance.m_ConfidenceDepletionRate *= 1.025f;
-                m_ObstacleSpawnRate *= 0.95f;
-                m_Difficulty++;
-                OnDifficultyChanged?.Invoke(m_Difficulty);
-                Debug.Log("Increased difficulty");
-
-                if (m_Difficulty == 15) // On round 15, we want to give the player the chance to escape
-                {
-                    PauseGame(true);
-                    InGameUIManager.Instance.EnableEscapeCanvas();
-                }
+                PauseGame(true);
+                InGameUIManager.Instance.EnableEscapeCanvas();
             }
         }
     }

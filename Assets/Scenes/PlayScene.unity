@@ -17871,7 +17871,11 @@ MonoBehaviour:
   - rid: 9107499027176096123
   - rid: 9107499027176096124
   - rid: 9107499027176096125
+  - rid: 9107499027176096168
   - rid: 9107499027176096126
+  - rid: 9107499027176096145
+  - rid: 9107499027176096147
+  - rid: 9107499027176096148
   OnSequenceEnd:
     m_PersistentCalls:
       m_Calls: []
@@ -17887,7 +17891,19 @@ MonoBehaviour:
       data:
         m_Event:
           m_PersistentCalls:
-            m_Calls: []
+            m_Calls:
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: InvokeOnAlmostPerspectiveChanged
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
     - rid: 9107499027176096125
       type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
       data:
@@ -17901,6 +17917,63 @@ MonoBehaviour:
         m_BoolValue: 0
         m_IntValue: 0
         m_FloatValue: 0
+    - rid: 9107499027176096145
+      type: {class: InvokeEventStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Event:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: ChangePerspective
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
+    - rid: 9107499027176096147
+      type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitTime: 1
+    - rid: 9107499027176096148
+      type: {class: InvokeEventStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Event:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: ChangePerspective
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+            - m_Target: {fileID: 2596671554446158156}
+              m_TargetAssemblyTypeName: InGameManager, Assembly-CSharp
+              m_MethodName: TryIncreaseDifficulty
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+    - rid: 9107499027176096168
+      type: {class: WaitUntilConditionStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitableScript: {fileID: 2596671554446158156}
+        m_WaitableKey: previous_pressed
 --- !u!4 &1477306057
 Transform:
   m_ObjectHideFlags: 0
@@ -18070,7 +18143,19 @@ MonoBehaviour:
   - rid: 9107499027176096098
   OnSequenceEnd:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1477306056}
+        m_TargetAssemblyTypeName: SequenceController, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   references:
     version: 2
     RefIds:

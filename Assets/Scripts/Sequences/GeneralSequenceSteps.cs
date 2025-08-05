@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
+using System.Collections.Generic;
 using Sirenix.OdinInspector;
 
 [Title("Wait for Seconds", "Pauses the sequence for a specified duration", TitleAlignments.Centered)]
@@ -11,6 +12,49 @@ public class WaitForSecondsStep : SequenceStep
     public override IEnumerator Run(SequenceController controller)
     {
         yield return new WaitForSeconds(m_WaitTime);
+    }
+}
+
+[Title("Wait Until (-)", "Pauses the sequence until a given value is true\nThe value getter must be implemented as an IWaitable or IMultiWaitable interface", TitleAlignments.Centered)]
+public class WaitUntilConditionStep : SequenceStep
+{
+    [Required, SerializeField, ValidateInput("ValidateWaitableScript", "The selected script must implement IWaitable or IMultiWaitable interface. The currently selected script is not valid.\nThe sequence will skip this step.")]
+    private MonoBehaviour m_WaitableScript = null;
+    
+    [SerializeField, ShowIf("@IsMultiWaitable()"), ValueDropdown("GetWaitableKeys")]
+    private string m_WaitableKey = string.Empty;
+
+    private bool ValidateWaitableScript(MonoBehaviour script)
+    {
+        return script == null || script is IWaitable || script is IMultiWaitable;
+    }
+    
+    private bool IsMultiWaitable()
+    {
+        return m_WaitableScript != null && m_WaitableScript is IMultiWaitable;
+    }
+    
+    private IEnumerable<string> GetWaitableKeys()
+    {
+        if (m_WaitableScript is IMultiWaitable multiWaitable)
+        {
+            return multiWaitable.GetWaitableKeys();
+        }
+        return new string[0];
+    }
+
+    public override IEnumerator Run(SequenceController controller)
+    {
+        if (m_WaitableScript == null) yield break;
+        
+        if (m_WaitableScript is IWaitable waitable)
+        {
+            yield return new WaitUntil(() => waitable.WaitableValue);
+        }
+        else if (m_WaitableScript is IMultiWaitable multiWaitable && !string.IsNullOrEmpty(m_WaitableKey))
+        {
+            yield return new WaitUntil(() => multiWaitable.GetWaitableValue(m_WaitableKey));
+        }
     }
 }
 
@@ -37,7 +81,7 @@ public class SetAnimatorParameterStep : SequenceStep
         Float
     }
 
-    [SerializeField] private Animator m_Animator = null;
+    [Required, SerializeField] private Animator m_Animator = null;
 
     [Space, SerializeField, EnumButtons] private ParameterType m_Type = ParameterType.Trigger;
     [Space, SerializeField] private string m_ParameterName = string.Empty;
