@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 091c50a070879b74f90738165c01db65, type: 3}
   m_Name: NoCooldown
   m_EditorClassIdentifier: 
-  m_LifeTime: 5
+  m_LifeTime: 4.5
   m_SpeedRange: {x: 20, y: 60}
   m_RotationSpeedRange: {x: 0, y: 40}
   m_PowerUpType: 0

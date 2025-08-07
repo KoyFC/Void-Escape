@@ -21594,8 +21594,6 @@ MonoBehaviour:
   m_CameraPos2Particles: {fileID: 754605255}
   m_Score: 0
   m_MaxConfidence: 100
-  m_CinematicStateDuration: 2
-  m_GameStateDuration: 17.5
   m_ObstacleSpawnRate: 1.1
   m_InvertedControls: 0
   m_ShieldPrefab: {fileID: 7160685784636109299, guid: e0ca2b687088aa94186fb8a5dfa689c6, type: 3}
