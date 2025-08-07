@@ -101,7 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f91c478c9bc44c4a8473d95687b221f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ObstacleData: {fileID: 11400000, guid: f55985058f6e5e74b906f3aa1c29e72f, type: 2}
+  m_ObstacleData: {fileID: 11400000, guid: 7a78d1cd5c7d7e54a8d5df3c72ce5e0e, type: 2}
   m_Scale: {x: 14, y: 14, z: 14}
 --- !u!135 &2486710798380521210
 SphereCollider:

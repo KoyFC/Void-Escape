@@ -9,17 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a1893e2f26e6ab43a14289855942db6, type: 3}
-  m_Name: ObstacleAsteroid
+  m_Script: {fileID: 11500000, guid: 87831dcd741575a4a968df532469d4df, type: 3}
+  m_Name: Asteroid
   m_EditorClassIdentifier: 
-  m_ObstacleType: 0
-  m_LifeTime: 4
+  m_LifeTime: 5
+  m_SpeedRange: {x: 35, y: 50}
+  m_RotationSpeedRange: {x: 40, y: 180}
   m_GainedConfidenceOnDestroy: 10
   m_ScoreOnDestroy: 10
   m_LostConfidenceOnCollision: 17.5
   m_ScoreOnCollision: 40
-  m_PowerUpType: 0
-  m_MinSpeed: 35
-  m_MaxSpeed: 50
-  m_MinRotationSpeed: 50
-  m_MaxRotationSpeed: 180

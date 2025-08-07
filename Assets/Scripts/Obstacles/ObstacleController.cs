@@ -34,12 +34,12 @@ public class ObstacleController : MonoBehaviour
     private void Start()
     {
         // We don't want to get some particles if the obstacle won't use them
-        if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
+        if (m_ObstacleData.ObstacleType == ObstacleType.ASTEROID)
         {
             m_AsteroidParticles = ObstaclePoolManager.Instance.GetAsteroidParticles();
             m_ShieldParticles = ObstaclePoolManager.Instance.GetShieldParticles();
         }
-        else if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ITEM)
+        else if (m_ObstacleData.ObstacleType == ObstacleType.POWER_UP)
         {
             m_ItemCollectedParticles = ObstaclePoolManager.Instance.GetItemCollectedParticles();
             m_ItemDestroyedParticles = ObstaclePoolManager.Instance.GetItemDestroyedParticles();
@@ -58,8 +58,8 @@ public class ObstacleController : MonoBehaviour
             UnityEngine.Random.Range(-1f, 1f),
             UnityEngine.Random.Range(-1f, 1f));
 
-        m_Speed = m_LocalDifficulty * UnityEngine.Random.Range(m_ObstacleData.m_MinSpeed, m_ObstacleData.m_MaxSpeed);
-        m_RotationSpeed = UnityEngine.Random.Range(m_ObstacleData.m_MinRotationSpeed, m_ObstacleData.m_MaxRotationSpeed);
+        m_Speed = m_LocalDifficulty * UnityEngine.Random.Range(m_ObstacleData.MinSpeed, m_ObstacleData.MaxSpeed);
+        m_RotationSpeed = UnityEngine.Random.Range(m_ObstacleData.MinRotationSpeed, m_ObstacleData.MaxRotationSpeed);
 
         // We start the coroutine to deactivate the obstacle after a certain time
         StartCoroutine(DeactivateObstacle());
@@ -103,7 +103,7 @@ public class ObstacleController : MonoBehaviour
 
     private IEnumerator DeactivateObstacle()
     {
-        yield return new WaitForSeconds(m_ObstacleData.m_LifeTime);
+        yield return new WaitForSeconds(m_ObstacleData.LifeTime);
         ObstaclePoolManager.Instance.ReturnToPool(gameObject);
     }
     #endregion
@@ -124,73 +124,109 @@ public class ObstacleController : MonoBehaviour
             HandleShieldCollision();
         }
     }
+    #endregion
 
+    #region Player Collision
     private void HandlePlayerCollision(Collision collision)
     {
         ReturnToPool();
 
-        if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
+        switch (m_ObstacleData.ObstacleType)
         {
-            PlayAsteroidParticles();
-
-            OnAsteroidDestroyed?.Invoke(-m_ObstacleData.m_LostConfidenceOnCollision);
-            OnAddScore?.Invoke(-m_ObstacleData.m_ScoreOnCollision);
-
-            #if UNITY_ANDROID || UNITY_IOS
-            Handheld.Vibrate();
-            #endif
-
-            SoundManager.Instance.PlayPlayerHitSound();
-            SoundManager.Instance.PlayAsteroidDestroySound();
-        }
-        else
-        {
-            PlayItemCollectedParticles(collision.transform.position);
-
-            OnItemCollected?.Invoke(m_ObstacleData.m_PowerUpType);
-
-            #if UNITY_ANDROID || UNITY_IOS
-            HapticFeedback.MediumFeedback();
-            #endif
-
-            SoundManager.Instance.PlayPowerUpCollectedSound();
+            case ObstacleType.ASTEROID:
+                HandlePlayerCollision(m_ObstacleData as AsteroidData);
+                break;
+            case ObstacleType.POWER_UP:
+                PlayItemCollectedParticles(collision.transform.position); // TODO: Organize particle spawning
+                HandlePlayerCollision(m_ObstacleData as PowerUpData);
+                break;
+            default:
+                Debug.LogWarning("Unknown obstacle type on collision with player.");
+                break;
         }
     }
 
+    private void HandlePlayerCollision(AsteroidData asteroid)
+    {
+        PlayAsteroidParticles();
+
+        OnAsteroidDestroyed?.Invoke(-asteroid.LostConfidenceOnCollision);
+        OnAddScore?.Invoke(-asteroid.ScoreOnCollision);
+
+        #if UNITY_ANDROID || UNITY_IOS
+        Handheld.Vibrate();
+        #endif
+
+        SoundManager.Instance.PlayPlayerHitSound();
+        SoundManager.Instance.PlayAsteroidDestroySound();
+    }
+
+    private void HandlePlayerCollision(PowerUpData powerUp)
+    {
+        OnItemCollected?.Invoke(powerUp.PowerUpType);
+
+        #if UNITY_ANDROID || UNITY_IOS
+        HapticFeedback.MediumFeedback();
+        #endif
+
+        SoundManager.Instance.PlayPowerUpCollectedSound();
+    }
+    #endregion
+
+    #region Projectile Collision
     private void HandleProjectileCollision()
     {
         ReturnToPool();
 
-        if (m_ObstacleData.m_ObstacleType == ObstacleData.ObstacleType.ASTEROID)
+        switch (m_ObstacleData.ObstacleType)
         {
-            PlayAsteroidParticles();
-            OnAsteroidDestroyed?.Invoke(m_ObstacleData.m_GainedConfidenceOnDestroy);
-            OnAddScore?.Invoke(m_ObstacleData.m_ScoreOnDestroy);
-
-            SoundManager.Instance.PlayAsteroidDestroySound();
-        }
-        else
-        {
-            PlayItemDestroyedParticles();
-            SoundManager.Instance.PlayPowerUpDestroySound();
+            case ObstacleType.ASTEROID:
+                HandleProjectileCollision(m_ObstacleData as AsteroidData);
+                break;
+            case ObstacleType.POWER_UP:
+                HandleProjectileCollision(m_ObstacleData as PowerUpData);
+                break;
+            default:
+                Debug.LogWarning("Unknown obstacle type on projectile collision.");
+                break;
         }
     }
 
+    private void HandleProjectileCollision(AsteroidData asteroid)
+    {
+        PlayAsteroidParticles();
+        OnAsteroidDestroyed?.Invoke(asteroid.GainedConfidenceOnDestroy);
+        OnAddScore?.Invoke(asteroid.ScoreOnDestroy);
+
+        SoundManager.Instance.PlayAsteroidDestroySound();
+    }
+
+    private void HandleProjectileCollision(PowerUpData powerUp)
+    {
+        PlayItemDestroyedParticles();
+
+        SoundManager.Instance.PlayPowerUpDestroySound();
+    }
+    #endregion
+
+    #region Shield Collision
     private void HandleShieldCollision()
     {
-        if (m_ObstacleData.m_ObstacleType != ObstacleData.ObstacleType.ASTEROID) return;
+        if (m_ObstacleData.ObstacleType != ObstacleType.ASTEROID) return;
+
+        var asteroid = m_ObstacleData as AsteroidData;
 
         ReturnToPool();
         PlayShieldParticles();
 
-        OnAsteroidDestroyed?.Invoke(m_ObstacleData.m_GainedConfidenceOnDestroy);
-        OnAddScore?.Invoke(m_ObstacleData.m_ScoreOnDestroy);
+        OnAsteroidDestroyed?.Invoke(asteroid.GainedConfidenceOnDestroy);
+        OnAddScore?.Invoke(asteroid.ScoreOnDestroy);
 
         SoundManager.Instance.PlayAsteroidDestroySound();
 
-        #if UNITY_ANDROID || UNITY_IOS
+#if UNITY_ANDROID || UNITY_IOS
         HapticFeedback.LightFeedback();
-        #endif
+#endif
     }
 
     private void ReturnToPool()

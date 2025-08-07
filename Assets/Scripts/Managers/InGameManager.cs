@@ -384,6 +384,8 @@ public class InGameManager : MonoBehaviour, IWaitable
             m_PlayerMovement.SetCanMove(false);
 
             ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal); // Move the obstacles out of the way, although sometimes they get stuck in the middle of the screen.
+            
+            InGameUIManager.Instance.RotateArrows(m_IsHorizontal); // Rotating the UI arrows
 
             OnPerspectiveChanged?.Invoke();
             ToggleParticles();
