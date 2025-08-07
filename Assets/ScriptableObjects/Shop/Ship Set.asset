@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b2c7340c559d26498b98f40332d2022, type: 3}
+  m_Name: Ship Set
+  m_EditorClassIdentifier: 
+  m_Items:
+  - {fileID: 11400000, guid: 47bfbba392121fe4293e2d4ab794c059, type: 2}
+  - {fileID: 11400000, guid: 23d30150f2ae43f43bf38eb74c6e9b34, type: 2}
+  - {fileID: 11400000, guid: 457eccfdd74d2c44ea6d18bba1928c49, type: 2}
