@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 public class ShopManager : MonoBehaviour
@@ -43,12 +44,12 @@ public class ShopManager : MonoBehaviour
     #region Public Methods
     public void UnlockData(ItemDataSO item)
     {
-        if (CurrencyManager.Instance.Credits < item.Price)
-        {
-            Debug.LogWarning("Not enough credits to unlock this item.");
-            SoundManager.Instance.PlayErrorSound();
-            return;
-        }
+        // if (CurrencyManager.Instance.Credits < item.Price)
+        // {
+        //     Debug.LogWarning("Not enough credits to unlock this item.");
+        //     SoundManager.Instance.PlayErrorSound();
+        //     return;
+        // }
 
         switch (item.Type)
         {
@@ -64,7 +65,7 @@ public class ShopManager : MonoBehaviour
         }
         OnDataUnlocked?.Invoke();
 
-        CurrencyManager.Instance.RemoveCredits(item.Price);
+        // CurrencyManager.Instance.RemoveCredits(item.Price);
         SoundManager.Instance.PlayBuySound();
 
         m_CurrentEventSystemHandler.SelectDefaultGameObject();
@@ -89,7 +90,7 @@ public class ShopManager : MonoBehaviour
         for (int i = 0; i < m_ShipTypeShopButtons.Length; i++)
         {
             ShipTypeButton button = m_ShipTypeShopButtons[i];
-            if (i < GameManager.Instance.UnlockedShips.Count && GameManager.Instance.UnlockedShips[button.shipType])
+            if (i < GameManager.Instance.UnlockedShips.Count && GameManager.Instance.UnlockedShips.Contains(button.shipType))
             { // Cannot interact with the button (ship unlocked)
                 button.iconImage.sprite = m_SoldImage;
                 button.iconImage.raycastTarget = true;
@@ -110,7 +111,7 @@ public class ShopManager : MonoBehaviour
         for (int i = 0; i < m_ShipColorShopButtons.Length; i++)
         {
             ShipColorButton button = m_ShipColorShopButtons[i];
-            if (i < GameManager.Instance.UnlockedColors.Count && GameManager.Instance.UnlockedColors[button.shipColor])
+            if (i < GameManager.Instance.UnlockedColors.Count && GameManager.Instance.UnlockedColors.Contains(button.shipColor))
             { // Cannot interact with the button (color unlocked)
                 button.iconImage.sprite = m_SoldImage;
                 button.iconImage.raycastTarget = true;

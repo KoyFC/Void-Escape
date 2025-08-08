@@ -58,11 +58,11 @@ public class SpaceshipRegistry : MonoBehaviour
     #endregion
 
     #region Getters
-    public ShipDataSO GetShipSO(ShipType shipType)
+    public ShipDataSO GetShipSO(string shipType)
     {
         foreach (ShipDataSO ship in m_ShipTypes)
         {
-            if (ship.ShipType == shipType)
+            if (ship.ID == shipType)
             {
                 return ship;
             }
@@ -70,11 +70,11 @@ public class SpaceshipRegistry : MonoBehaviour
         return null;
     }
 
-    public ColorDataSO GetColorSO(ShipColor shipColor)
+    public ColorDataSO GetColorSO(string shipColor)
     {
         foreach (ColorDataSO color in m_ShipColors)
         {
-            if (color.ShipColor == shipColor)
+            if (color.ID == shipColor)
             {
                 return color;
             }

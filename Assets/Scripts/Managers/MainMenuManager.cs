@@ -130,7 +130,7 @@ public class MainMenuManager : MonoBehaviour
         {
             ShipTypeButton button = m_ShipTypeSettingsButtons[i];
 
-            if (i < GameManager.Instance.UnlockedShips.Count && GameManager.Instance.UnlockedShips[button.shipType])
+            if (GameManager.Instance.UnlockedShips.Contains(button.shipType))
             { // Can interact with the button
                 button.iconImage.enabled = false;
                 button.iconImage.raycastTarget = false;
@@ -162,7 +162,7 @@ public class MainMenuManager : MonoBehaviour
         {
             ShipColorButton button = m_ShipColorSettingsButtons[i];
 
-            if (i < GameManager.Instance.UnlockedColors.Count && GameManager.Instance.UnlockedColors[button.shipColor])
+            if (i < GameManager.Instance.UnlockedColors.Count && GameManager.Instance.UnlockedColors.Contains(button.shipColor))
             { // Can interact
                 button.iconImage.enabled = false;
                 button.iconImage.raycastTarget = false;
@@ -361,7 +361,7 @@ public class MainMenuManager : MonoBehaviour
 [Serializable]
 public struct ShipTypeButton
 {
-    public ShipType shipType;
+    public string shipType;
     public Button button;
     public GameObject iconObject;
     public Image iconImage;
@@ -370,7 +370,7 @@ public struct ShipTypeButton
 [Serializable]
 public struct ShipColorButton
 {
-    public ShipColor shipColor;
+    public string shipColor;
     public Button button;
     public GameObject iconObject;
     public Image iconImage;

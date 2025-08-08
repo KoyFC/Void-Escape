@@ -135,26 +135,35 @@ public class SaveSystem
         m_SaveData.playerData.currentName = CheckAndLoad("currentName", SaveDataFileName(), "CoolShip");
         m_SaveData.playerData.credits = CheckAndLoad("credits", SaveDataFileName(), 0);
 
-        Dictionary<ShipType, bool> defaultShipTypes = new Dictionary<ShipType, bool>
+        // Dictionary<ShipType, bool> defaultShipTypes = new Dictionary<ShipType, bool>
+        // {
+        //     { ShipType.BIRD, true }, // Default ship is unlocked
+        //     { ShipType.FLAT, false },
+        //     { ShipType.STINGER, false },
+        //     { ShipType.DOUBLE_CANNON, false }
+        // };
+        List<string> defaultShipTypes = new List<string>
         {
-            { ShipType.BIRD, true }, // Default ship is unlocked
-            { ShipType.FLAT, false },
-            { ShipType.STINGER, false },
-            { ShipType.DOUBLE_CANNON, false }
+            GameManager.Instance.DefaultShip.ShipDataSO.ID // Default ship is unlocked
         };
         m_SaveData.playerData.unlockedShipTypes = CheckAndLoad("unlockedShipTypes", SaveDataFileName(), defaultShipTypes);
 
-        Dictionary<ShipColor, bool> defaultShipColors = new Dictionary<ShipColor, bool>
+        // Dictionary<ShipColor, bool> defaultShipColors = new Dictionary<ShipColor, bool>
+        // {
+        //     { ShipColor.NEUTRAL, true }, // Default color is unlocked
+        //     { ShipColor.RED, false },
+        //     { ShipColor.BLUE, false },
+        //     { ShipColor.YELLOW, false }
+        // };
+
+        List<string> defaultShipColors = new List<string>
         {
-            { ShipColor.NEUTRAL, true }, // Default color is unlocked
-            { ShipColor.RED, false },
-            { ShipColor.BLUE, false },
-            { ShipColor.YELLOW, false }
+            GameManager.Instance.DefaultShip.ColorDataSO.ID // Default color is unlocked
         };
         m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColors);
 
-        ShipType currentShipType = CheckAndLoad("currentShipType", SaveDataFileName(), ShipType.BIRD);
-        ShipColor currentShipColor = CheckAndLoad("currentShipColor", SaveDataFileName(), ShipColor.NEUTRAL);
+        string currentShipType = CheckAndLoad("currentShipType", SaveDataFileName(), GameManager.Instance.DefaultShip.ShipDataSO.ID);
+        string currentShipColor = CheckAndLoad("currentShipColor", SaveDataFileName(), GameManager.Instance.DefaultShip.ColorDataSO.ID);
         CurrentSpaceship.Initialize(currentShipType, currentShipColor);
 
         GameManager.Instance.Load(m_SaveData.playerData);
@@ -216,8 +225,10 @@ public struct PlayerSaveData
 {
     public string currentName;
     public int credits;
-    public Dictionary<ShipType, bool> unlockedShipTypes;
-    public Dictionary<ShipColor, bool> unlockedShipColors;
+    // public Dictionary<ShipType, bool> unlockedShipTypes;
+    // public Dictionary<ShipColor, bool> unlockedShipColors;
+    public List<string> unlockedShipTypes;
+    public List<string> unlockedShipColors;
 }
 
 [Serializable]

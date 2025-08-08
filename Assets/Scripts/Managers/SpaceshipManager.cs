@@ -60,21 +60,19 @@ public class SpaceshipManager : MonoBehaviour
         }
     }
 
-    private void ChangeCurrentSpaceshipType(int newShipType)
+    private void ChangeCurrentSpaceshipType(string newType)
     {
-        ShipType newShip = (ShipType)newShipType;
-        if (newShip == CurrentSpaceship.ShipType) return;
+        if (newType == CurrentSpaceship.ShipType) return;
 
-        CurrentSpaceship.SetShipType(newShip);
+        CurrentSpaceship.SetShipType(newType);
         SoundManager.Instance.PlaySelectShipSound();
         OnShipTypeChanged?.Invoke();
 
         SaveSystem.Save();
     }
 
-    private void ChangeCurrentSpaceshipColor(int newShipColor)
+    private void ChangeCurrentSpaceshipColor(string newColor)
     {
-        ShipColor newColor = (ShipColor)newShipColor;
         if (newColor == CurrentSpaceship.ShipColor) return;
 
         CurrentSpaceship.SetShipColor(newColor);

@@ -4,6 +4,15 @@ using UnityEngine;
 // Script that handles the player data during the execution. Also saves and loads the data automatically.
 public class GameManager : MonoBehaviour
 {
+    #region Structures
+    [System.Serializable]
+    public struct DefaultShipData
+    {
+        public ShipDataSO ShipDataSO;
+        public ColorDataSO ColorDataSO;
+    }
+    #endregion
+
     #region Singleton
     private static GameManager m_Instance = null;
     public static GameManager Instance => m_Instance;
@@ -12,9 +21,13 @@ public class GameManager : MonoBehaviour
     #region Variables
     // Even if these variables are SerializeField, they are not meant to be modified in the inspector. They are here to be saved and loaded and check the values on the inspector.
     [SerializeField] private string m_CurrentName = "CoolShip";
+    [SerializeField] private DefaultShipData m_DefaultShip = new();
+
     private List<PlayerScore> m_Leaderboard = new();
-    [SerializeField] private Dictionary<ShipType, bool> m_UnlockedShips = new();
-    [SerializeField] private Dictionary<ShipColor, bool> m_UnlockedColors = new();
+    // private Dictionary<ShipType, bool> m_UnlockedShips = new();
+    // private Dictionary<ShipColor, bool> m_UnlockedColors = new();
+    private HashSet<string> m_UnlockedShips = new();
+    private HashSet<string> m_UnlockedColors = new();
 
     private bool m_MotionControls = true; 
     private bool m_TouchControls = false;
@@ -24,8 +37,11 @@ public class GameManager : MonoBehaviour
     #region Properties
     public string CurrentName => m_CurrentName;
     public void SetCurrentName(string newName) => m_CurrentName = newName;
-    public IReadOnlyDictionary<ShipType, bool> UnlockedShips => m_UnlockedShips;
-    public IReadOnlyDictionary<ShipColor, bool> UnlockedColors => m_UnlockedColors;
+    // public IReadOnlyDictionary<ShipType, bool> UnlockedShips => m_UnlockedShips;
+    // public IReadOnlyDictionary<ShipColor, bool> UnlockedColors => m_UnlockedColors;
+    public IReadOnlyCollection<string> UnlockedShips => m_UnlockedShips;
+    public IReadOnlyCollection<string> UnlockedColors => m_UnlockedColors;
+    public DefaultShipData DefaultShip => m_DefaultShip;
 
     public bool MotionControls => m_MotionControls;
     public bool TouchControls => m_TouchControls;
@@ -76,8 +92,8 @@ public class GameManager : MonoBehaviour
     {
         playerData.currentName = m_CurrentName;
         playerData.credits = CurrencyManager.Instance.Credits;
-        playerData.unlockedShipTypes = m_UnlockedShips;
-        playerData.unlockedShipColors = m_UnlockedColors;
+        playerData.unlockedShipTypes = new List<string>(m_UnlockedShips);
+        playerData.unlockedShipColors = new List<string>(m_UnlockedColors);
 
         leaderboardData.leaderboard = m_Leaderboard;
 
@@ -92,8 +108,8 @@ public class GameManager : MonoBehaviour
     {
         m_CurrentName = playerData.currentName;
         CurrencyManager.Instance.SetCredits(playerData.credits);
-        m_UnlockedShips = playerData.unlockedShipTypes;
-        m_UnlockedColors = playerData.unlockedShipColors;
+        m_UnlockedShips = new HashSet<string>(playerData.unlockedShipTypes);
+        m_UnlockedColors = new HashSet<string>(playerData.unlockedShipColors);
     }
 
     public void Load(LeaderboardSaveData leaderboardData)
@@ -115,14 +131,12 @@ public class GameManager : MonoBehaviour
     {
         if (item == null) return false;
 
-        bool isUnlocked;
-
         switch (item.Type)
         {
             case ItemDataSO.ItemType.Ship:
-                return m_UnlockedShips.TryGetValue((ShipType)item.ID, out isUnlocked) && isUnlocked;
+                return m_UnlockedShips.Contains(item.ID);
             case ItemDataSO.ItemType.Color:
-                return m_UnlockedColors.TryGetValue((ShipColor)item.ID, out isUnlocked) && isUnlocked;
+                return m_UnlockedColors.Contains(item.ID);
             default:
                 Debug.LogWarning("Invalid item type.");
                 return false;
@@ -140,24 +154,18 @@ public class GameManager : MonoBehaviour
     }
 
     // These methods are called by the ShopManager, which are in turn called by buttons to unlock ships and colors.
-    public void UnlockShipType(int shipType)
+    public void UnlockShipType(string shipType)
     {
-        ShipType selectedShipType = (ShipType)shipType;
+        if (!string.IsNullOrEmpty(shipType)) return;
 
-        if (shipType >= 0 && shipType < m_UnlockedShips.Count)
-        {
-            m_UnlockedShips[selectedShipType] = true;
-        }
+        m_UnlockedShips.Add(shipType);
     }
 
-    public void UnlockShipColor(int shipColor)
+    public void UnlockShipColor(string shipColor)
     {
-        ShipColor selectedShipColor = (ShipColor)shipColor;
+        if (!string.IsNullOrEmpty(shipColor)) return;
 
-        if (shipColor >= 0 && shipColor < m_UnlockedColors.Count)
-        {
-            m_UnlockedColors[selectedShipColor] = true;
-        }
+        m_UnlockedColors.Add(shipColor);
     }
 
     // This method is called by the MainMenuManager to reset the data.
@@ -194,7 +202,7 @@ public class GameManager : MonoBehaviour
         m_UnlockedShips = null;
         m_UnlockedColors = null;
 
-        CurrentSpaceship.Initialize(ShipType.BIRD, ShipColor.NEUTRAL);
+        CurrentSpaceship.Initialize(m_DefaultShip.ShipDataSO.ID, m_DefaultShip.ColorDataSO.ID);
 
         Destroy(gameObject); // This is so that the GameManager will re-initialize properly. It otherwise causes NullReferenceExceptions when trying to access from MainMenuManager and ShopManager.
     }

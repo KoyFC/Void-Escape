@@ -56,6 +56,7 @@ public class ItemButton : MonoBehaviour
         if (GameManager.Instance != null)
         {
             m_ItemBought = GameManager.Instance.IsItemUnlocked(m_CurrentItem.Item);
+            Debug.Log($"Item bought status for {m_CurrentItem.ItemName}: {m_ItemBought}", this);
         }
 
         if (m_ItemBoughtIndicator != null) m_ItemBoughtIndicator.SetActive(m_ItemBought);
