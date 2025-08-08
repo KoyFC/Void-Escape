@@ -8986,10 +8986,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8780082778675474434, guid: e03f04b9b3a04cf4abfc0b5749b96b74, type: 3}
-      propertyPath: m_ShopController
-      value: 
-      objectReference: {fileID: 1016594725}
-    - target: {fileID: 8780082778675474434, guid: e03f04b9b3a04cf4abfc0b5749b96b74, type: 3}
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 8780082778675474434, guid: e03f04b9b3a04cf4abfc0b5749b96b74, type: 3}
@@ -11206,6 +11202,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_ItemButtonSpawner: {fileID: 788596530}
   m_ItemDescriptionPanel: {fileID: 595673013}
+  m_ItemBuyScript: {fileID: 1980834486}
   m_DefaultItemSet: {fileID: 11400000, guid: 098993a5cdad81c43ae2252a213567b2, type: 2}
 --- !u!1 &1033961776
 GameObject:
@@ -21221,6 +21218,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1950592298}
   m_CullTransparentMesh: 1
+--- !u!114 &1980834486 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8780082778675474434, guid: e03f04b9b3a04cf4abfc0b5749b96b74, type: 3}
+  m_PrefabInstance: {fileID: 845151894}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2afc0a41df06a24c9a722555c28e007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1993404765
 GameObject:
   m_ObjectHideFlags: 0

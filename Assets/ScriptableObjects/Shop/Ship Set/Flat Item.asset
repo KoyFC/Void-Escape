@@ -15,7 +15,13 @@ MonoBehaviour:
   m_Item: {fileID: 0}
   m_ItemName: Flat
   m_ItemIcon: {fileID: 0}
-  m_ItemDescription: "A flat ship.\n\nThis ship is very popular amongst travelers
-    looking for optimal aerodynamics \n\n<i>Wait, who wrote this? Space doesn't even
-    have air!</i>"
+  m_ItemDescription: 'A flat ship.
+
+
+    This ship is popular among space travelers
+    looking for optimal aerodynamics.
+
+
+    <i>Wait, who wrote this? You can''t even
+    find any air in space!</i>'
   m_ItemPrice: 700

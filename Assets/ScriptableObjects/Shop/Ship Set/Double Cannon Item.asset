@@ -15,9 +15,7 @@ MonoBehaviour:
   m_Item: {fileID: 0}
   m_ItemName: Double Cannon
   m_ItemIcon: {fileID: 0}
-  m_ItemDescription: 'A ship with dual cannons.
-
-
-    Its advanced firing system
-    allows the ship to gather energy more efficiently.'
+  m_ItemDescription: "A ship with dual cannons.\n\nIts advanced firing system allows
+    the ship to gather energy more efficiently. \n\nHowever, to the untrained eye,
+    it may look the same as other ships."
   m_ItemPrice: 900

@@ -11,31 +11,62 @@ public class ItemButtonSpawner : MonoBehaviour
 
     [Header("Items")]
     [SerializeField, Required] private ItemButton m_ItemButtonPrefab;
-    private List<ShopItemSO> m_ItemList = new List<ShopItemSO>();
-    private List<ItemButton> m_ItemButtons = new List<ItemButton>();
+    private List<ItemButton> m_AllItemButtons = new List<ItemButton>();
+    // This dictionary contains the item set as key and a list of buttons for that item set as value.
+    private Dictionary<ShopItemSetSO, List<ItemButton>> m_ItemSetButtons = new Dictionary<ShopItemSetSO, List<ItemButton>>();
     #endregion
 
-    public void SetItemList(IReadOnlyList<ShopItemSO> itemList)
+    public void SetItemList(ShopItemSetSO itemSet)
     {
-        if (itemList == null)
+        if (itemSet == null)
         {
             Debug.LogWarning("Item list is null in ItemButtonSpawner.", this);
             return;
         }
 
-        m_ItemList.Clear();
-        m_ItemList.AddRange(itemList);
-
-        SpawnItemButtons();
+        SetCurrentItemButtons(itemSet);
     }
 
-    private void SpawnItemButtons()
+    private void SetCurrentItemButtons(ShopItemSetSO itemSet)
     {
-        DestroyItemButtons(); // We clear existing buttons before spawning new ones since we re-use the UI container
+        // Disable all previous buttons
+        DisableItemButtons();
 
+        // Activate only the ones for the current item set and instantiate new ones if necessary
+        if (m_ItemSetButtons.TryGetValue(itemSet, out List<ItemButton> buttonList))
+        {
+            foreach (var button in buttonList)
+            {
+                if (button != null) button.gameObject.SetActive(true);
+            }
+        }
+        else
+        {
+            SpawnItemButtons(itemSet);
+        }
+    }
+    
+    private void DisableItemButtons()
+    {
+        foreach (var button in m_AllItemButtons)
+        {
+            if (button != null)
+            {
+                button.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    private void SpawnItemButtons(ShopItemSetSO itemSet)
+    {
         Transform parentTransform = m_ParentTransform != null ? m_ParentTransform : transform;
 
-        foreach (ShopItemSO item in m_ItemList)
+        if (!m_ItemSetButtons.ContainsKey(itemSet))
+        {
+            m_ItemSetButtons.Add(itemSet, new List<ItemButton>(itemSet.ItemList.Count));
+        }
+
+        foreach (ShopItemSO item in itemSet.ItemList)
         {
             if (item == null)
             {
@@ -44,23 +75,11 @@ public class ItemButtonSpawner : MonoBehaviour
             }
 
             ItemButton button = Instantiate(m_ItemButtonPrefab, parentTransform);
-            button.CurrentItem = item; // This operation will call UpdateUI in ItemButton
+            button.CurrentItem = item; // This operation will call UpdateButtonUI in ItemButton
             button.gameObject.name = item.ItemName + " Button"; // Set a unique name for the button
 
-            m_ItemButtons.Add(button);
+            m_AllItemButtons.Add(button);
+            m_ItemSetButtons[itemSet].Add(button);
         }
-    }
-    
-    private void DestroyItemButtons()
-    {
-        foreach (var button in m_ItemButtons)
-        {
-            if (button != null)
-            {
-                Destroy(button.gameObject);
-            }
-        }
-
-        m_ItemButtons.Clear();
     }
 }

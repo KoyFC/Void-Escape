@@ -36,8 +36,8 @@ public class ShopManager : MonoBehaviour
 
     private void Start()
     {
-        UpdateShipTypeShop();
-        UpdateShipColorShop();
+        // UpdateShipTypeShop();
+        // UpdateShipColorShop();
     }
     #endregion
 
@@ -76,55 +76,13 @@ public class ShopManager : MonoBehaviour
     private void UnlockShip(ItemDataSO ship)
     {
         GameManager.Instance.UnlockShipType(ship.ID);
-        UpdateShipTypeShop();
+        // UpdateShipTypeShop();
     }
 
     private void UnlockColor(ItemDataSO color)
     {
         GameManager.Instance.UnlockShipColor(color.ID);
-        UpdateShipColorShop();
-    }
-
-    public void UpdateShipTypeShop()
-    {
-        // for (int i = 0; i < m_ShipTypeShopButtons.Length; i++)
-        // {
-        //     ShipTypeButton button = m_ShipTypeShopButtons[i];
-        //     if (i < GameManager.Instance.UnlockedShips.Count && GameManager.Instance.UnlockedShips.Contains(button.shipType))
-        //     { // Cannot interact with the button (ship unlocked)
-        //         button.iconImage.sprite = m_SoldImage;
-        //         button.iconImage.raycastTarget = true;
-        //         button.button.interactable = false;
-        //     }
-        //     else
-        //     { // Can interact with the button (ship locked)
-        //         button.iconImage.sprite = m_CartImage;
-        //         button.iconImage.raycastTarget = false;
-        //         button.button.interactable = true;
-        //     }
-        //     m_ShipTypeShopButtons[i] = button;
-        // }
-    }
-
-    public void UpdateShipColorShop()
-    {
-        // for (int i = 0; i < m_ShipColorShopButtons.Length; i++)
-        // {
-        //     ShipColorButton button = m_ShipColorShopButtons[i];
-        //     if (i < GameManager.Instance.UnlockedColors.Count && GameManager.Instance.UnlockedColors.Contains(button.shipColor))
-        //     { // Cannot interact with the button (color unlocked)
-        //         button.iconImage.sprite = m_SoldImage;
-        //         button.iconImage.raycastTarget = true;
-        //         button.button.interactable = false;
-        //     }
-        //     else
-        //     { // Can interact with the button (color locked)
-        //         button.iconImage.sprite = m_CartImage;
-        //         button.iconImage.raycastTarget = false;
-        //         button.button.interactable = true;
-        //     }
-        //     m_ShipColorShopButtons[i] = button;
-        // }
+        // UpdateShipColorShop();
     }
     #endregion
 

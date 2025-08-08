@@ -12,4 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b2c7340c559d26498b98f40332d2022, type: 3}
   m_Name: Color Set
   m_EditorClassIdentifier: 
-  m_Items: []
+  m_Items:
+  - {fileID: 11400000, guid: 3228eaa4794298048bbe17acc1a0ec71, type: 2}
+  - {fileID: 11400000, guid: 88674316b00138c43ad8a39f52cd873f, type: 2}
+  - {fileID: 11400000, guid: 401d76546b4de4a45b5f81873756e7e1, type: 2}
+  - {fileID: 11400000, guid: 47c0739446593464cb134c2f7de474ce, type: 2}
+  - {fileID: 11400000, guid: c65f138d48e55ea4583757b34d7010a9, type: 2}
+  m_DefaultItem: {fileID: 0}

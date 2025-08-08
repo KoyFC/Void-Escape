@@ -6,6 +6,7 @@ public class ShopController : MonoBehaviour
     [Header("Shop UI Elements")]
     [SerializeField, Required] private ItemButtonSpawner m_ItemButtonSpawner;
     [SerializeField, Required] private ItemDescriptionPanel m_ItemDescriptionPanel;
+    [SerializeField, Required] private ItemBuyScript m_ItemBuyScript;
 
     [Header("Default Item Set")]
     [SerializeField, Required] private ShopItemSetSO m_DefaultItemSet;
@@ -18,7 +19,7 @@ public class ShopController : MonoBehaviour
     private void Awake()
     {
         m_CurrentItemSet = m_DefaultItemSet;
-        m_ItemButtonSpawner.SetItemList(m_CurrentItemSet.ItemList);
+        m_ItemButtonSpawner.SetItemList(m_CurrentItemSet);
     }
 
     private void OnEnable()
@@ -58,9 +59,11 @@ public class ShopController : MonoBehaviour
         }
 
         m_CurrentItemSet = itemSet;
-        m_ItemButtonSpawner.SetItemList(itemSet.ItemList);
+        m_ItemButtonSpawner.SetItemList(itemSet);
 
         m_CurrentItem = itemSet.DefaultItem;
         m_ItemDescriptionPanel.UpdateDescriptionUI(itemSet.DefaultItem);
+
+        m_ItemBuyScript.CheckAndUpdateButtonState(itemSet.DefaultItem);
     }
 }

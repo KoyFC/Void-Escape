@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4da5c8e43f79ddd4a99131ac5fd6f82b, type: 3}
+  m_Name: Yellow Item
+  m_EditorClassIdentifier: 
+  m_Item: {fileID: 11400000, guid: fc816194a378c464fb427d2e204e37b4, type: 2}
+  m_ItemName: Yellow
+  m_ItemIcon: {fileID: 0}
+  m_ItemDescription: A color for your ship!
+  m_ItemPrice: 500

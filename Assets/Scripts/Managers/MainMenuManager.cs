@@ -120,8 +120,8 @@ public class MainMenuManager : MonoBehaviour
 
         UpdateShipTypeLocks();
         UpdateShipColorLocks();
-        ShopManager.Instance.UpdateShipTypeShop();
-        ShopManager.Instance.UpdateShipColorShop();
+        // ShopManager.Instance.UpdateShipTypeShop();
+        // ShopManager.Instance.UpdateShipColorShop();
     }
 
     // Locks for the select screen, not the shop

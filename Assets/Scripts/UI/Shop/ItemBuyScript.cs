@@ -8,7 +8,7 @@ public class ItemBuyScript : SerializedMonoBehaviour
     private enum BuyState
     {
         NotBought,
-        Bought,
+        Bought, // Also means the item can be equipped
         CannotAfford
     }
 
@@ -19,8 +19,8 @@ public class ItemBuyScript : SerializedMonoBehaviour
     [SerializeField]
     private Dictionary<BuyState, Color> m_BuyStateColors = new Dictionary<BuyState, Color>
     {
-        { BuyState.NotBought, Color.green },
-        { BuyState.Bought, Color.gray },
+        { BuyState.NotBought, Color.yellow },
+        { BuyState.Bought, Color.green },
         { BuyState.CannotAfford, Color.red }
     };
 
@@ -32,6 +32,8 @@ public class ItemBuyScript : SerializedMonoBehaviour
         m_BuyButtonImage = m_BuyButton.GetComponent<Image>();
 
         m_BuyButton.onClick.AddListener(OnBuyButtonClicked);
+
+        CheckAndUpdateButtonState(m_CurrentItem);
     }
 
     private void OnEnable()
@@ -102,9 +104,11 @@ public class ItemBuyScript : SerializedMonoBehaviour
     {
         if (item == null)
         {
-            Debug.LogWarning("Item is null, cannot update button state.", this);
+            m_BuyButton.gameObject.SetActive(false);
             return;
         }
+
+        if (!m_BuyButton.gameObject.activeSelf) m_BuyButton.gameObject.SetActive(true);
 
         if (item.CanAfford(CurrencyManager.Instance.Credits))
         {
