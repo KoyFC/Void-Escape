@@ -35,6 +35,7 @@ public class SequenceController : MonoBehaviour
         }
     }
 
+    [Button("Play Sequence")]
     public void Play()
     {
         if (m_SequenceCoroutine != null) StopCoroutine(m_SequenceCoroutine);

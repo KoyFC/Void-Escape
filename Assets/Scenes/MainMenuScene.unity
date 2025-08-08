@@ -1669,7 +1669,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &154242300
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5284,6 +5284,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 521361806}
   m_CullTransparentMesh: 1
+--- !u!1 &542134158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 542134159}
+  m_Layer: 0
+  m_Name: Spaceship Parent
+  m_TagString: Untagged
+  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &542134159
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542134158}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &557489764
 GameObject:
   m_ObjectHideFlags: 0
@@ -5302,7 +5333,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &557489765
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9962,6 +9993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Spawnpoint: {fileID: 1240584302}
+  m_SpaceshipParent: {fileID: 542134159}
   m_RotationSpeed: 20
   m_UIFadeTime: 0.5
   m_MainMenuCanvas: {fileID: 728400037}
@@ -10924,13 +10956,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1001931977}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.97629607, z: -0.2164396, w: 0}
-  m_LocalPosition: {x: 18, y: 2, z: 18}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 18, y: 1, z: 18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 25, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1003609956
 GameObject:
   m_ObjectHideFlags: 0
@@ -13684,7 +13716,7 @@ GameObject:
   - component: {fileID: 1223926178}
   - component: {fileID: 1223926177}
   m_Layer: 0
-  m_Name: Shop Sequence
+  m_Name: MM->Shop Sequence
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13702,20 +13734,111 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2c5c80235a6056449cf1925ebd0be9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_PlayOnStart: 1
+  m_PlayOnStart: 0
   m_StartDelay: 0
   m_Loop: 0
   m_LoopCount: 1
   OnSequenceStart:
     m_PersistentCalls:
-      m_Calls: []
-  m_Steps: []
+      m_Calls:
+      - m_Target: {fileID: 728400032}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1438214231}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1438214233}
+        m_TargetAssemblyTypeName: UnityEngine.CanvasGroup, UnityEngine
+        m_MethodName: set_alpha
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  m_Steps:
+  - rid: 9107499100319252572
+  - rid: 9107499100319252583
+  - rid: 9107499100319252576
+  - rid: 9107499100319252584
+  - rid: 9107499100319252575
   OnSequenceEnd:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 154242299}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 9107499100319252572
+      type: {class: UIFadeStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_CanvasGroup: {fileID: 154242301}
+        m_FadeDuration: 0.5
+        m_StartAlpha: 1
+        m_TargetAlpha: 0
+        m_FadeEase: 7
+        m_IgnoreTimeScale: 1
+        m_WaitForCompletion: 0
+    - rid: 9107499100319252575
+      type: {class: UIFadeStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_CanvasGroup: {fileID: 1438214233}
+        m_FadeDuration: 0.5
+        m_StartAlpha: 0
+        m_TargetAlpha: 1
+        m_FadeEase: 7
+        m_IgnoreTimeScale: 1
+        m_WaitForCompletion: 1
+    - rid: 9107499100319252576
+      type: {class: MoveToTransformStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_Target: {fileID: 542134159}
+        m_Destination: {fileID: 1001931978}
+        m_MoveTime: 1
+        m_MovementEaseType: 7
+        m_RotationEaseType: 7
+        m_TimescaleIndependent: 0
+        m_WaitForCompletion: 0
+    - rid: 9107499100319252583
+      type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitTime: 0.25
+    - rid: 9107499100319252584
+      type: {class: WaitForSecondsStep, ns: , asm: Assembly-CSharp}
+      data:
+        m_WaitTime: 0.5
 --- !u!4 &1223926178
 Transform:
   m_ObjectHideFlags: 0
@@ -23739,4 +23862,5 @@ SceneRoots:
   - {fileID: 1085884764}
   - {fileID: 1821411845}
   - {fileID: 1240584302}
+  - {fileID: 542134159}
   - {fileID: 1001931978}

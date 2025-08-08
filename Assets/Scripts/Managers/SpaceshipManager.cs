@@ -29,15 +29,23 @@ public class SpaceshipManager : MonoBehaviour
     #endregion
 
     #region Helper Methods
-    public PlayerColorController InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation)
+    public PlayerColorController InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation, Transform parent = null)
     {
         var currentSpaceShip = CurrentSpaceship.shipDataSO;
 
         GameObject spaceshipPrefab = currentSpaceShip.Prefab;
         Vector3 spawnOffset = currentSpaceShip.SpawnOffset;
 
-        var colorController = Instantiate(spaceshipPrefab, position + spawnOffset, rotation).GetComponent<PlayerColorController>();
+        GameObject spaceship = Instantiate(spaceshipPrefab, position + spawnOffset, rotation);
 
+        if (parent != null)
+        {
+            parent.position = position + spawnOffset;
+            spaceship.transform.SetParent(parent);
+        }
+        
+        var colorController = spaceship.GetComponent<PlayerColorController>();
+        
         return colorController;
     }
     #endregion

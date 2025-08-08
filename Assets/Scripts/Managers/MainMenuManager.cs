@@ -17,6 +17,7 @@ public class MainMenuManager : MonoBehaviour
     #region Variables
     [Header("Spaceship Model Settings")]
     [SerializeField] private Transform m_Spawnpoint = null;
+    [SerializeField] private Transform m_SpaceshipParent = null;
     [SerializeField] private float m_RotationSpeed = 20f;
     private PlayerColorController m_Spaceship = null;
     private Quaternion m_SpawnRotation = Quaternion.identity;
@@ -104,7 +105,7 @@ public class MainMenuManager : MonoBehaviour
 
         Vector3 spawnPosition = m_Spawnpoint.position;
 
-        m_Spaceship = SpaceshipManager.Instance.InstantiateCurrentSpaceship(spawnPosition, m_SpawnRotation);
+        m_Spaceship = SpaceshipManager.Instance.InstantiateCurrentSpaceship(spawnPosition, m_SpawnRotation, m_SpaceshipParent);
     }
     #endregion
 
