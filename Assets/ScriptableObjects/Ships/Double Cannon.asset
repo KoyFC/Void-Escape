@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d11931044a6f9b4590992687e53f2e7, type: 3}
   m_Name: Double Cannon
   m_EditorClassIdentifier: 
-  m_Price: 900
-  m_ShipType: 3
+  m_UniqueID: fdbd4a42-986b-4eaa-8a93-d0a137656831
   m_Prefab: {fileID: 1884456511693476945, guid: 5cf02936db1f9244abbbf28e191ed952, type: 3}
   m_SpawnOffset: {x: 0, y: 0, z: 0}
   m_ShieldOffset: {x: 0, y: 0, z: 0}

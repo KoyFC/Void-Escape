@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d11931044a6f9b4590992687e53f2e7, type: 3}
   m_Name: Flat
   m_EditorClassIdentifier: 
-  m_Price: 700
-  m_ShipType: 1
+  m_UniqueID: 676c56a1-4e5e-443e-b0a3-4e4accddd742
   m_Prefab: {fileID: 212329997069218202, guid: f88313ee983712f4aaee8913fc38e7fb, type: 3}
   m_SpawnOffset: {x: 0, y: 0.5, z: 0}
   m_ShieldOffset: {x: 0, y: 0, z: 0}

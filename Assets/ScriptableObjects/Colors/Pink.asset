@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c2c5ab88e8c87d44919792261c4c9c4, type: 3}
+  m_Name: Pink
+  m_EditorClassIdentifier: 
+  m_UniqueID: 07d05406-7cb5-4ecd-b7f2-20eb7c3f25bb
+  m_Tint: {r: 1, g: 0, b: 0.69373894, a: 1}
+  m_HueShift: 0
+  m_RoughnessColor: {r: 1, g: 1, b: 1, a: 1}
+  m_EmissionColor: {r: 0, g: 6.883181, b: 0.11017094, a: 20}
+  m_EmissionIntensity: 1

@@ -135,26 +135,11 @@ public class SaveSystem
         m_SaveData.playerData.currentName = CheckAndLoad("currentName", SaveDataFileName(), "CoolShip");
         m_SaveData.playerData.credits = CheckAndLoad("credits", SaveDataFileName(), 0);
 
-        // Dictionary<ShipType, bool> defaultShipTypes = new Dictionary<ShipType, bool>
-        // {
-        //     { ShipType.BIRD, true }, // Default ship is unlocked
-        //     { ShipType.FLAT, false },
-        //     { ShipType.STINGER, false },
-        //     { ShipType.DOUBLE_CANNON, false }
-        // };
         List<string> defaultShipTypes = new List<string>
         {
             GameManager.Instance.DefaultShip.ShipDataSO.ID // Default ship is unlocked
         };
         m_SaveData.playerData.unlockedShipTypes = CheckAndLoad("unlockedShipTypes", SaveDataFileName(), defaultShipTypes);
-
-        // Dictionary<ShipColor, bool> defaultShipColors = new Dictionary<ShipColor, bool>
-        // {
-        //     { ShipColor.NEUTRAL, true }, // Default color is unlocked
-        //     { ShipColor.RED, false },
-        //     { ShipColor.BLUE, false },
-        //     { ShipColor.YELLOW, false }
-        // };
 
         List<string> defaultShipColors = new List<string>
         {

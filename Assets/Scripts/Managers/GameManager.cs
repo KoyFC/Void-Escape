@@ -24,8 +24,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private DefaultShipData m_DefaultShip = new();
 
     private List<PlayerScore> m_Leaderboard = new();
-    // private Dictionary<ShipType, bool> m_UnlockedShips = new();
-    // private Dictionary<ShipColor, bool> m_UnlockedColors = new();
     private HashSet<string> m_UnlockedShips = new();
     private HashSet<string> m_UnlockedColors = new();
 
@@ -37,8 +35,6 @@ public class GameManager : MonoBehaviour
     #region Properties
     public string CurrentName => m_CurrentName;
     public void SetCurrentName(string newName) => m_CurrentName = newName;
-    // public IReadOnlyDictionary<ShipType, bool> UnlockedShips => m_UnlockedShips;
-    // public IReadOnlyDictionary<ShipColor, bool> UnlockedColors => m_UnlockedColors;
     public IReadOnlyCollection<string> UnlockedShips => m_UnlockedShips;
     public IReadOnlyCollection<string> UnlockedColors => m_UnlockedColors;
     public DefaultShipData DefaultShip => m_DefaultShip;

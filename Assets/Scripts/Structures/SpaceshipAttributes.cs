@@ -22,17 +22,6 @@ public static class CurrentSpaceship
     public static Vector3 ShieldScale => shipDataSO.ShieldScale;
     #endregion
 
-    /*
-    // We don't need a constructor since it is now a static class.
-    public SpaceshipAttributes(ShipType type, ShipColor color)
-    {
-        m_ShipType = type;
-        m_ShipColor = color;
-        shipDataSO = SpaceshipRegistry.Instance.GetShipSO(type);
-        colorDataSO = SpaceshipRegistry.Instance.GetColorSO(color);
-    }
-    */
-
     public static void Initialize(string type, string color)
     {
         SetShipType(type);
