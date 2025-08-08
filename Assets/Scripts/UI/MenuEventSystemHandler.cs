@@ -78,6 +78,11 @@ public class MenuEventSystemHandler : MonoBehaviour
     private IEnumerator SelectFirstAfterDelay()
     {
         yield return new WaitForEndOfFrame(); // Wait for the end of the frame to ensure all UI elements are initialized
+        if (m_FirstSelected == null)
+        {
+            Debug.LogWarning("First selected object is not set.", this);
+            yield break;
+        }
         EventSystem.current.SetSelectedGameObject(m_FirstSelected.gameObject);
     }
 

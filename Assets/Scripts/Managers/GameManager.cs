@@ -111,6 +111,24 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Public Methods
+    public bool IsItemUnlocked(ItemDataSO item)
+    {
+        if (item == null) return false;
+
+        bool isUnlocked;
+
+        switch (item.Type)
+        {
+            case ItemDataSO.ItemType.Ship:
+                return m_UnlockedShips.TryGetValue((ShipType)item.ID, out isUnlocked) && isUnlocked;
+            case ItemDataSO.ItemType.Color:
+                return m_UnlockedColors.TryGetValue((ShipColor)item.ID, out isUnlocked) && isUnlocked;
+            default:
+                Debug.LogWarning("Invalid item type.");
+                return false;
+        }
+    }
+
     // This method is called to add a new player to the leaderboard when a game ends.
     public void AddToLeaderboard(int score)
     {

@@ -53,6 +53,11 @@ public class ItemButton : MonoBehaviour
 
         // TODO: Check if the item is bought and update m_ItemBought accordingly
 
+        if (GameManager.Instance != null)
+        {
+            m_ItemBought = GameManager.Instance.IsItemUnlocked(m_CurrentItem.Item);
+        }
+
         if (m_ItemBoughtIndicator != null) m_ItemBoughtIndicator.SetActive(m_ItemBought);
     }
 }

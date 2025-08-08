@@ -6,10 +6,14 @@ public class ShopController : MonoBehaviour
     [Header("Shop UI Elements")]
     [SerializeField, Required] private ItemButtonSpawner m_ItemButtonSpawner;
     [SerializeField, Required] private ItemDescriptionPanel m_ItemDescriptionPanel;
+
+    [Header("Default Item Set")]
     [SerializeField, Required] private ShopItemSetSO m_DefaultItemSet;
 
     private ShopItemSetSO m_CurrentItemSet = null;
     private ShopItemSO m_CurrentItem = null; // This is used to determine which item is going to be bought.
+
+    public ShopItemSO CurrentItem => m_CurrentItem;
 
     private void Awake()
     {
@@ -34,7 +38,7 @@ public class ShopController : MonoBehaviour
             Debug.Log("Selected the same item in ShopController.", this);
             return;
         }
-        
+
         m_CurrentItem = item;
         m_ItemDescriptionPanel.UpdateDescriptionUI(item);
     }

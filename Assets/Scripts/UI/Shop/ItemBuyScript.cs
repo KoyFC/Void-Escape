@@ -1,0 +1,136 @@
+using UnityEngine;
+using UnityEngine.UI;
+using Sirenix.OdinInspector;
+using System.Collections.Generic;
+
+public class ItemBuyScript : SerializedMonoBehaviour
+{
+    private enum BuyState
+    {
+        NotBought,
+        Bought,
+        CannotAfford
+    }
+
+    #region Variables
+    [SerializeField, Required, ChildGameObjectsOnly] private Button m_BuyButton;
+    private Image m_BuyButtonImage;
+
+    [SerializeField]
+    private Dictionary<BuyState, Color> m_BuyStateColors = new Dictionary<BuyState, Color>
+    {
+        { BuyState.NotBought, Color.green },
+        { BuyState.Bought, Color.gray },
+        { BuyState.CannotAfford, Color.red }
+    };
+
+    private ShopItemSO m_CurrentItem = null;
+    #endregion
+
+    private void Awake()
+    {
+        m_BuyButtonImage = m_BuyButton.GetComponent<Image>();
+
+        m_BuyButton.onClick.AddListener(OnBuyButtonClicked);
+    }
+
+    private void OnEnable()
+    {
+        ItemButton.OnItemSelected += OnItemSelected;
+    }
+
+    private void OnDisable()
+    {
+        ItemButton.OnItemSelected -= OnItemSelected;
+    }
+
+    private void OnItemSelected(ShopItemSO item)
+    {
+        if (m_CurrentItem == item)
+        {
+            Debug.Log("Selected the same item in ItemBuyScript.", this);
+            return;
+        }
+
+        m_CurrentItem = item;
+        CheckAndUpdateButtonState(item);
+    }
+
+    private void OnBuyButtonClicked()
+    {
+        if (m_CurrentItem == null)
+        {
+            Debug.LogWarning("CurrentItem is not set in ItemBuyScript.", this);
+            return;
+        }
+
+        ShopItemSO currentItem = m_CurrentItem;
+
+        int availableCredits = CurrencyManager.Instance.Credits;
+        if (currentItem.CanAfford(availableCredits))
+        {
+            UpdateButtonState(BuyState.Bought);
+            Debug.Log("Item bought: " + currentItem.ItemName, this);
+        }
+        else
+        {
+            UpdateButtonState(BuyState.CannotAfford);
+            Debug.LogWarning("Not enough credits to buy item: " + currentItem.ItemName, this);
+        }
+
+        // if (currentItem.IsBought)
+        // {
+        //     UpdateButtonState(BuyState.Bought);
+        //     Debug.Log("Item already bought: " + currentItem.ItemName, this);
+        //     return;
+        // }
+
+        // if (CanAfford(currentItem))
+        // {
+        //     currentItem.Buy();
+        //     UpdateButtonState(BuyState.Bought);
+        //     Debug.Log("Bought item: " + currentItem.ItemName, this);
+        // }
+        // else
+        // {
+        //     UpdateButtonState(BuyState.CannotAfford);
+        //     Debug.LogWarning("Cannot afford item: " + currentItem.ItemName, this);
+        // }
+    }
+
+    public void CheckAndUpdateButtonState(ShopItemSO item)
+    {
+        if (item == null)
+        {
+            Debug.LogWarning("Item is null, cannot update button state.", this);
+            return;
+        }
+
+        if (item.CanAfford(CurrencyManager.Instance.Credits))
+        {
+            UpdateButtonState(BuyState.NotBought);
+        }
+        else if (GameManager.Instance.IsItemUnlocked(item.Item))
+        {
+            UpdateButtonState(BuyState.Bought);
+        }
+        else
+        {
+            UpdateButtonState(BuyState.CannotAfford);
+        }
+    }
+
+    private void UpdateButtonState(BuyState state)
+    {
+        if (m_BuyButton == null) return;
+
+        if (m_BuyStateColors.TryGetValue(state, out Color buttonColor))
+        {
+            m_BuyButtonImage.color = buttonColor;
+        }
+        else
+        {
+            Debug.LogWarning("BuyState not found in dictionary: " + state, this);
+        }
+    }
+}
