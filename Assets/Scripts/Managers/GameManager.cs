@@ -106,6 +106,16 @@ public class GameManager : MonoBehaviour
         CurrencyManager.Instance.SetCredits(playerData.credits);
         m_UnlockedShips = new HashSet<string>(playerData.unlockedShipTypes);
         m_UnlockedColors = new HashSet<string>(playerData.unlockedShipColors);
+
+        // Ensure that the default ship and color are always unlocked in case the user tampers with save data.
+        if (!m_UnlockedShips.Contains(m_DefaultShip.ShipDataSO.ID))
+        {
+            m_UnlockedShips.Add(m_DefaultShip.ShipDataSO.ID);
+        }
+        if (!m_UnlockedColors.Contains(m_DefaultShip.ColorDataSO.ID))
+        {
+            m_UnlockedColors.Add(m_DefaultShip.ColorDataSO.ID);
+        }
     }
 
     public void Load(LeaderboardSaveData leaderboardData)
