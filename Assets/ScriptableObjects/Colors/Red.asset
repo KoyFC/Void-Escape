@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c2c5ab88e8c87d44919792261c4c9c4, type: 3}
   m_Name: Red
   m_EditorClassIdentifier: 
-  m_Price: 500
-  m_ShipColor: 1
+  m_UniqueID: 1714aa7d-2ef7-438f-83fe-abce0488d30f
   m_Tint: {r: 0.7411765, g: 0.14117648, b: 0.14117648, a: 1}
   m_HueShift: 0
   m_RoughnessColor: {r: 1, g: 1, b: 1, a: 1}

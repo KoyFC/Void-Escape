@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 // Script that handles the player data during the execution. Also saves and loads the data automatically.
@@ -88,8 +89,8 @@ public class GameManager : MonoBehaviour
     {
         playerData.currentName = m_CurrentName;
         playerData.credits = CurrencyManager.Instance.Credits;
-        playerData.unlockedShipTypes = new List<string>(m_UnlockedShips);
-        playerData.unlockedShipColors = new List<string>(m_UnlockedColors);
+        playerData.unlockedShipTypes = m_UnlockedShips.ToArray();
+        playerData.unlockedShipColors = m_UnlockedColors.ToArray();
 
         leaderboardData.leaderboard = m_Leaderboard;
 

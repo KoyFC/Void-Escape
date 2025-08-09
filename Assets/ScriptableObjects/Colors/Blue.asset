@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c2c5ab88e8c87d44919792261c4c9c4, type: 3}
   m_Name: Blue
   m_EditorClassIdentifier: 
-  m_Price: 500
   m_UniqueID: e766dd6f-07f3-47e2-88bd-9e39b6d32645
   m_Tint: {r: 0.29411766, g: 0.4509804, b: 0.83137256, a: 1}
   m_HueShift: 0

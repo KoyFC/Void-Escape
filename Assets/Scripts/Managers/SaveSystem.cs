@@ -2,7 +2,6 @@ using UnityEngine;
 using System;
 using System.IO;
 using System.Collections.Generic;
-using System.Linq;
 
 // Script that handles the saving and loading of the game data.
 public class SaveSystem
@@ -139,13 +138,13 @@ public class SaveSystem
         {
             GameManager.Instance.DefaultShip.ShipDataSO.ID // Default ship is unlocked
         };
-        m_SaveData.playerData.unlockedShipTypes = CheckAndLoad("unlockedShipTypes", SaveDataFileName(), defaultShipTypes);
+        m_SaveData.playerData.unlockedShipTypes = CheckAndLoad("unlockedShipTypes", SaveDataFileName(), defaultShipTypes).ToArray();
 
         List<string> defaultShipColors = new List<string>
         {
             GameManager.Instance.DefaultShip.ColorDataSO.ID // Default color is unlocked
         };
-        m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColors);
+        m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColors).ToArray();
 
         string currentShipType = CheckAndLoad("currentShipType", SaveDataFileName(), GameManager.Instance.DefaultShip.ShipDataSO.ID);
         string currentShipColor = CheckAndLoad("currentShipColor", SaveDataFileName(), GameManager.Instance.DefaultShip.ColorDataSO.ID);
@@ -210,10 +209,8 @@ public struct PlayerSaveData
 {
     public string currentName;
     public int credits;
-    // public Dictionary<ShipType, bool> unlockedShipTypes;
-    // public Dictionary<ShipColor, bool> unlockedShipColors;
-    public List<string> unlockedShipTypes;
-    public List<string> unlockedShipColors;
+    public string[] unlockedShipTypes;
+    public string[] unlockedShipColors;
 }
 
 [Serializable]
