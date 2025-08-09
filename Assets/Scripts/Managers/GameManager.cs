@@ -150,18 +150,31 @@ public class GameManager : MonoBehaviour
     }
 
     // These methods are called by the ShopManager, which are in turn called by buttons to unlock ships and colors.
-    public void UnlockShipType(string shipType)
+    public void UnlockData(ItemDataSO item)
     {
-        if (!string.IsNullOrEmpty(shipType)) return;
+        if (item == null)
+        {
+            Debug.LogWarning("Attempted to unlock a null item.", this);
+            return;
+        }
 
-        m_UnlockedShips.Add(shipType);
-    }
+        if (string.IsNullOrEmpty(item.ID)) return;
 
-    public void UnlockShipColor(string shipColor)
-    {
-        if (!string.IsNullOrEmpty(shipColor)) return;
+        if (item.Type == ItemDataSO.ItemType.Ship)
+        {
+            m_UnlockedShips.Add(item.ID);
+        }
+        else if (item.Type == ItemDataSO.ItemType.Color)
+        {
+            m_UnlockedColors.Add(item.ID);
+        }
+        else
+        {
+            Debug.LogWarning("Invalid item type for unlocking: " + item.Type, this);
+            return;
+        }
 
-        m_UnlockedColors.Add(shipColor);
+        SaveSystem.Save();
     }
 
     // This method is called by the MainMenuManager to reset the data.

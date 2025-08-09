@@ -1,12 +1,13 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Sirenix.OdinInspector;
-using System.Collections.Generic;
 using TMPro;
 
 public class ItemBuyScript : SerializedMonoBehaviour
 {
-    private enum BuyState
+    private enum ButtonState
     {
         NotBought,
         Bought, // Also means the item can be equipped
@@ -17,37 +18,46 @@ public class ItemBuyScript : SerializedMonoBehaviour
     #region Variables
     [SerializeField, Required, ChildGameObjectsOnly] private Button m_BuyButton;
     [SerializeField, Required] private TextMeshProUGUI m_BuyButtonText;
-    private Image m_BuyButtonImage;
+    private Image m_BuyButtonImage = null;
 
-    [SerializeField]
-    private Dictionary<BuyState, Color> m_BuyStateColors = new Dictionary<BuyState, Color>
+    [Header("Button State Colors")]
+    [SerializeField] private Dictionary<ButtonState, Color> m_ButtonStateColors = new Dictionary<ButtonState, Color>
     {
-        { BuyState.NotBought, Color.yellow },
-        { BuyState.Bought, Color.green },
-        { BuyState.Equipped, Color.grey },
-        { BuyState.CannotAfford, Color.red }
+        { ButtonState.NotBought, Color.yellow },
+        { ButtonState.Bought, Color.green },
+        { ButtonState.Equipped, Color.grey },
+        { ButtonState.CannotAfford, Color.red }
     };
 
-    private ShopItemSO m_CurrentItem = null;
+    private ShopItemSO m_CurrentItem = null, m_PreviousItem = null;
+    private ButtonState m_CurrentButtonState;
+    #endregion
+
+    #region Events
+    public static event Action<ShopItemSO> OnItemBought = null;
+    public static event Action<ShopItemSO, ShopItemSO> OnItemEquipped = null;
     #endregion
 
     private void Awake()
     {
         m_BuyButtonImage = m_BuyButton.GetComponent<Image>();
 
-        m_BuyButton.onClick.AddListener(OnBuyButtonClicked);
+        m_BuyButton.onClick.AddListener(OnButtonClicked);
 
         CheckAndUpdateButtonState(m_CurrentItem);
     }
 
+    #region Event Handling
     private void OnEnable()
     {
         ItemButton.OnItemSelected += OnItemSelected;
+        ItemButtonSpawner.OnEquippedItemActivated += (item) => m_CurrentItem = item;
     }
 
     private void OnDisable()
     {
         ItemButton.OnItemSelected -= OnItemSelected;
+        ItemButtonSpawner.OnEquippedItemActivated -= (item) => m_CurrentItem = item;
     }
 
     private void OnItemSelected(ShopItemSO item)
@@ -58,11 +68,15 @@ public class ItemBuyScript : SerializedMonoBehaviour
             return;
         }
 
+        m_PreviousItem = m_CurrentItem;
         m_CurrentItem = item;
+
         CheckAndUpdateButtonState(item);
     }
+    #endregion
 
-    private void OnBuyButtonClicked()
+    #region Button Actions
+    private void OnButtonClicked()
     {
         if (m_CurrentItem == null)
         {
@@ -70,40 +84,81 @@ public class ItemBuyScript : SerializedMonoBehaviour
             return;
         }
 
-        ShopItemSO currentItem = m_CurrentItem;
-
-        int availableCredits = CurrencyManager.Instance.Credits;
-        if (currentItem.CanAfford(availableCredits))
+        switch (m_CurrentButtonState)
         {
-            UpdateButtonState(BuyState.Bought);
-            Debug.Log("Item bought: " + currentItem.ItemName, this);
+            case ButtonState.NotBought:
+                HandleBuy();
+                break;
+
+            case ButtonState.Bought:
+                HandleEquip();
+                break;
+
+            case ButtonState.Equipped:
+                HandleAlreadyEquipped();
+                break;
+
+            case ButtonState.CannotAfford:
+                HandleCannotAfford();
+                break;
+
+            default:
+                Debug.LogWarning("Unhandled button state: " + m_CurrentButtonState, this);
+                break;
+        }
+    }
+
+    private void HandleBuy()
+    {
+        Debug.Log("Buying item: " + m_CurrentItem.ItemName, this);
+
+        CurrencyManager.Instance.RemoveCredits(m_CurrentItem.Price);
+        GameManager.Instance.UnlockData(m_CurrentItem.Item);
+
+        CheckAndUpdateButtonState(m_CurrentItem);
+
+        // Update the current item button's icon
+        OnItemBought?.Invoke(m_CurrentItem);
+    }
+
+    private void HandleEquip()
+    {
+        Debug.Log("Equipping item: " + m_CurrentItem.ItemName, this);
+
+        ItemDataSO itemData = m_CurrentItem.Item;
+        if (itemData.Type == ItemDataSO.ItemType.Ship)
+        {
+            CurrentSpaceship.SetShipType(itemData.ID);
+        }
+        else if (itemData.Type == ItemDataSO.ItemType.Color)
+        {
+            CurrentSpaceship.SetShipColor(itemData.ID);
         }
         else
         {
-            UpdateButtonState(BuyState.CannotAfford);
-            Debug.LogWarning("Not enough credits to buy item: " + currentItem.ItemName, this);
+            Debug.LogWarning("Invalid item type for equipping: " + itemData.Type, this);
+            return;
         }
 
-        // if (currentItem.IsBought)
-        // {
-        //     UpdateButtonState(BuyState.Bought);
-        //     Debug.Log("Item already bought: " + currentItem.ItemName, this);
-        //     return;
-        // }
+        CheckAndUpdateButtonState(m_CurrentItem);
 
-        // if (CanAfford(currentItem))
-        // {
-        //     currentItem.Buy();
-        //     UpdateButtonState(BuyState.Bought);
-        //     Debug.Log("Bought item: " + currentItem.ItemName, this);
-        // }
-        // else
-        // {
-        //     UpdateButtonState(BuyState.CannotAfford);
-        //     Debug.LogWarning("Cannot afford item: " + currentItem.ItemName, this);
-        // }
+        // Update the previous and current item buttons' icons
+        OnItemEquipped?.Invoke(m_CurrentItem, m_PreviousItem);
     }
 
+    private void HandleAlreadyEquipped()
+    {
+        Debug.Log("Item is already equipped: " + m_CurrentItem.ItemName, this);
+    }
+
+    private void HandleCannotAfford()
+    {
+        Debug.LogWarning("Cannot afford item: " + m_CurrentItem.ItemName, this);
+    }
+
+    #endregion
+
+    #region Button Update
     public void CheckAndUpdateButtonState(ShopItemSO item)
     {
         if (item == null)
@@ -116,42 +171,43 @@ public class ItemBuyScript : SerializedMonoBehaviour
 
         if (CurrentSpaceship.IsCurrentPart(item.Item))
         {
-            UpdateButtonState(BuyState.Equipped);
+            UpdateButtonState(ButtonState.Equipped);
         }
         else if (GameManager.Instance.IsItemUnlocked(item.Item))
         {
-            UpdateButtonState(BuyState.Bought);
+            UpdateButtonState(ButtonState.Bought);
         }
         else if (item.CanAfford(CurrencyManager.Instance.Credits))
         {
-            UpdateButtonState(BuyState.NotBought);
+            UpdateButtonState(ButtonState.NotBought);
         }
         else
         {
-            UpdateButtonState(BuyState.CannotAfford);
+            UpdateButtonState(ButtonState.CannotAfford);
         }
     }
 
-    private void UpdateButtonState(BuyState state)
+    private void UpdateButtonState(ButtonState state)
     {
         if (m_BuyButton == null) return;
 
-        if (m_BuyStateColors.TryGetValue(state, out Color buttonColor))
+        if (m_ButtonStateColors.TryGetValue(state, out Color buttonColor))
         {
+            m_CurrentButtonState = state;
             m_BuyButtonImage.color = buttonColor;
 
             switch (state)
             {
-                case BuyState.NotBought:
+                case ButtonState.NotBought:
                     m_BuyButtonText.text = "Buy";
                     break;
-                case BuyState.Bought:
+                case ButtonState.Bought:
                     m_BuyButtonText.text = "Equip";
                     break;
-                case BuyState.Equipped:
+                case ButtonState.Equipped:
                     m_BuyButtonText.text = "Equipped";
                     break;
-                case BuyState.CannotAfford:
+                case ButtonState.CannotAfford:
                     m_BuyButtonText.text = "Cannot Afford";
                     break;
             }
@@ -161,4 +217,5 @@ public class ItemBuyScript : SerializedMonoBehaviour
             Debug.LogWarning("BuyState not found in dictionary: " + state, this);
         }
     }
+    #endregion
 }

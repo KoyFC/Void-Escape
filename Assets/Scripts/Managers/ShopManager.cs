@@ -42,48 +42,48 @@ public class ShopManager : MonoBehaviour
     #endregion
 
     #region Public Methods
-    public void UnlockData(ItemDataSO item)
-    {
-        // if (CurrencyManager.Instance.Credits < item.Price)
-        // {
-        //     Debug.LogWarning("Not enough credits to unlock this item.");
-        //     SoundManager.Instance.PlayErrorSound();
-        //     return;
-        // }
+    // public void UnlockData(ItemDataSO item)
+    // {
+    //     // if (CurrencyManager.Instance.Credits < item.Price)
+    //     // {
+    //     //     Debug.LogWarning("Not enough credits to unlock this item.");
+    //     //     SoundManager.Instance.PlayErrorSound();
+    //     //     return;
+    //     // }
 
-        switch (item.Type)
-        {
-            case ItemDataSO.ItemType.Ship:
-                UnlockShip(item);
-                break;
-            case ItemDataSO.ItemType.Color:
-                UnlockColor(item);
-                break;
-            default:
-                Debug.LogWarning("Invalid item type.");
-                break;
-        }
-        OnDataUnlocked?.Invoke();
+    //     switch (item.Type)
+    //     {
+    //         case ItemDataSO.ItemType.Ship:
+    //             UnlockShip(item);
+    //             break;
+    //         case ItemDataSO.ItemType.Color:
+    //             UnlockColor(item);
+    //             break;
+    //         default:
+    //             Debug.LogWarning("Invalid item type.");
+    //             break;
+    //     }
+    //     OnDataUnlocked?.Invoke();
 
-        // CurrencyManager.Instance.RemoveCredits(item.Price);
-        SoundManager.Instance.PlayBuySound();
+    //     // CurrencyManager.Instance.RemoveCredits(item.Price);
+    //     SoundManager.Instance.PlayBuySound();
 
-        m_CurrentEventSystemHandler.SelectDefaultGameObject();
+    //     m_CurrentEventSystemHandler.SelectDefaultGameObject();
 
-        SaveSystem.Save();
-    }
+    //     SaveSystem.Save();
+    // }
 
-    private void UnlockShip(ItemDataSO ship)
-    {
-        GameManager.Instance.UnlockShipType(ship.ID);
-        // UpdateShipTypeShop();
-    }
+    // private void UnlockShip(ItemDataSO ship)
+    // {
+    //     GameManager.Instance.UnlockShipType(ship.ID);
+    //     // UpdateShipTypeShop();
+    // }
 
-    private void UnlockColor(ItemDataSO color)
-    {
-        GameManager.Instance.UnlockShipColor(color.ID);
-        // UpdateShipColorShop();
-    }
+    // private void UnlockColor(ItemDataSO color)
+    // {
+    //     GameManager.Instance.UnlockShipColor(color.ID);
+    //     // UpdateShipColorShop();
+    // }
     #endregion
 
     public void SetEventSystemHandler(MenuEventSystemHandler handler)

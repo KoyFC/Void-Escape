@@ -1,6 +1,7 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Sirenix.OdinInspector;
-using System.Collections.Generic;
 
 public class ItemButtonSpawner : MonoBehaviour
 {
@@ -14,6 +15,10 @@ public class ItemButtonSpawner : MonoBehaviour
     private List<ItemButton> m_AllItemButtons = new List<ItemButton>();
     // This dictionary contains the item set as key and a list of buttons for that item set as value.
     private Dictionary<ShopItemSetSO, List<ItemButton>> m_ItemSetButtons = new Dictionary<ShopItemSetSO, List<ItemButton>>();
+    #endregion
+
+    #region Events
+    public static event Action<ShopItemSO> OnEquippedItemActivated = null;
     #endregion
 
     public void SetItemList(ShopItemSetSO itemSet)
@@ -37,7 +42,15 @@ public class ItemButtonSpawner : MonoBehaviour
         {
             foreach (var button in buttonList)
             {
-                if (button != null) button.gameObject.SetActive(true);
+                if (button != null)
+                {
+                    button.gameObject.SetActive(true);
+
+                    if (CurrentSpaceship.IsCurrentPart(button.CurrentItem.Item))
+                    {
+                        OnEquippedItemActivated?.Invoke(button.CurrentItem);
+                    }
+                }
             }
         }
         else
@@ -80,6 +93,11 @@ public class ItemButtonSpawner : MonoBehaviour
 
             m_AllItemButtons.Add(button);
             m_ItemSetButtons[itemSet].Add(button);
+
+            if (CurrentSpaceship.IsCurrentPart(item.Item))
+            {
+                OnEquippedItemActivated?.Invoke(item);
+            }
         }
     }
 }

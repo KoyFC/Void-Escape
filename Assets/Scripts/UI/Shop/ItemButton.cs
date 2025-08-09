@@ -1,8 +1,8 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Sirenix.OdinInspector;
-using System;
 
 public class ItemButton : MonoBehaviour
 {
@@ -40,7 +40,24 @@ public class ItemButton : MonoBehaviour
 
     private void Awake()
     {
-        GetComponent<Button>().onClick.AddListener(() => OnItemSelected?.Invoke(m_CurrentItem));
+        GetComponent<Button>().onClick.AddListener(OnButtonClicked);
+    }
+
+    private void OnEnable()
+    {
+        ItemBuyScript.OnItemBought += OnItemBought;
+        ItemBuyScript.OnItemEquipped += OnItemEquipped;
+    }
+
+    private void OnDisable()
+    {
+        ItemBuyScript.OnItemBought -= OnItemBought;
+        ItemBuyScript.OnItemEquipped -= OnItemEquipped;
+    }
+
+    private void OnButtonClicked()
+    {
+        OnItemSelected?.Invoke(m_CurrentItem);
     }
 
     private void UpdateButtonUI()
@@ -54,8 +71,6 @@ public class ItemButton : MonoBehaviour
         if (m_ItemNameText != null) m_ItemNameText.text = m_CurrentItem.ItemName;
         if (m_ItemIcon != null) m_ItemIcon.sprite = m_CurrentItem.Icon;
 
-        // TODO: Check if the item is bought and update m_ItemBought accordingly
-
         if (GameManager.Instance != null)
         {
             m_ItemBought = GameManager.Instance.IsItemUnlocked(m_CurrentItem.Item);
@@ -68,6 +83,36 @@ public class ItemButton : MonoBehaviour
         {
             bool isEquipped = CurrentSpaceship.IsCurrentPart(m_CurrentItem.Item);
             m_ItemEquippedIndicator.SetActive(isEquipped);
+        }
+    }
+
+    private void OnItemBought(ShopItemSO item)
+    {
+        if (item == null || m_CurrentItem == null || item.Item != m_CurrentItem.Item) return;
+
+        UpdateButtonUI();
+    }
+
+    private void OnItemEquipped(ShopItemSO newItem, ShopItemSO previousItem)
+    {
+        if (m_CurrentItem == null) return;
+
+        // We only want to update the button if the new item or previous item matches the current item.
+        bool shouldUpdate = false;
+        
+        if (newItem != null && newItem.Item == m_CurrentItem.Item)
+        {
+            shouldUpdate = true;
+        }
+        
+        if (previousItem != null && previousItem.Item == m_CurrentItem.Item)
+        {
+            shouldUpdate = true;
+        }
+
+        if (shouldUpdate)
+        {
+            UpdateButtonUI();
         }
     }
 }
