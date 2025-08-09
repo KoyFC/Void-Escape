@@ -12,6 +12,7 @@ public class PlayerColorController : MonoBehaviour
         Emission
     }
 
+    [Tooltip("Order of materials in the renderer. Add the values accordingly, ensuring the elements of this list are in the same order as in the player's material.")]
     [SerializeField] private List<MaterialType> m_MaterialOrder = new List<MaterialType> // This list is used to determine the order in which materials are inside the renderer, set through the inspector.
     {
         MaterialType.Ship
@@ -46,23 +47,21 @@ public class PlayerColorController : MonoBehaviour
             }
         }
 
-        SetColors(); // Call on start to ensure colors are set when the ship type is changed.
+        SetColors(CurrentSpaceship.ColorDataSO); // Call on start to ensure colors are set when the ship type is changed.
     }
 
-    private void OnEnable()
-    {
-        SpaceshipManager.Instance.OnShipColorChanged += SetColors; // Call on color changed for obvious reasons.
-    }
+    // private void OnEnable()
+    // {
+    //     SpaceshipManager.Instance.OnShipColorChanged += SetColors; // Call on color changed for obvious reasons.
+    // }
 
-    private void OnDisable()
-    {
-        SpaceshipManager.Instance.OnShipColorChanged -= SetColors;
-    }
+    // private void OnDisable()
+    // {
+    //     SpaceshipManager.Instance.OnShipColorChanged -= SetColors;
+    // }
 
-    private void SetColors()
+    public void SetColors(ColorDataSO colorData)
     {
-        ColorDataSO colorData = CurrentSpaceship.ColorDataSO;
-
         if (m_ShipMaterial != null)
         {
             m_ShipMaterial.color = colorData.Tint;

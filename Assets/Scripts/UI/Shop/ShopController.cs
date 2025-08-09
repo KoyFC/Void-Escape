@@ -65,5 +65,7 @@ public class ShopController : MonoBehaviour
         m_ItemDescriptionPanel.UpdateDescriptionUI(itemSet.DefaultItem);
 
         m_ItemBuyScript.CheckAndUpdateButtonState(itemSet.DefaultItem);
+
+        SpaceshipManager.Instance.ResetSpaceship();
     }
 }

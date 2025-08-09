@@ -19,7 +19,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private Transform m_Spawnpoint = null;
     [SerializeField] private Transform m_SpaceshipParent = null;
     [SerializeField] private float m_RotationSpeed = 20f;
-    private PlayerColorController m_Spaceship = null;
+    private Transform m_Spaceship = null;
     private Quaternion m_SpawnRotation = Quaternion.identity;
 
     [Header("Fading")]
@@ -80,7 +80,7 @@ public class MainMenuManager : MonoBehaviour
         ShopManager.Instance.OnDataUnlocked += UpdateShipTypeLocks;
         ShopManager.Instance.OnDataUnlocked += UpdateShipColorLocks;
 
-        SpaceshipManager.Instance.OnShipTypeChanged += InstantiateSpaceship;
+        SpaceshipManager.OnSpaceshipInstantiated += (spaceship) => m_Spaceship = spaceship;
     }
 
     private void OnDisable()
@@ -90,7 +90,7 @@ public class MainMenuManager : MonoBehaviour
         ShopManager.Instance.OnDataUnlocked -= UpdateShipTypeLocks;
         ShopManager.Instance.OnDataUnlocked -= UpdateShipColorLocks;
 
-        SpaceshipManager.Instance.OnShipTypeChanged -= InstantiateSpaceship;
+        SpaceshipManager.OnSpaceshipInstantiated -= (spaceship) => m_Spaceship = spaceship;
     }
     #endregion
 
@@ -99,12 +99,12 @@ public class MainMenuManager : MonoBehaviour
     {
         if (m_Spaceship != null)
         {
-            m_SpawnRotation = m_Spaceship.transform.rotation;
-            Destroy(m_Spaceship.gameObject);
+            m_SpawnRotation = m_Spaceship.rotation;
         }
 
         Vector3 spawnPosition = m_Spawnpoint.position;
 
+        // Assigning the returned value to the variable is NOT needed, but it helps with clarity
         m_Spaceship = SpaceshipManager.Instance.InstantiateCurrentSpaceship(spawnPosition, m_SpawnRotation, m_SpaceshipParent);
     }
     #endregion
@@ -120,8 +120,6 @@ public class MainMenuManager : MonoBehaviour
 
         UpdateShipTypeLocks();
         UpdateShipColorLocks();
-        // ShopManager.Instance.UpdateShipTypeShop();
-        // ShopManager.Instance.UpdateShipColorShop();
     }
 
     // Locks for the select screen, not the shop

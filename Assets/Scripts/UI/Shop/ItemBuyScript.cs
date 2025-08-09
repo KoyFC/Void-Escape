@@ -62,12 +62,6 @@ public class ItemBuyScript : SerializedMonoBehaviour
 
     private void OnItemSelected(ShopItemSO item)
     {
-        // if (m_CurrentItem == item)
-        // {
-        //     Debug.Log("Selected the same item in ItemBuyScript.", this);
-        //     return;
-        // }
-
         m_PreviousItem = m_CurrentItem;
         m_CurrentItem = item;
 

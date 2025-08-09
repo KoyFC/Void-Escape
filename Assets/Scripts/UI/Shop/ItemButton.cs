@@ -97,22 +97,24 @@ public class ItemButton : MonoBehaviour
     {
         if (m_CurrentItem == null) return;
 
-        // We only want to update the button if the new item or previous item matches the current item.
-        bool shouldUpdate = false;
-        
-        if (newItem != null && newItem.Item == m_CurrentItem.Item)
-        {
-            shouldUpdate = true;
-        }
-        
-        if (previousItem != null && previousItem.Item == m_CurrentItem.Item)
-        {
-            shouldUpdate = true;
-        }
+        // // We only want to update the button if the new item or previous item matches the current item.
+        // bool shouldUpdate = false;
 
-        if (shouldUpdate)
-        {
-            UpdateButtonUI();
-        }
+        // if (newItem != null && newItem.Item == m_CurrentItem.Item)
+        // {
+        //     shouldUpdate = true;
+        // }
+
+        // if (previousItem != null && previousItem.Item == m_CurrentItem.Item)
+        // {
+        //     shouldUpdate = true;
+        // }
+
+        // if (shouldUpdate)
+        // {
+        //     UpdateButtonUI();
+        // }
+        
+        UpdateButtonUI(); // Always update the button UI to reflect the current state.
     }
 }

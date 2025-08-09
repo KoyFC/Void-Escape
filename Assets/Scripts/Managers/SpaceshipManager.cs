@@ -1,6 +1,5 @@
 using UnityEngine;
 using System;
-using System.Collections.Generic;
 
 public class SpaceshipManager : MonoBehaviour
 {
@@ -9,9 +8,15 @@ public class SpaceshipManager : MonoBehaviour
     public static SpaceshipManager Instance => m_Instance;
     #endregion
 
+    #region Variables
+    [Header("Current Spaceship")]
+    private Transform m_CurrentSpaceship = null;
+    #endregion
+
     #region Events
-    public event Action OnShipTypeChanged = null;
-    public event Action OnShipColorChanged = null;
+    public static event Action<Transform> OnSpaceshipInstantiated = null;
+    // public event Action OnShipTypeChanged = null;
+    // public event Action OnShipColorChanged = null;
     #endregion
 
     #region Main Methods
@@ -28,25 +33,95 @@ public class SpaceshipManager : MonoBehaviour
     }
     #endregion
 
-    #region Helper Methods
-    public PlayerColorController InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation, Transform parent = null)
+    private void OnEnable()
     {
+        ItemButton.OnItemSelected += OnShopItemSelected;
+    }
+
+    private void OnDisable()
+    {
+        ItemButton.OnItemSelected -= OnShopItemSelected;
+    }
+
+    #region Shop Item Management
+    private void OnShopItemSelected(ShopItemSO item)
+    {
+        if (item == null) return;
+
+        if (item.Item.Type == ItemDataSO.ItemType.Ship)
+        {
+            InstantiateSpaceshipByShip(item.Item as ShipDataSO, m_CurrentSpaceship.position, m_CurrentSpaceship.rotation, m_CurrentSpaceship.parent, false);
+        }
+        else if (item.Item.Type == ItemDataSO.ItemType.Color)
+        {
+            m_CurrentSpaceship.GetComponent<PlayerColorController>()?.SetColors(item.Item as ColorDataSO);
+        }
+    }
+    #endregion
+
+    #region Helper Methods
+    public Transform InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation, Transform parent = null, bool accountOffset = true)
+    {
+        if (m_CurrentSpaceship != null) Destroy(m_CurrentSpaceship.gameObject);
+
         var currentSpaceShip = CurrentSpaceship.ShipDataSO;
-
         GameObject spaceshipPrefab = currentSpaceShip.Prefab;
-        Vector3 spawnOffset = currentSpaceShip.SpawnOffset;
+        Vector3 spawnOffset = accountOffset ? currentSpaceShip.SpawnOffset : Vector3.zero;
 
-        GameObject spaceship = Instantiate(spaceshipPrefab, position + spawnOffset, rotation);
+        m_CurrentSpaceship = Instantiate(spaceshipPrefab, position + spawnOffset, rotation).transform;
 
         if (parent != null)
         {
             parent.position = position + spawnOffset;
-            spaceship.transform.SetParent(parent);
+            m_CurrentSpaceship.SetParent(parent);
         }
-        
-        var colorController = spaceship.GetComponent<PlayerColorController>();
-        
-        return colorController;
+
+        OnSpaceshipInstantiated?.Invoke(m_CurrentSpaceship);
+
+        return m_CurrentSpaceship;
+    }
+
+    private void InstantiateSpaceshipByShip(ShipDataSO ship, Vector3 position, Quaternion rotation, Transform parent = null, bool accountOffset = true)
+    {
+        if (ship == null)
+        {
+            Debug.LogWarning("Attempted to instantiate a null spaceship.", this);
+            return;
+        }
+
+        if (m_CurrentSpaceship != null) Destroy(m_CurrentSpaceship.gameObject);
+
+        GameObject spaceshipPrefab = ship.Prefab;
+        Vector3 spawnOffset = accountOffset ? ship.SpawnOffset : Vector3.zero;
+
+        m_CurrentSpaceship = Instantiate(spaceshipPrefab, position + spawnOffset, rotation).transform;
+
+        if (parent != null)
+        {
+            parent.position = position + spawnOffset;
+            m_CurrentSpaceship.SetParent(parent);
+        }
+
+        OnSpaceshipInstantiated?.Invoke(m_CurrentSpaceship);
+    }
+
+    public void ResetSpaceship()
+    {
+        Vector3 prevPosition = Vector3.zero;
+        Quaternion prevRotation = Quaternion.identity;
+        Transform prevParent = null;
+
+        if (m_CurrentSpaceship != null)
+        {
+            prevPosition = m_CurrentSpaceship.position;
+            prevRotation = m_CurrentSpaceship.rotation;
+            prevParent = m_CurrentSpaceship.parent;
+
+            Destroy(m_CurrentSpaceship.gameObject);
+            m_CurrentSpaceship = null;
+        }
+
+        InstantiateCurrentSpaceship(prevPosition, prevRotation, prevParent, false);
     }
     #endregion
 
@@ -74,7 +149,6 @@ public class SpaceshipManager : MonoBehaviour
 
         CurrentSpaceship.SetShipType(newType);
         SoundManager.Instance.PlaySelectShipSound();
-        OnShipTypeChanged?.Invoke();
 
         SaveSystem.Save();
     }
@@ -85,7 +159,6 @@ public class SpaceshipManager : MonoBehaviour
 
         CurrentSpaceship.SetShipColor(newColor);
         SoundManager.Instance.PlaySelectColorSound();
-        OnShipColorChanged?.Invoke();
 
         SaveSystem.Save();
     }
