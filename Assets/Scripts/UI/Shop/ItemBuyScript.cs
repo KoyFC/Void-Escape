@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Sirenix.OdinInspector;
 using System.Collections.Generic;
+using TMPro;
 
 public class ItemBuyScript : SerializedMonoBehaviour
 {
@@ -9,11 +10,13 @@ public class ItemBuyScript : SerializedMonoBehaviour
     {
         NotBought,
         Bought, // Also means the item can be equipped
+        Equipped,
         CannotAfford
     }
 
     #region Variables
     [SerializeField, Required, ChildGameObjectsOnly] private Button m_BuyButton;
+    [SerializeField, Required] private TextMeshProUGUI m_BuyButtonText;
     private Image m_BuyButtonImage;
 
     [SerializeField]
@@ -21,6 +24,7 @@ public class ItemBuyScript : SerializedMonoBehaviour
     {
         { BuyState.NotBought, Color.yellow },
         { BuyState.Bought, Color.green },
+        { BuyState.Equipped, Color.grey },
         { BuyState.CannotAfford, Color.red }
     };
 
@@ -110,13 +114,17 @@ public class ItemBuyScript : SerializedMonoBehaviour
 
         if (!m_BuyButton.gameObject.activeSelf) m_BuyButton.gameObject.SetActive(true);
 
-        if (item.CanAfford(CurrencyManager.Instance.Credits))
+        if (CurrentSpaceship.IsCurrentPart(item.Item))
         {
-            UpdateButtonState(BuyState.NotBought);
+            UpdateButtonState(BuyState.Equipped);
         }
         else if (GameManager.Instance.IsItemUnlocked(item.Item))
         {
             UpdateButtonState(BuyState.Bought);
+        }
+        else if (item.CanAfford(CurrencyManager.Instance.Credits))
+        {
+            UpdateButtonState(BuyState.NotBought);
         }
         else
         {
@@ -131,6 +139,22 @@ public class ItemBuyScript : SerializedMonoBehaviour
         if (m_BuyStateColors.TryGetValue(state, out Color buttonColor))
         {
             m_BuyButtonImage.color = buttonColor;
+
+            switch (state)
+            {
+                case BuyState.NotBought:
+                    m_BuyButtonText.text = "Buy";
+                    break;
+                case BuyState.Bought:
+                    m_BuyButtonText.text = "Equip";
+                    break;
+                case BuyState.Equipped:
+                    m_BuyButtonText.text = "Equipped";
+                    break;
+                case BuyState.CannotAfford:
+                    m_BuyButtonText.text = "Cannot Afford";
+                    break;
+            }
         }
         else
         {

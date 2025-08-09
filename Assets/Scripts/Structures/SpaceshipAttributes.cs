@@ -16,7 +16,7 @@ public static class CurrentSpaceship
     #region Properties
     public static string ShipType => m_ShipType;
     public static string ShipColor => m_ShipColor;
-    
+
     public static Vector3 SpawnOffset => shipDataSO.SpawnOffset;
     public static Vector3 ShieldOffset => shipDataSO.ShieldOffset;
     public static Vector3 ShieldScale => shipDataSO.ShieldScale;
@@ -38,5 +38,21 @@ public static class CurrentSpaceship
     {
         colorDataSO = SpaceshipRegistry.Instance.GetColorSO(newColor);
         m_ShipColor = newColor;
+    }
+    
+    public static bool IsCurrentPart(ItemDataSO item)
+    {
+        if (item == null) return false;
+
+        if (item.Type == ItemDataSO.ItemType.Ship && shipDataSO != null)
+        {
+            return shipDataSO == item;
+        }
+        else if (item.Type == ItemDataSO.ItemType.Color && colorDataSO != null)
+        {
+            return colorDataSO == item;
+        }
+
+        return false;
     }
 }

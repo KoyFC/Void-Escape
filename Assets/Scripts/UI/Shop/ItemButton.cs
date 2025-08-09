@@ -15,8 +15,11 @@ public class ItemButton : MonoBehaviour
     [SerializeField, ChildGameObjectsOnly] private Image m_ItemIcon;
 
     [Header("Bought Indicator")]
-    [SerializeField, ChildGameObjectsOnly] private GameObject m_ItemBoughtIndicator;
+    [SerializeField, ChildGameObjectsOnly] private GameObject m_ItemLockedIndicator;
     private bool m_ItemBought = false;
+
+    [Header("Equipped Indicator")]
+    [SerializeField, ChildGameObjectsOnly] private GameObject m_ItemEquippedIndicator;
     #endregion
 
     #region Properties
@@ -59,6 +62,12 @@ public class ItemButton : MonoBehaviour
             Debug.Log($"Item bought status for {m_CurrentItem.ItemName}: {m_ItemBought}", this);
         }
 
-        if (m_ItemBoughtIndicator != null) m_ItemBoughtIndicator.SetActive(m_ItemBought);
+        if (m_ItemLockedIndicator != null) m_ItemLockedIndicator.SetActive(!m_ItemBought);
+
+        if (m_ItemEquippedIndicator != null)
+        {
+            bool isEquipped = CurrentSpaceship.IsCurrentPart(m_CurrentItem.Item);
+            m_ItemEquippedIndicator.SetActive(isEquipped);
+        }
     }
 }

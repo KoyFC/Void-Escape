@@ -13731,7 +13731,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2c5c80235a6056449cf1925ebd0be9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_PlayOnStart: 0
+  m_PlayOnStart: 1
   m_StartDelay: 0
   m_Loop: 0
   m_LoopCount: 1

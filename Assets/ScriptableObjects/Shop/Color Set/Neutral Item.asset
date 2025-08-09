@@ -16,4 +16,4 @@ MonoBehaviour:
   m_ItemName: Neutral
   m_ItemIcon: {fileID: 0}
   m_ItemDescription: A color for your ship!
-  m_ItemPrice: 500
+  m_ItemPrice: 0
