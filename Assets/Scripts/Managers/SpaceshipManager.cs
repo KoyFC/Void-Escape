@@ -31,7 +31,7 @@ public class SpaceshipManager : MonoBehaviour
     #region Helper Methods
     public PlayerColorController InstantiateCurrentSpaceship(Vector3 position, Quaternion rotation, Transform parent = null)
     {
-        var currentSpaceShip = CurrentSpaceship.shipDataSO;
+        var currentSpaceShip = CurrentSpaceship.ShipDataSO;
 
         GameObject spaceshipPrefab = currentSpaceShip.Prefab;
         Vector3 spawnOffset = currentSpaceShip.SpawnOffset;

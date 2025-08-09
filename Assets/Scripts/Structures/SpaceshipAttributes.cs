@@ -5,21 +5,17 @@ using System;
 public static class CurrentSpaceship
 {
     #region Variables
-    public static ShipDataSO shipDataSO;
-    public static ColorDataSO colorDataSO;
-
-    // Used for saving and loading
-    private static string m_ShipType;
-    private static string m_ShipColor;
+    public static ShipDataSO ShipDataSO { get; private set; }
+    public static ColorDataSO ColorDataSO { get; private set; }
     #endregion
 
     #region Properties
-    public static string ShipType => m_ShipType;
-    public static string ShipColor => m_ShipColor;
+    public static string ShipType => ShipDataSO.ID;
+    public static string ShipColor => ColorDataSO.ID;
 
-    public static Vector3 SpawnOffset => shipDataSO.SpawnOffset;
-    public static Vector3 ShieldOffset => shipDataSO.ShieldOffset;
-    public static Vector3 ShieldScale => shipDataSO.ShieldScale;
+    public static Vector3 SpawnOffset => ShipDataSO.SpawnOffset;
+    public static Vector3 ShieldOffset => ShipDataSO.ShieldOffset;
+    public static Vector3 ShieldScale => ShipDataSO.ShieldScale;
     #endregion
 
     public static void Initialize(string type, string color)
@@ -30,27 +26,25 @@ public static class CurrentSpaceship
 
     public static void SetShipType(string newType)
     {
-        shipDataSO = SpaceshipRegistry.Instance.GetShipSO(newType);
-        m_ShipType = newType;
+        ShipDataSO = SpaceshipRegistry.Instance.GetShipSO(newType);
     }
 
     public static void SetShipColor(string newColor)
     {
-        colorDataSO = SpaceshipRegistry.Instance.GetColorSO(newColor);
-        m_ShipColor = newColor;
+        ColorDataSO = SpaceshipRegistry.Instance.GetColorSO(newColor);
     }
     
     public static bool IsCurrentPart(ItemDataSO item)
     {
         if (item == null) return false;
 
-        if (item.Type == ItemDataSO.ItemType.Ship && shipDataSO != null)
+        if (item.Type == ItemDataSO.ItemType.Ship && ShipDataSO != null)
         {
-            return shipDataSO == item;
+            return ShipDataSO == item;
         }
-        else if (item.Type == ItemDataSO.ItemType.Color && colorDataSO != null)
+        else if (item.Type == ItemDataSO.ItemType.Color && ColorDataSO != null)
         {
-            return colorDataSO == item;
+            return ColorDataSO == item;
         }
 
         return false;
