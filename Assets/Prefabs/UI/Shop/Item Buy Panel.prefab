@@ -196,13 +196,13 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
-    - Name: m_BuyStateColors
+    - Name: m_ButtonStateColors
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[ItemBuyScript+BuyState, Assembly-CSharp],[UnityEngine.Color,
-        UnityEngine.CoreModule]], mscorlib
+      Data: 0|System.Collections.Generic.Dictionary`2[[ItemBuyScript+ButtonState,
+        Assembly-CSharp],[UnityEngine.Color, UnityEngine.CoreModule]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[ItemBuyScript+BuyState,
+      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[ItemBuyScript+ButtonState,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -230,10 +230,10 @@ MonoBehaviour:
       Data: 1
     - Name: 
       Entry: 4
-      Data: 1
+      Data: 0.921568632
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.0156862754
     - Name: 
       Entry: 4
       Data: 1
@@ -281,13 +281,13 @@ MonoBehaviour:
       Data: UnityEngine.Color, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0.4490565
+      Data: 0.5
     - Name: 
       Entry: 4
-      Data: 0.4490565
+      Data: 0.5
     - Name: 
       Entry: 4
-      Data: 0.4490565
+      Data: 0.5
     - Name: 
       Entry: 4
       Data: 1
@@ -347,7 +347,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2319585307640626144}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
