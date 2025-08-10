@@ -47,7 +47,7 @@ public class MoveToTransformStep : SequenceStep
         if (m_Target == null || m_Destination == null) yield break;
         
         m_Target.DOMove(m_Destination.position, m_MoveTime).SetEase(m_MovementEaseType).SetUpdate(m_TimescaleIndependent);
-        m_Target.DORotate(m_Destination.rotation.eulerAngles, m_MoveTime).SetEase(m_RotationEaseType).SetUpdate(m_TimescaleIndependent);
+        // m_Target.DORotate(m_Destination.rotation.eulerAngles, m_MoveTime).SetEase(m_RotationEaseType).SetUpdate(m_TimescaleIndependent);
 
         yield return m_WaitForCompletion ? new WaitForSeconds(m_MoveTime) : null;
     }
