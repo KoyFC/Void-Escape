@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Pink
   m_EditorClassIdentifier: 
   m_UniqueID: 07d05406-7cb5-4ecd-b7f2-20eb7c3f25bb
+  m_ItemName: Pink
+  m_ItemIcon: {fileID: 0}
+  m_ItemDescription: A color for your ship!
+  m_ItemPrice: 500
   m_Tint: {r: 1, g: 0, b: 0.69373894, a: 1}
   m_HueShift: 0
   m_RoughnessColor: {r: 1, g: 1, b: 1, a: 1}

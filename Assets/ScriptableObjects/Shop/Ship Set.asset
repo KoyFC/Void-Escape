@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Ship Set
   m_EditorClassIdentifier: 
   m_Items:
-  - {fileID: 11400000, guid: 24f1c134568f814468fa444a07db0501, type: 2}
-  - {fileID: 11400000, guid: 47bfbba392121fe4293e2d4ab794c059, type: 2}
-  - {fileID: 11400000, guid: 23d30150f2ae43f43bf38eb74c6e9b34, type: 2}
-  - {fileID: 11400000, guid: 457eccfdd74d2c44ea6d18bba1928c49, type: 2}
+  - {fileID: 11400000, guid: f8a3f37e3e6c96a41b8ca858a8b3ca5d, type: 2}
+  - {fileID: 11400000, guid: 634d64b15324a2040bf3209e4f60dd4e, type: 2}
+  - {fileID: 11400000, guid: cb3934642b6cfee4ba46101200bb5334, type: 2}
+  - {fileID: 11400000, guid: 92e858bbaadf81e468a14e5ba42278ef, type: 2}
   m_DefaultItem: {fileID: 0}

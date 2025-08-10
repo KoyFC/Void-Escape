@@ -8,7 +8,7 @@ public class ItemButton : MonoBehaviour
 {
     #region Variables
     [Header("References")]
-    private ShopItemSO m_CurrentItem = null;
+    private ItemDataSO m_CurrentItem = null;
 
     [Header("UI Elements")]
     [SerializeField, ChildGameObjectsOnly] private TextMeshProUGUI m_ItemNameText;
@@ -23,7 +23,7 @@ public class ItemButton : MonoBehaviour
     #endregion
 
     #region Properties
-    public ShopItemSO CurrentItem
+    public ItemDataSO CurrentItem
     {
         get => m_CurrentItem;
         set
@@ -35,7 +35,7 @@ public class ItemButton : MonoBehaviour
     #endregion
 
     #region Events
-    public static event Action<ShopItemSO> OnItemSelected = null;
+    public static event Action<ItemDataSO> OnItemSelected = null;
     #endregion
 
     private void Awake()
@@ -72,26 +72,26 @@ public class ItemButton : MonoBehaviour
         if (m_ItemIcon != null) m_ItemIcon.sprite = m_CurrentItem.Icon;
 
         
-        m_ItemBought = GameData.IsItemUnlocked(m_CurrentItem.Item);
+        m_ItemBought = GameData.IsItemUnlocked(m_CurrentItem);
         // Debug.Log($"Item bought status for {m_CurrentItem.ItemName}: {m_ItemBought}", this);
 
         if (m_ItemLockedIndicator != null) m_ItemLockedIndicator.SetActive(!m_ItemBought);
 
         if (m_ItemEquippedIndicator != null)
         {
-            bool isEquipped = CurrentSpaceship.IsCurrentPart(m_CurrentItem.Item);
+            bool isEquipped = CurrentSpaceship.IsCurrentPart(m_CurrentItem);
             m_ItemEquippedIndicator.SetActive(isEquipped);
         }
     }
 
-    private void OnItemBought(ShopItemSO item)
+    private void OnItemBought(ItemDataSO item)
     {
-        if (item == null || m_CurrentItem == null || item.Item != m_CurrentItem.Item) return;
+        if (item == null || m_CurrentItem == null || item != m_CurrentItem) return;
 
         UpdateButtonUI();
     }
 
-    private void OnItemEquipped(ShopItemSO newItem, ShopItemSO previousItem)
+    private void OnItemEquipped(ItemDataSO newItem, ItemDataSO previousItem)
     {
         if (m_CurrentItem == null) return;
 

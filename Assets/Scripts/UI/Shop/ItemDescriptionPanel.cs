@@ -20,7 +20,7 @@ public class ItemDescriptionPanel : MonoBehaviour
         UpdateDescriptionUI(null); // Initialize with no item selected
     }
 
-    public void UpdateDescriptionUI(ShopItemSO item)
+    public void UpdateDescriptionUI(ItemDataSO item)
     {
         if (item == null)
         {

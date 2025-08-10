@@ -9,12 +9,12 @@ public class ShopController : MonoBehaviour
     [SerializeField, Required] private ItemBuyScript m_ItemBuyScript;
 
     [Header("Default Item Set")]
-    [SerializeField, Required] private ShopItemSetSO m_DefaultItemSet;
+    [SerializeField, Required] private ItemSetSO m_DefaultItemSet;
 
-    private ShopItemSetSO m_CurrentItemSet = null;
-    private ShopItemSO m_CurrentItem = null; // This is used to determine which item is going to be bought.
+    private ItemSetSO m_CurrentItemSet = null;
+    private ItemDataSO m_CurrentItem = null; // This is used to determine which item is going to be bought.
 
-    public ShopItemSO CurrentItem => m_CurrentItem;
+    public ItemDataSO CurrentItem => m_CurrentItem;
 
     private void Awake()
     {
@@ -32,7 +32,7 @@ public class ShopController : MonoBehaviour
         ItemButton.OnItemSelected -= OnItemSelected;
     }
 
-    private void OnItemSelected(ShopItemSO item)
+    private void OnItemSelected(ItemDataSO item)
     {
         if (m_CurrentItem == item)
         {
@@ -44,7 +44,7 @@ public class ShopController : MonoBehaviour
         m_ItemDescriptionPanel.UpdateDescriptionUI(item);
     }
 
-    public void ChangeItemSet(ShopItemSetSO itemSet) // Called from buttons in the UI to change the item set displayed in the shop.
+    public void ChangeItemSet(ItemSetSO itemSet) // Called from buttons in the UI to change the item set displayed in the shop.
     {
         if (itemSet == null)
         {

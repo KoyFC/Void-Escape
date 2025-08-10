@@ -14,14 +14,14 @@ public class ItemButtonSpawner : MonoBehaviour
     [SerializeField, Required] private ItemButton m_ItemButtonPrefab;
     private List<ItemButton> m_AllItemButtons = new List<ItemButton>();
     // This dictionary contains the item set as key and a list of buttons for that item set as value.
-    private Dictionary<ShopItemSetSO, List<ItemButton>> m_ItemSetButtons = new Dictionary<ShopItemSetSO, List<ItemButton>>();
+    private Dictionary<ItemSetSO, List<ItemButton>> m_ItemSetButtons = new Dictionary<ItemSetSO, List<ItemButton>>();
     #endregion
 
     #region Events
-    public static event Action<ShopItemSO> OnEquippedItemActivated = null;
+    public static event Action<ItemDataSO> OnEquippedItemActivated = null;
     #endregion
 
-    public void SetItemList(ShopItemSetSO itemSet)
+    public void SetItemList(ItemSetSO itemSet)
     {
         if (itemSet == null)
         {
@@ -32,7 +32,7 @@ public class ItemButtonSpawner : MonoBehaviour
         SetCurrentItemButtons(itemSet);
     }
 
-    private void SetCurrentItemButtons(ShopItemSetSO itemSet)
+    private void SetCurrentItemButtons(ItemSetSO itemSet)
     {
         // Disable all previous buttons
         DisableItemButtons();
@@ -46,7 +46,7 @@ public class ItemButtonSpawner : MonoBehaviour
                 {
                     button.gameObject.SetActive(true);
 
-                    if (CurrentSpaceship.IsCurrentPart(button.CurrentItem.Item))
+                    if (CurrentSpaceship.IsCurrentPart(button.CurrentItem))
                     {
                         OnEquippedItemActivated?.Invoke(button.CurrentItem);
                     }
@@ -70,7 +70,7 @@ public class ItemButtonSpawner : MonoBehaviour
         }
     }
 
-    private void SpawnItemButtons(ShopItemSetSO itemSet)
+    private void SpawnItemButtons(ItemSetSO itemSet)
     {
         Transform parentTransform = m_ParentTransform != null ? m_ParentTransform : transform;
 
@@ -79,7 +79,7 @@ public class ItemButtonSpawner : MonoBehaviour
             m_ItemSetButtons.Add(itemSet, new List<ItemButton>(itemSet.ItemList.Count));
         }
 
-        foreach (ShopItemSO item in itemSet.ItemList)
+        foreach (ItemDataSO item in itemSet.ItemList)
         {
             if (item == null)
             {
@@ -94,7 +94,7 @@ public class ItemButtonSpawner : MonoBehaviour
             m_AllItemButtons.Add(button);
             m_ItemSetButtons[itemSet].Add(button);
 
-            if (CurrentSpaceship.IsCurrentPart(item.Item))
+            if (CurrentSpaceship.IsCurrentPart(item))
             {
                 OnEquippedItemActivated?.Invoke(item);
             }

@@ -13,6 +13,13 @@ MonoBehaviour:
   m_Name: Bird
   m_EditorClassIdentifier: 
   m_UniqueID: 51c1a9f9-d354-4b59-9d19-e5bdbcb91109
+  m_ItemName: Bird
+  m_ItemIcon: {fileID: 0}
+  m_ItemDescription: 'The standard ship given to novice pilots.
+
+
+    Can fire lasers.'
+  m_ItemPrice: 0
   m_Prefab: {fileID: 2590961875585455753, guid: 5d81943a5d0b7eb4ab83ad585b835f55, type: 3}
   m_SpawnOffset: {x: 0, y: 0, z: 0}
   m_ShieldOffset: {x: 0, y: 0, z: 0}

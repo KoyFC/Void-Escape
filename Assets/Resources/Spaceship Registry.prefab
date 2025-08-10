@@ -44,14 +44,64 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe2e87be9dc1274a83af08554ce9c5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ShipTypes:
-  - {fileID: 11400000, guid: f8a3f37e3e6c96a41b8ca858a8b3ca5d, type: 2}
-  - {fileID: 11400000, guid: 634d64b15324a2040bf3209e4f60dd4e, type: 2}
-  - {fileID: 11400000, guid: cb3934642b6cfee4ba46101200bb5334, type: 2}
-  - {fileID: 11400000, guid: 92e858bbaadf81e468a14e5ba42278ef, type: 2}
-  m_ShipColors:
-  - {fileID: 11400000, guid: ea6ffa5b92da0c146868d71c8c6b16f0, type: 2}
-  - {fileID: 11400000, guid: c7dd86edcac8b0640b6ebbff6a50adad, type: 2}
-  - {fileID: 11400000, guid: ed25d13e10ba1f146a94ad8133dc389c, type: 2}
-  - {fileID: 11400000, guid: fc816194a378c464fb427d2e204e37b4, type: 2}
-  - {fileID: 11400000, guid: daf54419cba183641b3352aaea114958, type: 2}
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 11400000, guid: 098993a5cdad81c43ae2252a213567b2, type: 2}
+    - {fileID: 11400000, guid: c74ce2788c031194e94235bcd6293d4d, type: 2}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: m_ItemRegistry
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[ItemDataSO+ItemType, Assembly-CSharp],[ShopItemSetSO,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[ItemDataSO+ItemType,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 

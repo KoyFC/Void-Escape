@@ -29,13 +29,13 @@ public class ItemBuyScript : SerializedMonoBehaviour
         { ButtonState.CannotAfford, Color.red }
     };
 
-    private ShopItemSO m_CurrentItem = null, m_PreviousItem = null;
+    private ItemDataSO m_CurrentItem = null, m_PreviousItem = null;
     private ButtonState m_CurrentButtonState;
     #endregion
 
     #region Events
-    public static event Action<ShopItemSO> OnItemBought = null;
-    public static event Action<ShopItemSO, ShopItemSO> OnItemEquipped = null;
+    public static event Action<ItemDataSO> OnItemBought = null;
+    public static event Action<ItemDataSO, ItemDataSO> OnItemEquipped = null;
     #endregion
 
     private void Awake()
@@ -60,7 +60,7 @@ public class ItemBuyScript : SerializedMonoBehaviour
         ItemButtonSpawner.OnEquippedItemActivated -= (item) => m_CurrentItem = item;
     }
 
-    private void OnItemSelected(ShopItemSO item)
+    private void OnItemSelected(ItemDataSO item)
     {
         m_PreviousItem = m_CurrentItem;
         m_CurrentItem = item;
@@ -107,7 +107,7 @@ public class ItemBuyScript : SerializedMonoBehaviour
         Debug.Log("Buying item: " + m_CurrentItem.ItemName, this);
 
         GameData.Credits.Remove(m_CurrentItem.Price);
-        GameData.UnlockData(m_CurrentItem.Item);
+        GameData.UnlockData(m_CurrentItem);
 
         CheckAndUpdateButtonState(m_CurrentItem);
 
@@ -119,20 +119,7 @@ public class ItemBuyScript : SerializedMonoBehaviour
     {
         Debug.Log("Equipping item: " + m_CurrentItem.ItemName, this);
 
-        ItemDataSO itemData = m_CurrentItem.Item;
-        if (itemData.Type == ItemDataSO.ItemType.Ship)
-        {
-            CurrentSpaceship.SetShipType(itemData.ID);
-        }
-        else if (itemData.Type == ItemDataSO.ItemType.Color)
-        {
-            CurrentSpaceship.SetShipColor(itemData.ID);
-        }
-        else
-        {
-            Debug.LogWarning("Invalid item type for equipping: " + itemData.Type, this);
-            return;
-        }
+        CurrentSpaceship.SetPart(m_CurrentItem.ID, m_CurrentItem.Type);
 
         CheckAndUpdateButtonState(m_CurrentItem);
 
@@ -153,7 +140,7 @@ public class ItemBuyScript : SerializedMonoBehaviour
     #endregion
 
     #region Button Update
-    public void CheckAndUpdateButtonState(ShopItemSO item)
+    public void CheckAndUpdateButtonState(ItemDataSO item)
     {
         if (item == null)
         {
@@ -163,11 +150,11 @@ public class ItemBuyScript : SerializedMonoBehaviour
 
         if (!m_BuyButton.gameObject.activeSelf) m_BuyButton.gameObject.SetActive(true);
 
-        if (CurrentSpaceship.IsCurrentPart(item.Item))
+        if (CurrentSpaceship.IsCurrentPart(item))
         {
             UpdateButtonState(ButtonState.Equipped);
         }
-        else if (GameData.IsItemUnlocked(item.Item))
+        else if (GameData.IsItemUnlocked(item))
         {
             UpdateButtonState(ButtonState.Bought);
         }

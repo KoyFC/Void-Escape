@@ -15,8 +15,6 @@ public class SpaceshipManager : MonoBehaviour
 
     #region Events
     public static event Action<Transform> OnSpaceshipInstantiated = null;
-    // public event Action OnShipTypeChanged = null;
-    // public event Action OnShipColorChanged = null;
     #endregion
 
     #region Main Methods
@@ -44,17 +42,17 @@ public class SpaceshipManager : MonoBehaviour
     }
 
     #region Shop Item Management
-    private void OnShopItemSelected(ShopItemSO item)
+    private void OnShopItemSelected(ItemDataSO item)
     {
         if (item == null) return;
 
-        if (item.Item.Type == ItemDataSO.ItemType.Ship)
+        if (item.Type == ItemDataSO.ItemType.Ship)
         {
-            InstantiateSpaceshipByShip(item.Item as ShipDataSO, m_CurrentSpaceship.position, m_CurrentSpaceship.rotation, m_CurrentSpaceship.parent, false);
+            InstantiateSpaceshipByShip(item as ShipDataSO, m_CurrentSpaceship.position, m_CurrentSpaceship.rotation, m_CurrentSpaceship.parent, false);
         }
-        else if (item.Item.Type == ItemDataSO.ItemType.Color)
+        else if (item.Type == ItemDataSO.ItemType.Color)
         {
-            m_CurrentSpaceship.GetComponent<PlayerColorController>()?.SetColors(item.Item as ColorDataSO);
+            m_CurrentSpaceship.GetComponent<PlayerColorController>()?.SetColors(item as ColorDataSO);
         }
     }
     #endregion
@@ -145,9 +143,9 @@ public class SpaceshipManager : MonoBehaviour
 
     private void ChangeCurrentSpaceshipType(string newType)
     {
-        if (newType == CurrentSpaceship.ShipType) return;
+        // if (newType == CurrentSpaceship.ShipType) return;
 
-        CurrentSpaceship.SetShipType(newType);
+        CurrentSpaceship.SetPart(newType, ItemDataSO.ItemType.Ship);
         SoundManager.Instance.PlaySelectShipSound();
 
         SaveSystem.Save();
@@ -155,9 +153,9 @@ public class SpaceshipManager : MonoBehaviour
 
     private void ChangeCurrentSpaceshipColor(string newColor)
     {
-        if (newColor == CurrentSpaceship.ShipColor) return;
+        // if (newColor == CurrentSpaceship.ShipColor) return;
 
-        CurrentSpaceship.SetShipColor(newColor);
+        CurrentSpaceship.SetPart(newColor, ItemDataSO.ItemType.Color);
         SoundManager.Instance.PlaySelectColorSound();
 
         SaveSystem.Save();

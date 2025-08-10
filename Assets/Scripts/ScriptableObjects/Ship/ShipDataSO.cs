@@ -1,17 +1,17 @@
 using UnityEngine;
+using Sirenix.OdinInspector;
 
 [CreateAssetMenu(fileName = "Ship Data", menuName = "Scriptable Objects/Ship Data", order = 1)]
 public class ShipDataSO : ItemDataSO
 {
     #region Variables
     [Header("Ship Data")]
-    [SerializeField] private GameObject m_Prefab = null;
-    [SerializeField] private Vector3 m_SpawnOffset = Vector3.zero;
+    [BoxGroup("Ship Data", order: 0), SerializeField] private GameObject m_Prefab = null;
+    [BoxGroup("Ship Data"), SerializeField] private Vector3 m_SpawnOffset = Vector3.zero;
 
     [Header("Shield Settings")]
-    [SerializeField] private Vector3 m_ShieldOffset = Vector3.zero;
-    [SerializeField] private Vector3 m_ShieldScale = Vector3.one;
-    // [SerializeField] private Sprite m_ShipSprite = null;
+    [BoxGroup("Ship Data"), SerializeField] private Vector3 m_ShieldOffset = Vector3.zero;
+    [BoxGroup("Ship Data"), SerializeField] private Vector3 m_ShieldScale = Vector3.one;
     #endregion
 
     #region Properties

@@ -12,20 +12,42 @@ public abstract class ItemDataSO : ScriptableObject
     #region  Variables
     [Header("Item Data")]
     [SerializeField, ReadOnly] private string m_UniqueID = string.Empty;
-    // [SerializeField] protected int m_Price;
+
+    [Header("Item Details")]
+    [BoxGroup("Shop Info", order: 1), SerializeField] private string m_ItemName = string.Empty;
+    [BoxGroup("Shop Info"), SerializeField] private Sprite m_ItemIcon;
+    [BoxGroup("Shop Info"), SerializeField, TextArea(10, 30)] private string m_ItemDescription = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
+    [BoxGroup("Shop Info"), SerializeField, Min(0)] private int m_ItemPrice = 0;
     #endregion
 
     #region Properties
     public abstract ItemType Type { get; }
     public string ID => m_UniqueID;
-    // public int Price => m_Price;
+
+    public string ItemName => m_ItemName;
+    public Sprite Icon => m_ItemIcon;
+    public string ItemDescription => m_ItemDescription;
+
+    public int Price => m_ItemPrice;
     #endregion
-    
+
     private void OnValidate()
-{
-    if (string.IsNullOrEmpty(m_UniqueID))
     {
-        m_UniqueID = System.Guid.NewGuid().ToString();
+        if (string.IsNullOrEmpty(m_UniqueID))
+        {
+            m_UniqueID = System.Guid.NewGuid().ToString();
+        }
+
+        if (string.IsNullOrEmpty(m_ItemName))
+        {
+            m_ItemName = name;
+        }
     }
-}
+    
+    #region Methods
+    public bool CanAfford(int availableCredits)
+    {
+        return availableCredits >= m_ItemPrice;
+    }
+    #endregion
 }

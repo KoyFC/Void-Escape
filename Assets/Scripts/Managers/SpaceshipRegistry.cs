@@ -1,6 +1,8 @@
 using UnityEngine;
+using System.Collections.Generic;
+using Sirenix.OdinInspector;
 
-public class SpaceshipRegistry : MonoBehaviour
+public class SpaceshipRegistry : SerializedMonoBehaviour
 {
     #region Singleton
     private static SpaceshipRegistry m_Instance = null;
@@ -38,8 +40,7 @@ public class SpaceshipRegistry : MonoBehaviour
 
     #region Variables
     [Header("Spaceship Registry")]
-    [SerializeField] private ShipDataSO[] m_ShipTypes = null;
-    [SerializeField] private ColorDataSO[] m_ShipColors = null;
+    [SerializeField] private Dictionary<ItemDataSO.ItemType, ItemSetSO> m_ItemRegistry = new();
     #endregion
 
     #region Unity Methods
@@ -58,25 +59,16 @@ public class SpaceshipRegistry : MonoBehaviour
     #endregion
 
     #region Getters
-    public ShipDataSO GetShipSO(string shipType)
+    public ItemDataSO GetItemSO(string itemID, ItemDataSO.ItemType itemType)
     {
-        foreach (ShipDataSO ship in m_ShipTypes)
+        if (m_ItemRegistry.TryGetValue(itemType, out ItemSetSO itemSet))
         {
-            if (ship.ID == shipType)
+            foreach (var item in itemSet.ItemList)
             {
-                return ship;
-            }
-        }
-        return null;
-    }
-
-    public ColorDataSO GetColorSO(string shipColor)
-    {
-        foreach (ColorDataSO color in m_ShipColors)
-        {
-            if (color.ID == shipColor)
-            {
-                return color;
+                if (item.ID == itemID)
+                {
+                    return item;
+                }
             }
         }
         return null;

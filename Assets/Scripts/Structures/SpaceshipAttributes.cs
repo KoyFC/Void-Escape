@@ -18,22 +18,43 @@ public static class CurrentSpaceship
     public static Vector3 ShieldScale => ShipDataSO.ShieldScale;
     #endregion
 
-    public static void Initialize(string type, string color)
+    public static void Initialize(string ship, string color)
     {
-        SetShipType(type);
-        SetShipColor(color);
+        SetPart(ship, ItemDataSO.ItemType.Ship);
+        SetPart(color, ItemDataSO.ItemType.Color);
     }
 
-    public static void SetShipType(string newType)
+    public static void SetPart(string partID, ItemDataSO.ItemType partType)
     {
-        ShipDataSO = SpaceshipRegistry.Instance.GetShipSO(newType);
+        ItemDataSO part = SpaceshipRegistry.Instance.GetItemSO(partID, partType);
+        if (part == null) return;
+
+        if (partType == ItemDataSO.ItemType.Ship)
+        {
+            if (ShipDataSO != null && ShipDataSO.ID == partID) return;
+            ShipDataSO = part as ShipDataSO;
+        }
+        else if (partType == ItemDataSO.ItemType.Color)
+        {
+            if (ColorDataSO != null && ColorDataSO.ID == partID) return;
+            ColorDataSO = part as ColorDataSO;
+        }
+        else
+        {
+            Debug.LogWarning("Invalid part type for spaceship.");
+        }
     }
 
-    public static void SetShipColor(string newColor)
-    {
-        ColorDataSO = SpaceshipRegistry.Instance.GetColorSO(newColor);
-    }
-    
+    // public static void SetShipType(string newType)
+    // {
+    //     ShipDataSO = SpaceshipRegistry.Instance.GetShipSO(newType);
+    // }
+
+    // public static void SetShipColor(string newColor)
+    // {
+    //     ColorDataSO = SpaceshipRegistry.Instance.GetColorSO(newColor);
+    // }
+
     public static bool IsCurrentPart(ItemDataSO item)
     {
         if (item == null) return false;
