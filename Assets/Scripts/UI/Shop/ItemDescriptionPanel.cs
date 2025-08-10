@@ -34,7 +34,22 @@ public class ItemDescriptionPanel : MonoBehaviour
 
         if (m_ItemNameText != null) m_ItemNameText.text = item.ItemName;
         if (m_ItemDescriptionText != null) m_ItemDescriptionText.text = item.ItemDescription;
-        if (m_ItemPriceText != null) m_ItemPriceText.text = item.Price.ToString() + " Credits";
+
+        if (m_ItemPriceText != null)
+        {
+            if (item.Price <= 0)
+                m_ItemPriceText.text = "Free";
+            else if (item.Price == 1)
+                m_ItemPriceText.text = "1 Credit";
+            else
+                m_ItemPriceText.text = item.Price.ToString() + " Credits";
+
+            if (item.CanAfford(CurrencyManager.Instance.Credits))
+                m_ItemPriceText.color = Color.green;
+            else
+                m_ItemPriceText.color = Color.red;
+        }
+
         if (m_ItemIconImage != null) m_ItemIconImage.sprite = item.Icon;
     }
 }

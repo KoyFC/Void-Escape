@@ -11,7 +11,7 @@ public class ShopItemSO : ScriptableObject
     [SerializeField, TextArea(10, 30)] private string m_ItemDescription = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
 
     [Header("Item Cost")]
-    [SerializeField] private int m_ItemPrice = 0;
+    [SerializeField, Min(0)] private int m_ItemPrice = 0;
     #endregion
 
     #region Properties
