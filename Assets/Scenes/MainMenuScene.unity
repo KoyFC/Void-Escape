@@ -1443,7 +1443,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1210338050}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
@@ -2612,7 +2612,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1210338050}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
@@ -2890,7 +2890,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1210338050}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
@@ -6301,7 +6301,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1210338050}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
@@ -9999,40 +9999,6 @@ MonoBehaviour:
   m_TargetFramerateDropdown: {fileID: 560003063}
   m_MotionControlsDropdown: {fileID: 1582519426}
   m_DynamicResolutionDropdown: {fileID: 952102245}
-  m_ShipTypeSettingsButtons:
-  - shipType: 0
-    button: {fileID: 1927511959}
-    iconObject: {fileID: 1568210846}
-    iconImage: {fileID: 1568210848}
-  - shipType: 1
-    button: {fileID: 1489747750}
-    iconObject: {fileID: 119607310}
-    iconImage: {fileID: 119607312}
-  - shipType: 2
-    button: {fileID: 506643109}
-    iconObject: {fileID: 397948040}
-    iconImage: {fileID: 397948042}
-  - shipType: 3
-    button: {fileID: 21126525}
-    iconObject: {fileID: 1477682749}
-    iconImage: {fileID: 1477682751}
-  m_ShipColorSettingsButtons:
-  - shipColor: 0
-    button: {fileID: 36180333}
-    iconObject: {fileID: 1736858130}
-    iconImage: {fileID: 1736858133}
-  - shipColor: 1
-    button: {fileID: 1581829146}
-    iconObject: {fileID: 1854833838}
-    iconImage: {fileID: 1854833841}
-  - shipColor: 2
-    button: {fileID: 567342124}
-    iconObject: {fileID: 698077561}
-    iconImage: {fileID: 698077564}
-  - shipColor: 3
-    button: {fileID: 311027178}
-    iconObject: {fileID: 861678000}
-    iconImage: {fileID: 861678003}
 --- !u!4 &903250277
 Transform:
   m_ObjectHideFlags: 0
@@ -11042,7 +11008,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1210338050}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
@@ -13445,78 +13411,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1208844209}
   m_CullTransparentMesh: 1
---- !u!1 &1210338049
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1210338051}
-  - component: {fileID: 1210338050}
-  m_Layer: 0
-  m_Name: Shop Manager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1210338050
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1210338049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b446678f2abd97409771a5852a5d480, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_ShipTypeShopButtons:
-  - shipType: 1
-    button: {fileID: 0}
-    iconObject: {fileID: 0}
-    iconImage: {fileID: 0}
-  - shipType: 2
-    button: {fileID: 0}
-    iconObject: {fileID: 0}
-    iconImage: {fileID: 0}
-  - shipType: 3
-    button: {fileID: 0}
-    iconObject: {fileID: 0}
-    iconImage: {fileID: 0}
-  m_ShipColorShopButtons:
-  - shipColor: 1
-    button: {fileID: 0}
-    iconObject: {fileID: 0}
-    iconImage: {fileID: 0}
-  - shipColor: 2
-    button: {fileID: 0}
-    iconObject: {fileID: 0}
-    iconImage: {fileID: 0}
-  - shipColor: 3
-    button: {fileID: 0}
-    iconObject: {fileID: 0}
-    iconImage: {fileID: 0}
-  m_CartImage: {fileID: -53500078, guid: 20720c7f609ea9b42a5eb7dcc76d3e36, type: 3}
-  m_SoldImage: {fileID: -1093671998, guid: ab104ee4115d9a541a5ae7506ad13db9, type: 3}
---- !u!4 &1210338051
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1210338049}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1215329060
 GameObject:
   m_ObjectHideFlags: 0
@@ -18419,7 +18313,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: v0.32.1
+  m_text: v0.32.2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
@@ -19634,6 +19528,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1016594725}
+        m_TargetAssemblyTypeName: ShopController, Assembly-CSharp
+        m_MethodName: ResetShip
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_Steps:
   - rid: 9107499100319252572
   - rid: 9107499100319252583
@@ -20829,7 +20735,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1210338050}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopManager, Assembly-CSharp
         m_MethodName: UnlockData
         m_Mode: 2
@@ -24264,7 +24170,6 @@ SceneRoots:
   - {fileID: 6189251973324598724}
   - {fileID: 1386254056287334798}
   - {fileID: 903250277}
-  - {fileID: 1210338051}
   - {fileID: 6211867105333800816}
   - {fileID: 1660173991}
   - {fileID: 1155756175}

@@ -38,10 +38,6 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private TMP_Dropdown m_TargetFramerateDropdown = null;
     [SerializeField] private TMP_Dropdown m_MotionControlsDropdown = null;
     [SerializeField] private TMP_Dropdown m_DynamicResolutionDropdown = null;
-
-    [Space]
-    [SerializeField] private ShipTypeButton[] m_ShipTypeSettingsButtons = null;
-    [SerializeField] private ShipColorButton[] m_ShipColorSettingsButtons = null;
     #endregion
 
     #region Main Methods
@@ -61,7 +57,6 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
-        // UpdateLeaderboard(SaveSystem.m_SaveData.leaderboardData);
         UpdateLeaderboard();
 
         InstantiateSpaceship();
@@ -76,22 +71,11 @@ public class MainMenuManager : MonoBehaviour
 
     private void OnEnable()
     {
-        // CurrencyManager.Instance.OnCreditsChanged += UpdateCreditText;
-        // UpdateCreditText(CurrencyManager.Instance.Credits);
-
-        // ShopManager.Instance.OnDataUnlocked += UpdateShipTypeLocks;
-        // ShopManager.Instance.OnDataUnlocked += UpdateShipColorLocks;
-
         SpaceshipManager.OnSpaceshipInstantiated += (spaceship) => m_Spaceship = spaceship;
     }
 
     private void OnDisable()
     {
-        // CurrencyManager.Instance.OnCreditsChanged -= UpdateCreditText;
-
-        // ShopManager.Instance.OnDataUnlocked -= UpdateShipTypeLocks;
-        // ShopManager.Instance.OnDataUnlocked -= UpdateShipColorLocks;
-
         SpaceshipManager.OnSpaceshipInstantiated -= (spaceship) => m_Spaceship = spaceship;
     }
     #endregion
@@ -119,65 +103,7 @@ public class MainMenuManager : MonoBehaviour
         UpdateTargetFramerateDropdown();
         UpdateMotionControlsDropdown();
         UpdateDynamicResolutionDropdown();
-
-        // UpdateShipTypeLocks();
-        // UpdateShipColorLocks();
     }
-
-    // Locks for the select screen, not the shop
-    // private void UpdateShipTypeLocks()
-    // {
-    //     for (int i = 0; i < m_ShipTypeSettingsButtons.Length; i++)
-    //     {
-    //         ShipTypeButton button = m_ShipTypeSettingsButtons[i];
-
-    //         if (GameData.UnlockedShips.Contains(button.shipType))
-    //         { // Can interact with the button
-    //             button.iconImage.enabled = false;
-    //             button.iconImage.raycastTarget = false;
-    //             button.button.interactable = true;
-
-    //             foreach (Transform child in button.iconObject.transform)
-    //             {
-    //                 child.gameObject.SetActive(false);
-    //             }
-    //         }
-    //         else
-    //         { // Cannot interact with the button
-    //             button.iconImage.enabled = true;
-    //             button.iconImage.raycastTarget = true;
-    //             button.button.interactable = false;
-
-    //             foreach (Transform child in button.iconObject.transform)
-    //             {
-    //                 child.gameObject.SetActive(true);
-    //             }
-    //         }
-    //         m_ShipTypeSettingsButtons[i] = button;
-    //     }
-    // }
-
-    // private void UpdateShipColorLocks()
-    // {
-    //     for (int i = 0; i < m_ShipColorSettingsButtons.Length; i++)
-    //     {
-    //         ShipColorButton button = m_ShipColorSettingsButtons[i];
-
-    //         if (i < GameData.UnlockedColors.Count && GameData.UnlockedColors.Contains(button.shipColor))
-    //         { // Can interact
-    //             button.iconImage.enabled = false;
-    //             button.iconImage.raycastTarget = false;
-    //             button.button.interactable = true;
-    //         }
-    //         else
-    //         { // Cannot interact
-    //             button.iconImage.enabled = true;
-    //             button.iconImage.raycastTarget = true;
-    //             button.button.interactable = false;
-    //         }
-    //         m_ShipColorSettingsButtons[i] = button;
-    //     }
-    // }
     #endregion
 
     #region Settings UI Updates
@@ -236,9 +162,6 @@ public class MainMenuManager : MonoBehaviour
 
     private void UpdateLeaderboard()
     {
-        // Sorting
-        // data.leaderboard = data.leaderboard.OrderByDescending(score => score.score).ToList();
-
         StringBuilder sb = new();
         List<PlayerScore> leaderboard = GameData.Leaderboard;
 

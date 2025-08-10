@@ -47,7 +47,7 @@ public class MenuEventSystemHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        if (ShopManager.Instance != null) ShopManager.Instance.SetEventSystemHandler(this);
+        // if (ShopManager.Instance != null) ShopManager.Instance.SetEventSystemHandler(this);
 
         m_NavigationReference.action.performed += OnNavigate;
 

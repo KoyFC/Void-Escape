@@ -194,7 +194,7 @@ public class LeaderboardData
         m_Leaderboard = m_Leaderboard.OrderByDescending(s => s.score).ToList();
     }
 
-    public void AddScore(string playerName, int score)
+    public void AddScore(int score, string playerName)
     {
         PlayerScore newScore = new PlayerScore(playerName, score);
         AddScore(newScore);

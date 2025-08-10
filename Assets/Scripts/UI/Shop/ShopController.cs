@@ -66,6 +66,11 @@ public class ShopController : MonoBehaviour
 
         m_ItemBuyScript.CheckAndUpdateButtonState(itemSet.DefaultItem);
 
+        ResetShip();
+    }
+
+    public void ResetShip()
+    {
         SpaceshipManager.Instance.ResetSpaceship();
     }
 }
