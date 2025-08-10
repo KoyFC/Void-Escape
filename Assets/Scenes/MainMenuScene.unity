@@ -12803,7 +12803,7 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 098993a5cdad81c43ae2252a213567b2, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ShopItemSetSO, Assembly-CSharp
+          m_ObjectArgumentAssemblyTypeName: ItemSetSO, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -17844,7 +17844,7 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: c74ce2788c031194e94235bcd6293d4d, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ShopItemSetSO, Assembly-CSharp
+          m_ObjectArgumentAssemblyTypeName: ItemSetSO, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -18313,7 +18313,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: v0.33.0
+  m_text: v0.33.0a
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}

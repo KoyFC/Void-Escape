@@ -24,7 +24,7 @@ MonoBehaviour:
 
     <i>Wait, who wrote this? You can''t even
     find any air in space!</i>'
-  m_ItemPrice: 0
+  m_ItemPrice: 700
   m_Prefab: {fileID: 212329997069218202, guid: f88313ee983712f4aaee8913fc38e7fb, type: 3}
   m_SpawnOffset: {x: 0, y: 0.5, z: 0}
   m_ShieldOffset: {x: 0, y: 0, z: 0}

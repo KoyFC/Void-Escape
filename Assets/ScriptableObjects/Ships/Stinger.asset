@@ -16,7 +16,7 @@ MonoBehaviour:
   m_ItemName: Stinger
   m_ItemIcon: {fileID: 0}
   m_ItemDescription: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  m_ItemPrice: 0
+  m_ItemPrice: 500
   m_Prefab: {fileID: 5061587511365736196, guid: 60c16202da2ad224bbc4000479b05475, type: 3}
   m_SpawnOffset: {x: 0, y: -2.2, z: 0}
   m_ShieldOffset: {x: 0, y: 2.25, z: 0}
