@@ -45,7 +45,7 @@ public class DynamicResolutionTest : MonoBehaviour
 
     void Start()
     {
-        if (!GameManager.Instance.DynamicResolutionActive) Destroy(this); // We don't want to use this script if the dynamic resolution setting is not active
+        if (!GameData.Settings.DynamicResolution) Destroy(this); // We don't want to use this script if the dynamic resolution setting is not active
 
         SetResolution(m_Width, m_Height, m_FullScreen); // We set the initial resolution of the game to the current screen resolution
     }

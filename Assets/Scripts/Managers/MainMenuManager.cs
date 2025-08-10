@@ -6,6 +6,7 @@ using System.Linq;
 using System.Collections;
 using TMPro;
 using DG.Tweening;
+using System.Collections.Generic;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -60,7 +61,8 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
-        UpdateLeaderboard(SaveSystem.m_SaveData.leaderboardData);
+        // UpdateLeaderboard(SaveSystem.m_SaveData.leaderboardData);
+        UpdateLeaderboard();
 
         InstantiateSpaceship();
         UpdateAllUIElements();
@@ -74,21 +76,21 @@ public class MainMenuManager : MonoBehaviour
 
     private void OnEnable()
     {
-        CurrencyManager.Instance.OnCreditsChanged += UpdateCreditText;
-        UpdateCreditText(CurrencyManager.Instance.Credits);
+        // CurrencyManager.Instance.OnCreditsChanged += UpdateCreditText;
+        // UpdateCreditText(CurrencyManager.Instance.Credits);
 
-        ShopManager.Instance.OnDataUnlocked += UpdateShipTypeLocks;
-        ShopManager.Instance.OnDataUnlocked += UpdateShipColorLocks;
+        // ShopManager.Instance.OnDataUnlocked += UpdateShipTypeLocks;
+        // ShopManager.Instance.OnDataUnlocked += UpdateShipColorLocks;
 
         SpaceshipManager.OnSpaceshipInstantiated += (spaceship) => m_Spaceship = spaceship;
     }
 
     private void OnDisable()
     {
-        CurrencyManager.Instance.OnCreditsChanged -= UpdateCreditText;
+        // CurrencyManager.Instance.OnCreditsChanged -= UpdateCreditText;
 
-        ShopManager.Instance.OnDataUnlocked -= UpdateShipTypeLocks;
-        ShopManager.Instance.OnDataUnlocked -= UpdateShipColorLocks;
+        // ShopManager.Instance.OnDataUnlocked -= UpdateShipTypeLocks;
+        // ShopManager.Instance.OnDataUnlocked -= UpdateShipColorLocks;
 
         SpaceshipManager.OnSpaceshipInstantiated -= (spaceship) => m_Spaceship = spaceship;
     }
@@ -112,70 +114,70 @@ public class MainMenuManager : MonoBehaviour
     #region UI Methods
     private void UpdateAllUIElements()
     {
-        m_InputField.text = GameManager.Instance.CurrentName;
+        m_InputField.text = GameData.CurrentName;
 
         UpdateTargetFramerateDropdown();
         UpdateMotionControlsDropdown();
         UpdateDynamicResolutionDropdown();
 
-        UpdateShipTypeLocks();
-        UpdateShipColorLocks();
+        // UpdateShipTypeLocks();
+        // UpdateShipColorLocks();
     }
 
     // Locks for the select screen, not the shop
-    private void UpdateShipTypeLocks()
-    {
-        for (int i = 0; i < m_ShipTypeSettingsButtons.Length; i++)
-        {
-            ShipTypeButton button = m_ShipTypeSettingsButtons[i];
+    // private void UpdateShipTypeLocks()
+    // {
+    //     for (int i = 0; i < m_ShipTypeSettingsButtons.Length; i++)
+    //     {
+    //         ShipTypeButton button = m_ShipTypeSettingsButtons[i];
 
-            if (GameManager.Instance.UnlockedShips.Contains(button.shipType))
-            { // Can interact with the button
-                button.iconImage.enabled = false;
-                button.iconImage.raycastTarget = false;
-                button.button.interactable = true;
+    //         if (GameData.UnlockedShips.Contains(button.shipType))
+    //         { // Can interact with the button
+    //             button.iconImage.enabled = false;
+    //             button.iconImage.raycastTarget = false;
+    //             button.button.interactable = true;
 
-                foreach (Transform child in button.iconObject.transform)
-                {
-                    child.gameObject.SetActive(false);
-                }
-            }
-            else
-            { // Cannot interact with the button
-                button.iconImage.enabled = true;
-                button.iconImage.raycastTarget = true;
-                button.button.interactable = false;
+    //             foreach (Transform child in button.iconObject.transform)
+    //             {
+    //                 child.gameObject.SetActive(false);
+    //             }
+    //         }
+    //         else
+    //         { // Cannot interact with the button
+    //             button.iconImage.enabled = true;
+    //             button.iconImage.raycastTarget = true;
+    //             button.button.interactable = false;
 
-                foreach (Transform child in button.iconObject.transform)
-                {
-                    child.gameObject.SetActive(true);
-                }
-            }
-            m_ShipTypeSettingsButtons[i] = button;
-        }
-    }
+    //             foreach (Transform child in button.iconObject.transform)
+    //             {
+    //                 child.gameObject.SetActive(true);
+    //             }
+    //         }
+    //         m_ShipTypeSettingsButtons[i] = button;
+    //     }
+    // }
 
-    private void UpdateShipColorLocks()
-    {
-        for (int i = 0; i < m_ShipColorSettingsButtons.Length; i++)
-        {
-            ShipColorButton button = m_ShipColorSettingsButtons[i];
+    // private void UpdateShipColorLocks()
+    // {
+    //     for (int i = 0; i < m_ShipColorSettingsButtons.Length; i++)
+    //     {
+    //         ShipColorButton button = m_ShipColorSettingsButtons[i];
 
-            if (i < GameManager.Instance.UnlockedColors.Count && GameManager.Instance.UnlockedColors.Contains(button.shipColor))
-            { // Can interact
-                button.iconImage.enabled = false;
-                button.iconImage.raycastTarget = false;
-                button.button.interactable = true;
-            }
-            else
-            { // Cannot interact
-                button.iconImage.enabled = true;
-                button.iconImage.raycastTarget = true;
-                button.button.interactable = false;
-            }
-            m_ShipColorSettingsButtons[i] = button;
-        }
-    }
+    //         if (i < GameData.UnlockedColors.Count && GameData.UnlockedColors.Contains(button.shipColor))
+    //         { // Can interact
+    //             button.iconImage.enabled = false;
+    //             button.iconImage.raycastTarget = false;
+    //             button.button.interactable = true;
+    //         }
+    //         else
+    //         { // Cannot interact
+    //             button.iconImage.enabled = true;
+    //             button.iconImage.raycastTarget = true;
+    //             button.button.interactable = false;
+    //         }
+    //         m_ShipColorSettingsButtons[i] = button;
+    //     }
+    // }
     #endregion
 
     #region Settings UI Updates
@@ -206,11 +208,11 @@ public class MainMenuManager : MonoBehaviour
 
     private void UpdateMotionControlsDropdown()
     {
-        if (GameManager.Instance.MotionControls && !GameManager.Instance.TouchControls) // Gyro
+        if (GameData.Settings.MotionControls && !GameData.Settings.TouchControls) // Gyro
         {
             m_MotionControlsDropdown.value = 0;
         }
-        else if (!GameManager.Instance.MotionControls && GameManager.Instance.TouchControls) // Touch
+        else if (!GameData.Settings.MotionControls && GameData.Settings.TouchControls) // Touch
         {
             m_MotionControlsDropdown.value = 1;
         }
@@ -222,7 +224,7 @@ public class MainMenuManager : MonoBehaviour
 
     private void UpdateDynamicResolutionDropdown()
     {
-        m_DynamicResolutionDropdown.value = GameManager.Instance.DynamicResolutionActive ? 1 : 0;
+        m_DynamicResolutionDropdown.value = GameData.Settings.DynamicResolution ? 1 : 0;
     }
     #endregion
 
@@ -232,26 +234,27 @@ public class MainMenuManager : MonoBehaviour
         m_CreditText.text = newCredits.ToString() + (newCredits == 1 ? " credit" : " credits");
     }
 
-    private void UpdateLeaderboard(LeaderboardSaveData data)
+    private void UpdateLeaderboard()
     {
         // Sorting
-        data.leaderboard = data.leaderboard.OrderByDescending(score => score.score).ToList();
+        // data.leaderboard = data.leaderboard.OrderByDescending(score => score.score).ToList();
 
         StringBuilder sb = new();
+        List<PlayerScore> leaderboard = GameData.Leaderboard;
 
-        for (int i = 0; i < data.leaderboard.Count; i++)
+        for (int i = 0; i < leaderboard.Count; i++)
         {
             if (i >= 10) break;
 
             sb.Append((i + 1).ToString())
               .Append(". ")
-              .Append(data.leaderboard[i].playerName)
+              .Append(leaderboard[i].playerName)
               .Append(" - ")
-              .Append(data.leaderboard[i].score.ToString())
+              .Append(leaderboard[i].score.ToString())
               .Append(" points\n");
         }
 
-        for (int i = data.leaderboard.Count; i < 10; i++)
+        for (int i = leaderboard.Count; i < 10; i++)
         {
             sb.Append((i + 1).ToString())
               .Append(". \n");
@@ -267,11 +270,11 @@ public class MainMenuManager : MonoBehaviour
     {
         if (name == "")
         {
-            m_InputField.text = GameManager.Instance.CurrentName;
+            m_InputField.text = GameData.CurrentName;
             return;
         }
 
-        GameManager.Instance.SetCurrentName(name);
+        GameData.CurrentName = name;
 
         SaveSystem.Save();
     }
@@ -307,19 +310,22 @@ public class MainMenuManager : MonoBehaviour
 
         SaveSystem.Save();
     }
-
+ 
     public void SetMotionControls(int motionControls)
     {
         switch (motionControls)
         {
             case 0: // Gyro
-                GameManager.Instance.SetControls(true, false);
+                GameData.Settings.MotionControls = true;
+                GameData.Settings.TouchControls = false;
                 break;
             case 1: // Touch
-                GameManager.Instance.SetControls(false, true);
+                GameData.Settings.MotionControls = false;
+                GameData.Settings.TouchControls = true;
                 break;
             case 2: // No gyro, no touch buttons (controller or keyboard)
-                GameManager.Instance.SetControls(false, false);
+                GameData.Settings.MotionControls = false;
+                GameData.Settings.TouchControls = false;
                 break;
         }
 
@@ -329,7 +335,7 @@ public class MainMenuManager : MonoBehaviour
     public void SetGraphicsMode(int graphicsMode)
     {
         bool active = graphicsMode == 1 ? true : false;
-        GameManager.Instance.SetDynamicResolution(active);
+        GameData.Settings.DynamicResolution = active;
 
         SaveSystem.Save();
     }

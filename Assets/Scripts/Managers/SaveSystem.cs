@@ -76,7 +76,7 @@ public class SaveSystem
 
     public static void HandleSaveData()
     {
-        GameManager.Instance.Save(ref m_SaveData.playerData, ref m_SaveData.leaderboardData, ref m_SaveData.settingsData);
+        GameData.Save(ref m_SaveData.playerData, ref m_SaveData.leaderboardData, ref m_SaveData.settingsData);
     }
     #endregion
 
@@ -134,23 +134,44 @@ public class SaveSystem
         m_SaveData.playerData.currentName = CheckAndLoad("currentName", SaveDataFileName(), "CoolShip");
         m_SaveData.playerData.credits = CheckAndLoad("credits", SaveDataFileName(), 0);
 
-        List<string> defaultShipTypes = new List<string>
-        {
-            GameManager.Instance.DefaultShip.ShipDataSO.ID // Default ship is unlocked
-        };
-        m_SaveData.playerData.unlockedShipTypes = CheckAndLoad("unlockedShipTypes", SaveDataFileName(), defaultShipTypes).ToArray();
+        string defaultShipID = GameManager.Instance.DefaultShip.ShipDataSO.ID;
+        string defaultColorID = GameManager.Instance.DefaultShip.ColorDataSO.ID;
 
-        List<string> defaultShipColors = new List<string>
+        HashSet<string> defaultShipTypeSet = new HashSet<string>
         {
-            GameManager.Instance.DefaultShip.ColorDataSO.ID // Default color is unlocked
+            defaultShipID // Default ship is unlocked
         };
-        m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColors).ToArray();
+        m_SaveData.playerData.unlockedShipTypes = CheckAndLoad("unlockedShipTypes", SaveDataFileName(), defaultShipTypeSet);
+
+        HashSet<string> defaultShipColorSet = new HashSet<string>
+        {
+            defaultColorID // Default color is unlocked
+        };
+        m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColorSet);
 
         string currentShipType = CheckAndLoad("currentShipType", SaveDataFileName(), GameManager.Instance.DefaultShip.ShipDataSO.ID);
         string currentShipColor = CheckAndLoad("currentShipColor", SaveDataFileName(), GameManager.Instance.DefaultShip.ColorDataSO.ID);
         CurrentSpaceship.Initialize(currentShipType, currentShipColor);
 
-        GameManager.Instance.Load(m_SaveData.playerData);
+        // Ensure that the default AND current ship and color are always unlocked in case the user tampers with save data.
+        if (!m_SaveData.playerData.unlockedShipTypes.Contains(defaultShipID))
+        {
+            m_SaveData.playerData.unlockedShipTypes.Add(defaultShipID);
+        }
+        if (!m_SaveData.playerData.unlockedShipColors.Contains(defaultColorID))
+        {
+            m_SaveData.playerData.unlockedShipColors.Add(defaultColorID);
+        }
+        if (!m_SaveData.playerData.unlockedShipTypes.Contains(currentShipType))
+        {
+            m_SaveData.playerData.unlockedShipTypes.Add(currentShipType);
+        }
+        if (!m_SaveData.playerData.unlockedShipColors.Contains(currentShipColor))
+        {
+            m_SaveData.playerData.unlockedShipColors.Add(currentShipColor);
+        }
+
+        GameData.Load(m_SaveData.playerData);
     }
 
     private static void LoadLeaderboardData()
@@ -161,7 +182,7 @@ public class SaveSystem
         // However, I'll leave this commented out in case we want to sort it here in the future.
         // m_SaveData.leaderboardData.leaderboard = m_SaveData.leaderboardData.leaderboard.OrderByDescending(score => score.score).ToList();
 
-        GameManager.Instance.Load(m_SaveData.leaderboardData);
+        GameData.Load(m_SaveData.leaderboardData);
     }
 
     private static void LoadSettingsData()
@@ -177,7 +198,7 @@ public class SaveSystem
         m_SaveData.settingsData.dynamicResolution = CheckAndLoad("dynamicResolution", SettingsFileName(), false);
 
         // Apply settings
-        GameManager.Instance.Load(m_SaveData.settingsData);
+        GameData.Load(m_SaveData.settingsData);
     }
 
     public static void DeleteFile(int dataToDelete)
@@ -209,21 +230,14 @@ public struct PlayerSaveData
 {
     public string currentName;
     public int credits;
-    public string[] unlockedShipTypes;
-    public string[] unlockedShipColors;
+    public HashSet<string> unlockedShipTypes;
+    public HashSet<string> unlockedShipColors;
 }
 
 [Serializable]
 public struct LeaderboardSaveData
 {
     public List<PlayerScore> leaderboard;
-}
-
-[Serializable]
-public struct PlayerScore
-{
-    public string playerName;
-    public int score;
 }
 
 [Serializable]

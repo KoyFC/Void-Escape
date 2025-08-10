@@ -44,7 +44,7 @@ public class ItemDescriptionPanel : MonoBehaviour
             else
                 m_ItemPriceText.text = item.Price.ToString() + " Credits";
 
-            if (item.CanAfford(CurrencyManager.Instance.Credits))
+            if (item.CanAfford(GameData.Credits))
                 m_ItemPriceText.color = Color.green;
             else
                 m_ItemPriceText.color = Color.red;

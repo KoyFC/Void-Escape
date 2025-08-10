@@ -106,8 +106,8 @@ public class ItemBuyScript : SerializedMonoBehaviour
     {
         Debug.Log("Buying item: " + m_CurrentItem.ItemName, this);
 
-        CurrencyManager.Instance.RemoveCredits(m_CurrentItem.Price);
-        GameManager.Instance.UnlockData(m_CurrentItem.Item);
+        GameData.Credits.Remove(m_CurrentItem.Price);
+        GameData.UnlockData(m_CurrentItem.Item);
 
         CheckAndUpdateButtonState(m_CurrentItem);
 
@@ -167,11 +167,11 @@ public class ItemBuyScript : SerializedMonoBehaviour
         {
             UpdateButtonState(ButtonState.Equipped);
         }
-        else if (GameManager.Instance.IsItemUnlocked(item.Item))
+        else if (GameData.IsItemUnlocked(item.Item))
         {
             UpdateButtonState(ButtonState.Bought);
         }
-        else if (item.CanAfford(CurrencyManager.Instance.Credits))
+        else if (item.CanAfford(GameData.Credits))
         {
             UpdateButtonState(ButtonState.NotBought);
         }

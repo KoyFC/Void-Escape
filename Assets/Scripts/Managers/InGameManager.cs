@@ -259,11 +259,11 @@ public class InGameManager : MonoBehaviour, IWaitable
         m_CameraPos1Particles.Stop();
         m_CameraPos2Particles.Stop();
 
-        GameManager.Instance.AddToLeaderboard(m_Score);
+        GameData.Leaderboard.AddScore(m_Score);
 
         int creditsToAdd = m_Score / 10; // 10% of the score is added to the credits
         if (creditsToAdd < 0) creditsToAdd = 0;
-        CurrencyManager.Instance.AddCredits(creditsToAdd);
+        GameData.Credits.Add(creditsToAdd);
 
         SaveSystem.Save();
     }
