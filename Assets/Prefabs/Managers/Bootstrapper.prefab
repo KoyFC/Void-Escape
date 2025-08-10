@@ -10,9 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2030884378839937817}
   - component: {fileID: 8457060429530419261}
-  - component: {fileID: 6904794913009163963}
   m_Layer: 0
-  m_Name: Game Manager
+  m_Name: Bootstrapper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45,20 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbc9198d542250f48a285c657d28f10b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_CurrentName: CoolShip
-  m_DefaultShip:
+  m_DefaultData:
+    DefaultName: CoolShip
+    StartingCredits: 0
     ShipDataSO: {fileID: 11400000, guid: f8a3f37e3e6c96a41b8ca858a8b3ca5d, type: 2}
     ColorDataSO: {fileID: 11400000, guid: ea6ffa5b92da0c146868d71c8c6b16f0, type: 2}
---- !u!114 &6904794913009163963
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4056102010903356226}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78d3f41d54d6fd34fbfb2ea7e2ff4802, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_StartingCredits: 0

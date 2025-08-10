@@ -1,11 +1,16 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 
 public static class GameData
 {
     #region Variables
+    public static bool GameInitialized { get; private set; } = false;
+    public static string DefaultName { get; private set; }
+    public static int StartingCredits { get; private set; }
+    public static string DefaultShipID { get; private set; }
+    public static string DefaultColorID { get; private set; }
+
     public static string CurrentName { get; set; } = "Coolship";
     public static HashSet<string> UnlockedShips { get; private set; } = new();
     public static HashSet<string> UnlockedColors { get; private set; } = new();
@@ -16,6 +21,20 @@ public static class GameData
     #endregion
 
     #region Methods
+    public static void Initialize(DefaultGameData defaultData)
+    {
+        // Assign the default IDs so they can be accessed from anywhere. If loading any of them fails, these will be used.
+        DefaultName = defaultData.DefaultName;
+        StartingCredits = defaultData.StartingCredits;
+        DefaultShipID = defaultData.ShipDataSO?.ID;
+        DefaultColorID = defaultData.ColorDataSO?.ID;
+
+        // Load the game data from the save files. If the files don't exist, the values will be the default ones initialized inside the SaveSystem.
+        SaveSystem.Load();
+
+        GameInitialized = true;
+    }
+
     public static void UnlockData(ItemDataSO item)
     {
         if (item == null)

@@ -134,8 +134,8 @@ public class SaveSystem
         m_SaveData.playerData.currentName = CheckAndLoad("currentName", SaveDataFileName(), "CoolShip");
         m_SaveData.playerData.credits = CheckAndLoad("credits", SaveDataFileName(), 0);
 
-        string defaultShipID = GameManager.Instance.DefaultShip.ShipDataSO.ID;
-        string defaultColorID = GameManager.Instance.DefaultShip.ColorDataSO.ID;
+        string defaultShipID = GameData.DefaultShipID;
+        string defaultColorID = GameData.DefaultColorID;
 
         HashSet<string> defaultShipTypeSet = new HashSet<string>
         {
@@ -149,8 +149,19 @@ public class SaveSystem
         };
         m_SaveData.playerData.unlockedShipColors = CheckAndLoad("unlockedShipColors", SaveDataFileName(), defaultShipColorSet);
 
-        string currentShipType = CheckAndLoad("currentShipType", SaveDataFileName(), GameManager.Instance.DefaultShip.ShipDataSO.ID);
-        string currentShipColor = CheckAndLoad("currentShipColor", SaveDataFileName(), GameManager.Instance.DefaultShip.ColorDataSO.ID);
+        string currentShipType = CheckAndLoad("currentShipType", SaveDataFileName(), defaultShipID);
+        string currentShipColor = CheckAndLoad("currentShipColor", SaveDataFileName(), defaultColorID);
+
+        // Fallback to default ship and color if the loaded values are not in the unlocked sets.
+        if (!m_SaveData.playerData.unlockedShipTypes.Contains(currentShipType))
+        {
+            currentShipType = defaultShipID;
+        }
+        if (!m_SaveData.playerData.unlockedShipColors.Contains(currentShipColor))
+        {
+            currentShipColor = defaultColorID;
+        }
+        
         CurrentSpaceship.Initialize(currentShipType, currentShipColor);
 
         // Ensure that the default AND current ship and color are always unlocked in case the user tampers with save data.
@@ -161,14 +172,6 @@ public class SaveSystem
         if (!m_SaveData.playerData.unlockedShipColors.Contains(defaultColorID))
         {
             m_SaveData.playerData.unlockedShipColors.Add(defaultColorID);
-        }
-        if (!m_SaveData.playerData.unlockedShipTypes.Contains(currentShipType))
-        {
-            m_SaveData.playerData.unlockedShipTypes.Add(currentShipType);
-        }
-        if (!m_SaveData.playerData.unlockedShipColors.Contains(currentShipColor))
-        {
-            m_SaveData.playerData.unlockedShipColors.Add(currentShipColor);
         }
 
         GameData.Load(m_SaveData.playerData);

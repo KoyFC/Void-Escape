@@ -3503,7 +3503,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4056102010903356226, guid: d3359cb58cedb1d40a05d12664ac1020, type: 3}
       propertyPath: m_Name
-      value: Game Manager
+      value: Bootstrapper
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

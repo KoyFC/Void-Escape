@@ -310,7 +310,7 @@ public class MainMenuManager : MonoBehaviour
 
         SaveSystem.Save();
     }
- 
+
     public void SetMotionControls(int motionControls)
     {
         switch (motionControls)
@@ -340,13 +340,6 @@ public class MainMenuManager : MonoBehaviour
         SaveSystem.Save();
     }
 
-    public void ResetData(int dataToReset)
-    {
-        GameManager.Instance.ResetData(dataToReset);
-
-        FadeManager.Instance.FadeInAndLoadScene("MainMenuScene");
-    }
-
     public void SceneTransitionForUI(string sceneName)
     {
         StartCoroutine(SceneTransitionCoroutine(sceneName));
@@ -358,6 +351,52 @@ public class MainMenuManager : MonoBehaviour
 
         // Fade in the black panel and load the new scene
         FadeManager.Instance.FadeInAndLoadScene(sceneName);
+    }
+    #endregion
+
+    #region Resetting
+    public void ResetData(int dataToReset)
+    {
+        SaveSystem.DeleteFile(dataToReset);
+        switch (dataToReset)
+        {
+            case 0:
+                ResetPlayerData();
+                break;
+            case 1:
+                ResetLeaderboardData();
+                break;
+            case 2:
+                ResetSettingsData();
+                break;
+            case 3:
+                ResetPlayerData();
+                ResetLeaderboardData();
+                ResetSettingsData();
+                break;
+        }
+        SaveSystem.Save();
+
+        FadeManager.Instance.FadeInAndLoadScene("MainMenuScene");
+    }
+
+    private void ResetPlayerData()
+    {
+        GameData.ResetPlayerData();
+
+        CurrentSpaceship.Initialize(GameData.DefaultShipID, GameData.DefaultColorID);
+
+        Destroy(gameObject); // This is so that the GameManager will re-initialize properly. It otherwise causes NullReferenceExceptions when trying to access from MainMenuManager and ShopManager.
+    }
+
+    private void ResetLeaderboardData()
+    {
+        GameData.Leaderboard.Reset();
+    }
+
+    private void ResetSettingsData()
+    {
+        GameData.Settings.Reset();
     }
     #endregion
 }
