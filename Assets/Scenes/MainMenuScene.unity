@@ -11191,6 +11191,7 @@ MonoBehaviour:
       data:
         m_Target: {fileID: 542134159}
         m_Destination: {fileID: 1001931978}
+        m_AccountShipOffset: 1
         m_MoveTime: 1
         m_MovementEaseType: 7
         m_RotationEaseType: 7
@@ -15248,6 +15249,7 @@ MonoBehaviour:
       data:
         m_Target: {fileID: 542134159}
         m_Destination: {fileID: 1240584302}
+        m_AccountShipOffset: 1
         m_MoveTime: 1
         m_MovementEaseType: 7
         m_RotationEaseType: 7
