@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61dda503e9aee9f40a2c9ae507413aba, type: 3}
+  m_Name: Language Database
+  m_EditorClassIdentifier: 
+  m_Languages:
+  - {fileID: 11400000, guid: 4683eb5b2d477704fa775f6a65b6bf38, type: 2}
+  - {fileID: 11400000, guid: 5a1f83f730bf15f4b8dca7d5ba8eeb05, type: 2}

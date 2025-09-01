@@ -8,6 +8,7 @@ public class Bootstrapper : MonoBehaviour
     public static Bootstrapper Instance => m_Instance;
 
     [SerializeField] private DefaultGameData m_DefaultData = new();
+    [SerializeField] private LanguageDatabaseSO m_LanguageDatabase = null;
     #endregion
 
     #region Main Methods
@@ -28,6 +29,7 @@ public class Bootstrapper : MonoBehaviour
             DontDestroyOnLoad(gameObject);
 
             GameData.Initialize(m_DefaultData);
+            DialogueManager.Initialize(m_LanguageDatabase, m_DefaultData.DefaultLanguage);
         }
         else
         {
@@ -50,6 +52,7 @@ public class DefaultGameData
     public int StartingCredits;
     public ShipDataSO ShipDataSO;
     public ColorDataSO ColorDataSO;
+    public LanguageDataSO DefaultLanguage;
 
     public DefaultGameData()
     {
@@ -57,6 +60,7 @@ public class DefaultGameData
         StartingCredits = 0;
         ShipDataSO = null;
         ColorDataSO = null;
+        DefaultLanguage = null;
     }
 }
 #endregion

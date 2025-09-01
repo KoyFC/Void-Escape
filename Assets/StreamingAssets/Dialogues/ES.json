@@ -1,0 +1,16 @@
+{
+    "Entries": [
+        {
+            "ID": "PLAY",
+            "Text": "¡Jugar!"
+        },
+        {
+            "ID": "SHOP",
+            "Text": "Tienda"
+        },
+        {
+            "ID": "SETTINGS",
+            "Text": "Ajustes"
+        }
+    ]
+}
