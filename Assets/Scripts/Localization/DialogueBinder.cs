@@ -20,19 +20,19 @@ public class DialogueBinder : MonoBehaviour
 
         UpdateText();
 
-        DialogueManager.OnLanguageChanged += UpdateText;
+        LanguageManager.OnLanguageChanged += UpdateText;
     }
 
     private void OnDestroy()
     {
-        DialogueManager.OnLanguageChanged -= UpdateText;
+        LanguageManager.OnLanguageChanged -= UpdateText;
     }
 
     private void UpdateText()
     {
         if (m_TextComponent != null && !string.IsNullOrEmpty(m_DialogueID))
         {
-            m_TextComponent.text = DialogueManager.GetText(m_DialogueID);
+            m_TextComponent.text = LanguageManager.GetLocalizedText(m_DialogueID);
         }
     }
 }

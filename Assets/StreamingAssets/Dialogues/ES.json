@@ -11,6 +11,26 @@
         {
             "ID": "SETTINGS",
             "Text": "Ajustes"
+        },
+        {
+            "ID": "BACK",
+            "Text": "Atrás"
+        },
+        {
+            "ID": "SHOPSTATE_BUY",
+            "Text": "COMPRAR"
+        },
+        {
+            "ID": "SHOPSTATE_CANNOT_AFFOR",
+            "Text": "SIN DINERO"
+        },
+        {
+            "ID": "SHOPSTATE_EQUIP",
+            "Text": "EQUIPAR"
+        },
+        {
+            "ID": "SHOPSTATE_EQUIPPED",
+            "Text": "EQUIPADO"
         }
     ]
 }

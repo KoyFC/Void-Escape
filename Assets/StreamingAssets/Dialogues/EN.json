@@ -11,6 +11,26 @@
         {
             "ID": "SETTINGS",
             "Text": "Settings"
+        },
+        {
+            "ID": "BACK",
+            "Text": "Back"
+        },
+        {
+            "ID": "SHOPSTATE_BUY",
+            "Text": "BUY"
+        },
+        {
+            "ID": "SHOPSTATE_CANNOT_AFFOR",
+            "Text": "CANNOT AFFORD"
+        },
+        {
+            "ID": "SHOPSTATE_EQUIP",
+            "Text": "EQUIP"
+        },
+        {
+            "ID": "SHOPSTATE_EQUIPPED",
+            "Text": "EQUIPPED"
         }
     ]
 }

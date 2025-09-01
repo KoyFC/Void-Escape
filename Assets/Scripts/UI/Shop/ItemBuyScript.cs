@@ -180,16 +180,16 @@ public class ItemBuyScript : SerializedMonoBehaviour
             switch (state)
             {
                 case ButtonState.NotBought:
-                    m_BuyButtonText.text = "Buy";
+                    m_BuyButtonText.text = LanguageManager.GetLocalizedText("SHOPSTATE_BUY");
                     break;
                 case ButtonState.Bought:
-                    m_BuyButtonText.text = "Equip";
+                    m_BuyButtonText.text = LanguageManager.GetLocalizedText("SHOPSTATE_EQUIP");
                     break;
                 case ButtonState.Equipped:
-                    m_BuyButtonText.text = "Equipped";
+                    m_BuyButtonText.text = LanguageManager.GetLocalizedText("SHOPSTATE_EQUIPPED");
                     break;
                 case ButtonState.CannotAfford:
-                    m_BuyButtonText.text = "Cannot Afford";
+                    m_BuyButtonText.text = LanguageManager.GetLocalizedText("SHOPSTATE_CANNOT_AFFOR");
                     break;
             }
         }

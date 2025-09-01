@@ -3,24 +3,30 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-public static class DialogueManager
+public static class LanguageManager
 {
     #region Variables
     private static LanguageDatabaseSO m_LanguageDatabase;
 
     private static Dictionary<string, string> m_Dialogues = new Dictionary<string, string>();
+    private static Dictionary<string, string> m_Items = new Dictionary<string, string>();
     private static LanguageDataSO m_CurrentLanguage = null;
+    #endregion
 
+    #region Properties
     public static LanguageDataSO CurrentLanguage => m_CurrentLanguage;
     public static string CurrentLanguageCode => m_CurrentLanguage != null ? m_CurrentLanguage.Code : string.Empty;
+    #endregion
 
-    public static event Action OnLanguageChanged;
+    #region Events
+    public static event Action OnLanguageChanged = null;
     #endregion
 
     #region Methods
     public static void Initialize(LanguageDatabaseSO languageDatabase, LanguageDataSO defaultLanguage)
     {
         m_LanguageDatabase = languageDatabase;
+
         LoadLanguage(defaultLanguage);
     }
 
@@ -31,6 +37,7 @@ public static class DialogueManager
         m_CurrentLanguage = language;
 
         LoadDialoguesFromJson(language.Code);
+        LoadItemsFromJson(language.Code);
     }
 
     public static void LoadLanguage(string languageCode)
@@ -39,6 +46,7 @@ public static class DialogueManager
         m_CurrentLanguage = m_LanguageDatabase.GetLanguageSOByCode(languageCode);
 
         LoadDialoguesFromJson(languageCode);
+        LoadItemsFromJson(languageCode);
     }
 
     private static void LoadDialoguesFromJson(string languageCode)
@@ -52,7 +60,7 @@ public static class DialogueManager
         }
 
         string json = File.ReadAllText(filePath);
-        DialogueData data = JsonUtility.FromJson<DialogueData>(json);
+        DialogueDataWrapper data = JsonUtility.FromJson<DialogueDataWrapper>(json);
 
         foreach (var entry in data.Entries)
         {
@@ -65,7 +73,32 @@ public static class DialogueManager
         Debug.Log($"Loaded {m_Dialogues.Count} dialogues for language: {languageCode}");
     }
 
-    public static string GetText(string id)
+    private static void LoadItemsFromJson(string languageCode)
+    {
+        string filePath = Path.Combine(Application.streamingAssetsPath, "Items", $"{languageCode}_Items.json");
+        if (!File.Exists(filePath))
+        {
+            Debug.LogError($"Item file not found: {filePath}");
+            return;
+        }
+
+        string json = File.ReadAllText(filePath);
+        ItemDataWrapper data = JsonUtility.FromJson<ItemDataWrapper>(json);
+
+        foreach (var entry in data.Items)
+        {
+            if (!m_Items.ContainsKey(entry.ID))
+                m_Items.Add(entry.ID, entry.Name); // Assuming we want to store item names
+            else
+                Debug.LogWarning($"Duplicate item ID '{entry.ID}' in {languageCode}_Items.json");
+        }
+
+        Debug.Log($"Loaded {m_Items.Count} items for language: {languageCode}");
+    }
+    #endregion
+
+    #region Public Methods
+    public static string GetLocalizedText(string id)
     {
         if (m_Dialogues.TryGetValue(id, out string text))
             return text;
@@ -76,7 +109,7 @@ public static class DialogueManager
 }
 
 [Serializable]
-public class DialogueData
+public class DialogueDataWrapper
 {
     public List<DialogueEntry> Entries = new List<DialogueEntry>();
 }
@@ -86,4 +119,18 @@ public class DialogueEntry
 {
     public string ID;
     public string Text;
+}
+
+[Serializable]
+public class ItemDataWrapper
+{
+    public List<ItemEntry> Items = new List<ItemEntry>();
+}
+
+[Serializable]
+public class ItemEntry
+{
+    public string ID;
+    public string Name;
+    public string Description;
 }

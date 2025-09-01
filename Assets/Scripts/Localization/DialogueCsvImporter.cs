@@ -66,7 +66,7 @@ public static class DialogueCsvToJsonImporter
             string langCode = kvp.Key;
 
             // Wrap dictionary into serializable list
-            DialogueData wrapper = new DialogueData();
+            DialogueDataWrapper wrapper = new DialogueDataWrapper();
             foreach (var entry in kvp.Value)
                 wrapper.Entries.Add(new DialogueEntry { ID = entry.Key, Text = entry.Value });
 

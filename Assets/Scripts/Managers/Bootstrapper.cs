@@ -29,7 +29,7 @@ public class Bootstrapper : MonoBehaviour
             DontDestroyOnLoad(gameObject);
 
             GameData.Initialize(m_DefaultData);
-            DialogueManager.Initialize(m_LanguageDatabase, m_DefaultData.DefaultLanguage);
+            LanguageManager.Initialize(m_LanguageDatabase, m_DefaultData.DefaultLanguage);
         }
         else
         {
