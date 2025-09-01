@@ -2,6 +2,7 @@
 PLAY,¡Jugar!,Play!
 SHOP,Tienda,Shop
 SETTINGS,Ajustes,Settings
+LEADERBOARD,Clasificación:,Leaderboard:
 BACK,Atrás,Back
 SHOPSTATE_BUY,COMPRAR,BUY
 SHOPSTATE_CANNOT_AFFOR,SIN DINERO,CANNOT AFFORD
@@ -17,3 +18,4 @@ SHOPTEXT_FREE,Gratis,Free
 SHOPTEXT_1_CREDIT,1 crédito,1 credit
 SHOPTEXT_NOT_FOR_SALE,No está a la venta,Not for sale
 SHOPTEXT_UNLOCKED,Desbloqueado,Unlocked
+

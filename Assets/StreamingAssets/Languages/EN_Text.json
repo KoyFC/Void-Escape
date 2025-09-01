@@ -13,6 +13,10 @@
             "Text": "Settings"
         },
         {
+            "ID": "LEADERBOARD",
+            "Text": "Leaderboard:"
+        },
+        {
             "ID": "BACK",
             "Text": "Back"
         },

@@ -33,15 +33,15 @@ public class ItemDescriptionPanel : MonoBehaviour
     {
         if (item == null)
         {
-            m_SelectedPanel.SetActive(false);
-            m_NotSelectedPanel.SetActive(true);
+            m_SelectedPanel?.SetActive(false);
+            m_NotSelectedPanel?.SetActive(true);
             return;
         }
 
         m_LastItem = item;
 
-        m_SelectedPanel.SetActive(true);
-        m_NotSelectedPanel.SetActive(false);
+        m_SelectedPanel?.SetActive(true);
+        m_NotSelectedPanel?.SetActive(false);
 
         if (m_ItemNameText != null) m_ItemNameText.text = LanguageManager.GetLocalizedItemName(item.ID);
         if (m_ItemDescriptionText != null) m_ItemDescriptionText.text = LanguageManager.GetLocalizedItemDescription(item.ID);

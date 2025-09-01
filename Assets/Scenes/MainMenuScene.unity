@@ -7805,6 +7805,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1162378579}
+  - component: {fileID: 1162378582}
   - component: {fileID: 1162378581}
   - component: {fileID: 1162378580}
   m_Layer: 5
@@ -7932,6 +7933,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1162378578}
   m_CullTransparentMesh: 1
+--- !u!114 &1162378582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162378578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbe49ac81cbda8b468fa94a517fde598, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_DialogueID: LEADERBOARD
+  m_AutoGetText: 1
+  m_TextComponent: {fileID: 1162378580}
 --- !u!1 &1194325750
 GameObject:
   m_ObjectHideFlags: 0
@@ -11065,7 +11081,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: v0.33.0b
+  m_text: v0.34.3a
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}

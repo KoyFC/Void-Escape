@@ -13,6 +13,10 @@
             "Text": "Ajustes"
         },
         {
+            "ID": "LEADERBOARD",
+            "Text": "Clasificación:"
+        },
+        {
             "ID": "BACK",
             "Text": "Atrás"
         },
