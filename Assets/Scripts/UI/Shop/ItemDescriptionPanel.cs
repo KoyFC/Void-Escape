@@ -15,9 +15,18 @@ public class ItemDescriptionPanel : MonoBehaviour
     [SerializeField, ChildGameObjectsOnly] private TextMeshProUGUI m_ItemPriceText;
     [SerializeField, ChildGameObjectsOnly] private Image m_ItemIconImage;
 
+    private ItemDataSO m_LastItem = null;
+
     private void Awake()
     {
         UpdateDescriptionUI(null); // Initialize with no item selected
+
+        LanguageManager.OnLanguageChanged += () => UpdateDescriptionUI(m_LastItem);
+    }
+
+    private void OnDestroy()
+    {
+        LanguageManager.OnLanguageChanged -= () => UpdateDescriptionUI(m_LastItem);
     }
 
     public void UpdateDescriptionUI(ItemDataSO item)
@@ -28,6 +37,8 @@ public class ItemDescriptionPanel : MonoBehaviour
             m_NotSelectedPanel.SetActive(true);
             return;
         }
+
+        m_LastItem = item;
 
         m_SelectedPanel.SetActive(true);
         m_NotSelectedPanel.SetActive(false);

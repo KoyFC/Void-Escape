@@ -63,7 +63,7 @@ public static class DialogueCsvToJsonImporter
         }
 
         // Output directory
-        string outputDir = Path.Combine(Application.streamingAssetsPath, "Dialogues");
+        string outputDir = Path.Combine(Application.streamingAssetsPath, "Languages");
         if (!Directory.Exists(outputDir))
             Directory.CreateDirectory(outputDir);
 
@@ -79,7 +79,7 @@ public static class DialogueCsvToJsonImporter
 
             string json = JsonUtility.ToJson(wrapper, true);
 
-            string outPath = Path.Combine(outputDir, $"{langCode}.json");
+            string outPath = Path.Combine(outputDir, $"{langCode}_Text.json");
             File.WriteAllText(outPath, json);
             Debug.Log($"Generated {outPath} with {wrapper.Entries.Count} entries.");
         }

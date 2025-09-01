@@ -94,7 +94,7 @@ public static class ItemCsvImporter
         }
 
         // Output directory
-        string outputDir = Path.Combine(Application.streamingAssetsPath, "Items");
+        string outputDir = Path.Combine(Application.streamingAssetsPath, "Languages");
         if (!Directory.Exists(outputDir))
             Directory.CreateDirectory(outputDir);
 

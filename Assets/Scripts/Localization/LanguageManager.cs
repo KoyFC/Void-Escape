@@ -38,6 +38,8 @@ public static class LanguageManager
 
         LoadDialoguesFromJson(language.Code);
         LoadItemsFromJson(language.Code);
+
+        OnLanguageChanged?.Invoke();
     }
 
     public static void LoadLanguage(string languageCode)
@@ -47,11 +49,13 @@ public static class LanguageManager
 
         LoadDialoguesFromJson(languageCode);
         LoadItemsFromJson(languageCode);
+
+        OnLanguageChanged?.Invoke();
     }
 
     private static void LoadDialoguesFromJson(string languageCode)
     {
-        string filePath = Path.Combine(Application.streamingAssetsPath, "Dialogues", $"{languageCode}.json");
+        string filePath = Path.Combine(Application.streamingAssetsPath, "Languages", $"{languageCode}_Text.json");
 
         if (!File.Exists(filePath))
         {
@@ -67,7 +71,7 @@ public static class LanguageManager
             if (!m_Dialogues.ContainsKey(entry.ID))
                 m_Dialogues.Add(entry.ID, entry.Text);
             else
-                Debug.LogWarning($"Duplicate dialogue ID '{entry.ID}' in {languageCode}.json");
+                m_Dialogues[entry.ID] = entry.Text; // Update existing entry
         }
 
         Debug.Log($"Loaded {m_Dialogues.Count} dialogues for language: {languageCode}");
@@ -75,7 +79,7 @@ public static class LanguageManager
 
     private static void LoadItemsFromJson(string languageCode)
     {
-        string filePath = Path.Combine(Application.streamingAssetsPath, "Items", $"{languageCode}_Items.json");
+        string filePath = Path.Combine(Application.streamingAssetsPath, "Languages", $"{languageCode}_Items.json");
         if (!File.Exists(filePath))
         {
             Debug.LogError($"Item file not found: {filePath}");
@@ -90,7 +94,7 @@ public static class LanguageManager
             if (!m_Items.ContainsKey(entry.ID))
                 m_Items.Add(entry.ID, entry.LanguageData);
             else
-                Debug.LogWarning($"Duplicate item ID '{entry.ID}' in {languageCode}_Items.json");
+                m_Items[entry.ID] = entry.LanguageData;
         }
 
         Debug.Log($"Loaded {m_Items.Count} items for language: {languageCode}");
@@ -118,8 +122,22 @@ public static class LanguageManager
             return data.Description;
         return $"[MISSING ITEM: {id}]";
     }
+
+    public static LanguageDataSO GetNextLanguage()
+    {
+        var languageList = m_LanguageDatabase.GetAllLanguages();
+
+        if (m_LanguageDatabase == null || languageList.Count == 0)
+            return null;
+        if (m_CurrentLanguage == null)
+            return languageList[0];
+
+        int currentIndex = languageList.IndexOf(m_CurrentLanguage);
+        int nextIndex = (currentIndex + 1) % languageList.Count;
+        return languageList[nextIndex];
+    }
     #endregion
-}
+    }
 
 [Serializable]
 public class DialogueDataWrapper

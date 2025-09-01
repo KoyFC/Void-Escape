@@ -41,6 +41,8 @@ public class ItemButton : MonoBehaviour
     private void Awake()
     {
         GetComponent<Button>().onClick.AddListener(OnButtonClicked);
+
+        LanguageManager.OnLanguageChanged += UpdateButtonUI;
     }
 
     private void OnEnable()
@@ -53,6 +55,13 @@ public class ItemButton : MonoBehaviour
     {
         ItemBuyScript.OnItemBought -= OnItemBought;
         ItemBuyScript.OnItemEquipped -= OnItemEquipped;
+    }
+
+    private void OnDestroy()
+    {
+        GetComponent<Button>().onClick.RemoveListener(OnButtonClicked);
+
+        LanguageManager.OnLanguageChanged -= UpdateButtonUI;
     }
 
     private void OnButtonClicked()
