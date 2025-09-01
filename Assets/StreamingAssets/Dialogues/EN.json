@@ -31,6 +31,38 @@
         {
             "ID": "SHOPSTATE_EQUIPPED",
             "Text": "EQUIPPED"
+        },
+        {
+            "ID": "SHOPSTATE_NO_ITEM_SELECTED",
+            "Text": "<b>No item selected.</b>\nPlease select an item to view its details."
+        },
+        {
+            "ID": "SHOPTEXT_SHIPS",
+            "Text": "Ships"
+        },
+        {
+            "ID": "SHOPTEXT_COLORS",
+            "Text": "Colors"
+        },
+        {
+            "ID": "SHOPTEXT_N_CREDITS",
+            "Text": "credits"
+        },
+        {
+            "ID": "SHOPTEXT_FREE",
+            "Text": "Free"
+        },
+        {
+            "ID": "SHOPTEXT_1_CREDIT",
+            "Text": "1 credit"
+        },
+        {
+            "ID": "SHOPTEXT_NOT_FOR_SALE",
+            "Text": "Not for sale"
+        },
+        {
+            "ID": "SHOPTEXT_UNLOCKED",
+            "Text": "Unlocked"
         }
     ]
 }

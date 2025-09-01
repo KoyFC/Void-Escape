@@ -68,7 +68,7 @@ public class ItemButton : MonoBehaviour
             return;
         }
 
-        if (m_ItemNameText != null) m_ItemNameText.text = m_CurrentItem.ItemName;
+        if (m_ItemNameText != null) m_ItemNameText.text = LanguageManager.GetLocalizedItemName(m_CurrentItem.ID);
         if (m_ItemIcon != null) m_ItemIcon.sprite = m_CurrentItem.Icon;
 
         

@@ -16,15 +16,22 @@ public static class DialogueCsvToJsonImporter
         string csvPath = EditorUtility.OpenFilePanel("Select CSV file", "", "csv");
         if (string.IsNullOrEmpty(csvPath)) return;
 
-        string[] lines = File.ReadAllLines(csvPath);
-        if (lines.Length < 2)
+        string csvContent = File.ReadAllText(csvPath);
+        if (string.IsNullOrEmpty(csvContent))
+        {
+            Debug.LogError("CSV file is empty.");
+            return;
+        }
+
+        List<string[]> csvData = ParseCsvContent(csvContent);
+        if (csvData.Count < 2)
         {
             Debug.LogError("CSV does not contain enough data.");
             return;
         }
 
         // Header row: first cell is ID, the rest are language codes
-        string[] headers = ParseCsvLine(lines[0]);
+        string[] headers = csvData[0];
         if (headers.Length < 2)
         {
             Debug.LogError("CSV must have at least ID and one language.");
@@ -39,9 +46,9 @@ public static class DialogueCsvToJsonImporter
             langDicts[lang] = new Dictionary<string, string>();
         }
 
-        for (int i = 1; i < lines.Length; i++)
+        for (int i = 1; i < csvData.Count; i++)
         {
-            string[] cols = ParseCsvLine(lines[i]);
+            string[] cols = csvData[i];
             if (cols.Length < 2) continue;
 
             string id = cols[0].Trim();
@@ -49,7 +56,7 @@ public static class DialogueCsvToJsonImporter
             for (int j = 1; j < cols.Length; j++)
             {
                 string lang = headers[j].Trim();
-                string text = cols[j].Trim().Trim('"'); // remove quotes if present
+                string text = cols[j].Trim(); // Don't remove quotes here, they're already handled by ParseCsvContent
                 if (!string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(lang))
                     langDicts[lang][id] = text;
             }
@@ -80,10 +87,77 @@ public static class DialogueCsvToJsonImporter
         AssetDatabase.Refresh();
     }
 
-    // Helper to split a CSV line
-    private static string[] ParseCsvLine(string line)
+    private static List<string[]> ParseCsvContent(string csvContent)
     {
-        return CsvSplitRegex.Split(line);
+        List<string[]> result = new List<string[]>();
+        List<string> currentRow = new List<string>();
+        string currentField = "";
+        bool inQuotes = false;
+        
+        for (int i = 0; i < csvContent.Length; i++)
+        {
+            char c = csvContent[i];
+            
+            if (c == '"')
+            {
+                if (inQuotes && i + 1 < csvContent.Length && csvContent[i + 1] == '"')
+                {
+                    // Escaped quote
+                    currentField += '"';
+                    i++; // Skip next quote
+                }
+                else
+                {
+                    inQuotes = !inQuotes;
+                }
+            }
+            else if (c == ',' && !inQuotes)
+            {
+                currentRow.Add(currentField);
+                currentField = "";
+            }
+            else if ((c == '\n' || c == '\r') && !inQuotes)
+            {
+                if (c == '\r' && i + 1 < csvContent.Length && csvContent[i + 1] == '\n')
+                {
+                    i++; // Skip \n in \r\n
+                }
+                
+                if (currentRow.Count > 0 || !string.IsNullOrEmpty(currentField))
+                {
+                    currentRow.Add(currentField);
+                    result.Add(currentRow.ToArray());
+                    currentRow.Clear();
+                    currentField = "";
+                }
+            }
+            else
+            {
+                currentField += c;
+            }
+        }
+        
+        // Add last field and row if exists
+        if (currentRow.Count > 0 || !string.IsNullOrEmpty(currentField))
+        {
+            currentRow.Add(currentField);
+            result.Add(currentRow.ToArray());
+        }
+        
+        return result;
+    }
+
+    [System.Serializable]
+    private class DialogueDataWrapper
+    {
+        public List<DialogueEntry> Entries = new List<DialogueEntry>();
+    }
+
+    [System.Serializable]
+    private class DialogueEntry
+    {
+        public string ID;
+        public string Text;
     }
 }
 #endif

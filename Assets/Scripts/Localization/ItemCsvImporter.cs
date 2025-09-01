@@ -86,8 +86,7 @@ public static class ItemCsvImporter
                 m_LangDict[langCode].Add(new ItemEntry
                 {
                     ID = id,
-                    Name = name,
-                    Description = desc
+                    LanguageData = new ItemDataSO.ItemLanguageData { Name = name, Description = desc }
                 });
                 
                 Debug.Log($"Added item to {langCode}: ID={id}, Name={name}");

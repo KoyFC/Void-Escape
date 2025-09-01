@@ -89,7 +89,7 @@ public class ItemButtonSpawner : MonoBehaviour
 
             ItemButton button = Instantiate(m_ItemButtonPrefab, parentTransform);
             button.CurrentItem = item; // This operation will call UpdateButtonUI in ItemButton
-            button.gameObject.name = item.ItemName + " Button"; // Set a unique name for the button
+            button.gameObject.name = item.name + " Button"; // Set a unique name for the button
 
             m_AllItemButtons.Add(button);
             m_ItemSetButtons[itemSet].Add(button);

@@ -32,33 +32,33 @@ public class ItemDescriptionPanel : MonoBehaviour
         m_SelectedPanel.SetActive(true);
         m_NotSelectedPanel.SetActive(false);
 
-        if (m_ItemNameText != null) m_ItemNameText.text = item.ItemName;
-        if (m_ItemDescriptionText != null) m_ItemDescriptionText.text = item.ItemDescription;
+        if (m_ItemNameText != null) m_ItemNameText.text = LanguageManager.GetLocalizedItemName(item.ID);
+        if (m_ItemDescriptionText != null) m_ItemDescriptionText.text = LanguageManager.GetLocalizedItemDescription(item.ID);
         if (m_ItemIconImage != null) m_ItemIconImage.sprite = item.Icon;
 
         if (m_ItemPriceText != null)
         {
             if (GameData.IsItemUnlocked(item))
             {
-                m_ItemPriceText.text = "Unlocked";
+                m_ItemPriceText.text = LanguageManager.GetLocalizedText("SHOPTEXT_UNLOCKED");
                 m_ItemPriceText.color = Color.green;
                 return;
             }
             else if (item.Price < 0)
             {
-                m_ItemPriceText.text = "Not for Sale";
+                m_ItemPriceText.text = LanguageManager.GetLocalizedText("SHOPTEXT_NOT_FOR_SALE");
             }
             else if (item.Price == 0)
             {
-                m_ItemPriceText.text = "Free";
+                m_ItemPriceText.text = LanguageManager.GetLocalizedText("SHOPTEXT_FREE");
             }
             else if (item.Price == 1)
             {
-                m_ItemPriceText.text = "1 Credit";
+                m_ItemPriceText.text = LanguageManager.GetLocalizedText("SHOPTEXT_1_CREDIT");
             }
             else
             {
-                m_ItemPriceText.text = item.Price.ToString() + " Credits";
+                m_ItemPriceText.text = $"{item.Price} {LanguageManager.GetLocalizedText("SHOPTEXT_N_CREDITS")}";
             }
 
             if (item.CanAfford(GameData.Credits))

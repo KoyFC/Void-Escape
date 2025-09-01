@@ -104,7 +104,7 @@ public class ItemBuyScript : SerializedMonoBehaviour
 
     private void HandleBuy()
     {
-        Debug.Log("Buying item: " + m_CurrentItem.ItemName, this);
+        Debug.Log("Buying item: " + m_CurrentItem.name, this);
 
         GameData.Credits.Remove(m_CurrentItem.Price);
         GameData.UnlockData(m_CurrentItem);
@@ -117,7 +117,7 @@ public class ItemBuyScript : SerializedMonoBehaviour
 
     private void HandleEquip()
     {
-        Debug.Log("Equipping item: " + m_CurrentItem.ItemName, this);
+        Debug.Log("Equipping item: " + m_CurrentItem.name, this);
 
         CurrentSpaceship.SetPart(m_CurrentItem.ID, m_CurrentItem.Type);
 
@@ -129,12 +129,12 @@ public class ItemBuyScript : SerializedMonoBehaviour
 
     private void HandleAlreadyEquipped()
     {
-        Debug.Log("Item is already equipped: " + m_CurrentItem.ItemName, this);
+        Debug.Log("Item is already equipped: " + m_CurrentItem.name, this);
     }
 
     private void HandleCannotAfford()
     {
-        Debug.LogWarning("Cannot afford item: " + m_CurrentItem.ItemName, this);
+        Debug.LogWarning("Cannot afford item: " + m_CurrentItem.name, this);
     }
 
     #endregion

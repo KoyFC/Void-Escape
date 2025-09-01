@@ -2,8 +2,66 @@
     "Items": [
         {
             "ID": "51c1a9f9-d354-4b59-9d19-e5bdbcb91109",
-            "Name": "Bird",
-            "Description": "La nave básica que se le da a los pilotos novatos.\n\nPuede disparar láseres."
+            "LanguageData": {
+                "Name": "Bird",
+                "Description": "La nave básica que se le da a los pilotos novatos.\n\nPuede disparar láseres."
+            }
+        },
+        {
+            "ID": "676c56a1-4e5e-443e-b0a3-4e4accddd742",
+            "LanguageData": {
+                "Name": "Flat",
+                "Description": "Una nave plana.\n\nPopular entre los viajeros espaciales que buscan una aerodinámica óptima.\n\n<i>Espera, ¿quién ha escrito esto? ¡Ni siquiera hay aire en el espacio!"
+            }
+        },
+        {
+            "ID": "d33b3b2e-6531-41d4-bacd-771049fdf612",
+            "LanguageData": {
+                "Name": "Stinger",
+                "Description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+            }
+        },
+        {
+            "ID": "fdbd4a42-986b-4eaa-8a93-d0a137656831",
+            "LanguageData": {
+                "Name": "Doble Cañón",
+                "Description": "Una nave con 2 cañones.\n\nSu avanzado sistema de disparo le permite acumular energía de forma más eficiente.\n\nAnte ojos poco entrenados, puede parecer igual a otras naves."
+            }
+        },
+        {
+            "ID": "ee7668d0-ff8a-4a69-88d3-de8f403b09e5",
+            "LanguageData": {
+                "Name": "Neutral",
+                "Description": "¡Un color para tu nave!"
+            }
+        },
+        {
+            "ID": "1714aa7d-2ef7-438f-83fe-abce0488d30f",
+            "LanguageData": {
+                "Name": "Rojo",
+                "Description": "¡Un color para tu nave!"
+            }
+        },
+        {
+            "ID": "e766dd6f-07f3-47e2-88bd-9e39b6d32645",
+            "LanguageData": {
+                "Name": "Azul",
+                "Description": "¡Un color para tu nave!"
+            }
+        },
+        {
+            "ID": "6d2ab2c1-20f2-44f1-8d07-78f5f06ca7aa",
+            "LanguageData": {
+                "Name": "Amarillo",
+                "Description": "¡Un color para tu nave!"
+            }
+        },
+        {
+            "ID": "07d05406-7cb5-4ecd-b7f2-20eb7c3f25bb",
+            "LanguageData": {
+                "Name": "Rosa",
+                "Description": "¡Un color para tu nave!"
+            }
         }
     ]
 }

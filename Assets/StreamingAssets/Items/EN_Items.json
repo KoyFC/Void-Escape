@@ -2,8 +2,66 @@
     "Items": [
         {
             "ID": "51c1a9f9-d354-4b59-9d19-e5bdbcb91109",
-            "Name": "Bird",
-            "Description": "The standard ship given to novice pilots.\n\nCan fire lasers."
+            "LanguageData": {
+                "Name": "Bird",
+                "Description": "The standard ship given to novice pilots.\n\nCan fire lasers."
+            }
+        },
+        {
+            "ID": "676c56a1-4e5e-443e-b0a3-4e4accddd742",
+            "LanguageData": {
+                "Name": "Flat",
+                "Description": "A flat ship.\n\nThis ship is popular among space travelers looking for optimal aerodynamics.\n\n<i>Wait, who wrote this? You can't even find any air in space!</i>"
+            }
+        },
+        {
+            "ID": "d33b3b2e-6531-41d4-bacd-771049fdf612",
+            "LanguageData": {
+                "Name": "Stinger",
+                "Description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+            }
+        },
+        {
+            "ID": "fdbd4a42-986b-4eaa-8a93-d0a137656831",
+            "LanguageData": {
+                "Name": "Double Cannon",
+                "Description": "A ship with dual cannons.\n\nIts advanced firing system allows the ship to gather energy more efficiently. \n\nHowever, to the untrained eye, it may look the same as other ships."
+            }
+        },
+        {
+            "ID": "ee7668d0-ff8a-4a69-88d3-de8f403b09e5",
+            "LanguageData": {
+                "Name": "Neutral",
+                "Description": "A color for your ship!"
+            }
+        },
+        {
+            "ID": "1714aa7d-2ef7-438f-83fe-abce0488d30f",
+            "LanguageData": {
+                "Name": "Red",
+                "Description": "A color for your ship!"
+            }
+        },
+        {
+            "ID": "e766dd6f-07f3-47e2-88bd-9e39b6d32645",
+            "LanguageData": {
+                "Name": "Blue",
+                "Description": "A color for your ship!"
+            }
+        },
+        {
+            "ID": "6d2ab2c1-20f2-44f1-8d07-78f5f06ca7aa",
+            "LanguageData": {
+                "Name": "Yellow",
+                "Description": "A color for your ship!"
+            }
+        },
+        {
+            "ID": "07d05406-7cb5-4ecd-b7f2-20eb7c3f25bb",
+            "LanguageData": {
+                "Name": "Pink",
+                "Description": "A color for your ship!"
+            }
         }
     ]
 }

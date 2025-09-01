@@ -7,3 +7,13 @@ SHOPSTATE_BUY,COMPRAR,BUY
 SHOPSTATE_CANNOT_AFFOR,SIN DINERO,CANNOT AFFORD
 SHOPSTATE_EQUIP,EQUIPAR,EQUIP
 SHOPSTATE_EQUIPPED,EQUIPADO,EQUIPPED
+SHOPSTATE_NO_ITEM_SELECTED,"<b>Ningún objeto seleccionado.</b>
+Selecciona un objeto para ver sus detalles.","<b>No item selected.</b>
+Please select an item to view its details."
+SHOPTEXT_SHIPS,Naves,Ships
+SHOPTEXT_COLORS,Colores,Colors
+SHOPTEXT_N_CREDITS,créditos,credits
+SHOPTEXT_FREE,Gratis,Free
+SHOPTEXT_1_CREDIT,1 crédito,1 credit
+SHOPTEXT_NOT_FOR_SALE,No está a la venta,Not for sale
+SHOPTEXT_UNLOCKED,Desbloqueado,Unlocked

@@ -31,6 +31,38 @@
         {
             "ID": "SHOPSTATE_EQUIPPED",
             "Text": "EQUIPADO"
+        },
+        {
+            "ID": "SHOPSTATE_NO_ITEM_SELECTED",
+            "Text": "<b>Ningún objeto seleccionado.</b>\nSelecciona un objeto para ver sus detalles."
+        },
+        {
+            "ID": "SHOPTEXT_SHIPS",
+            "Text": "Naves"
+        },
+        {
+            "ID": "SHOPTEXT_COLORS",
+            "Text": "Colores"
+        },
+        {
+            "ID": "SHOPTEXT_N_CREDITS",
+            "Text": "créditos"
+        },
+        {
+            "ID": "SHOPTEXT_FREE",
+            "Text": "Gratis"
+        },
+        {
+            "ID": "SHOPTEXT_1_CREDIT",
+            "Text": "1 crédito"
+        },
+        {
+            "ID": "SHOPTEXT_NOT_FOR_SALE",
+            "Text": "No está a la venta"
+        },
+        {
+            "ID": "SHOPTEXT_UNLOCKED",
+            "Text": "Desbloqueado"
         }
     ]
 }

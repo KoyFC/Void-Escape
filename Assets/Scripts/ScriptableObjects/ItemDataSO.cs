@@ -15,18 +15,17 @@ public abstract class ItemDataSO : ScriptableObject
 
     [Header("Item Details")]
     [BoxGroup("Shop Info"), SerializeField] private Sprite m_ItemIcon;
-    [BoxGroup("Shop Info", order: 1), SerializeField] private string m_ItemName = string.Empty;
-    [BoxGroup("Shop Info"), SerializeField, TextArea(10, 30)] private string m_ItemDescription = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
     [BoxGroup("Shop Info"), SerializeField, Min(0)] private int m_ItemPrice = 0;
+    private ItemLanguageData m_LanguageData = new ItemLanguageData { Name = string.Empty, Description = string.Empty };
     #endregion
 
     #region Properties
     public abstract ItemType Type { get; }
     public string ID => m_UniqueID;
 
-    public string ItemName => m_ItemName;
+    // public string ItemName => m_LanguageData.Name;
     public Sprite Icon => m_ItemIcon;
-    public string ItemDescription => m_ItemDescription;
+    // public string ItemDescription => m_LanguageData.Description;
 
     public int Price => m_ItemPrice;
     #endregion
@@ -38,10 +37,10 @@ public abstract class ItemDataSO : ScriptableObject
             m_UniqueID = System.Guid.NewGuid().ToString();
         }
 
-        if (string.IsNullOrEmpty(m_ItemName))
-        {
-            m_ItemName = name;
-        }
+        // if (string.IsNullOrEmpty(m_ItemName))
+        // {
+        //     m_ItemName = name;
+        // }
     }
 
     #region Methods
@@ -51,7 +50,8 @@ public abstract class ItemDataSO : ScriptableObject
     }
     #endregion
 
-    private class ItemLanguageData
+    [System.Serializable]
+    public class ItemLanguageData
     {
         public string Name;
         public string Description;

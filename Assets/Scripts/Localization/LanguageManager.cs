@@ -9,7 +9,7 @@ public static class LanguageManager
     private static LanguageDatabaseSO m_LanguageDatabase;
 
     private static Dictionary<string, string> m_Dialogues = new Dictionary<string, string>();
-    private static Dictionary<string, string> m_Items = new Dictionary<string, string>();
+    private static Dictionary<string, ItemDataSO.ItemLanguageData> m_Items = new Dictionary<string, ItemDataSO.ItemLanguageData>();
     private static LanguageDataSO m_CurrentLanguage = null;
     #endregion
 
@@ -88,7 +88,7 @@ public static class LanguageManager
         foreach (var entry in data.Items)
         {
             if (!m_Items.ContainsKey(entry.ID))
-                m_Items.Add(entry.ID, entry.Name); // Assuming we want to store item names
+                m_Items.Add(entry.ID, entry.LanguageData);
             else
                 Debug.LogWarning($"Duplicate item ID '{entry.ID}' in {languageCode}_Items.json");
         }
@@ -102,8 +102,21 @@ public static class LanguageManager
     {
         if (m_Dialogues.TryGetValue(id, out string text))
             return text;
-
         return $"[MISSING: {id}]";
+    }
+
+    public static string GetLocalizedItemName(string id)
+    {
+        if (m_Items.TryGetValue(id, out var data))
+            return data.Name;
+        return $"[MISSING ITEM: {id}]";
+    }
+
+    public static string GetLocalizedItemDescription(string id)
+    {
+        if (m_Items.TryGetValue(id, out var data))
+            return data.Description;
+        return $"[MISSING ITEM: {id}]";
     }
     #endregion
 }
@@ -131,6 +144,5 @@ public class ItemDataWrapper
 public class ItemEntry
 {
     public string ID;
-    public string Name;
-    public string Description;
+    public ItemDataSO.ItemLanguageData LanguageData;
 }

@@ -35,4 +35,16 @@ public class DialogueBinder : MonoBehaviour
             m_TextComponent.text = LanguageManager.GetLocalizedText(m_DialogueID);
         }
     }
+
+    private void OnValidate()
+    {
+        if (m_AutoGetText && m_TextComponent == null)
+        {
+            m_TextComponent = GetComponent<TMP_Text>();
+            if (m_TextComponent == null)
+            {
+                m_TextComponent = GetComponentInChildren<TMP_Text>();
+            }
+        }
+    }
 }
