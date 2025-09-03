@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Networking;
 
 public static class LanguageManager
 {
@@ -57,13 +58,13 @@ public static class LanguageManager
     {
         string filePath = Path.Combine(Application.streamingAssetsPath, "Languages", $"{languageCode}_Text.json");
 
-        if (!File.Exists(filePath))
+        string json = ReadTextFile(filePath);
+        if (string.IsNullOrEmpty(json))
         {
-            Debug.LogError($"Dialogue file not found: {filePath}");
+            Debug.LogError($"Dialogue file not found or couldn't be read: {filePath}");
             return;
         }
 
-        string json = File.ReadAllText(filePath);
         DialogueDataWrapper data = JsonUtility.FromJson<DialogueDataWrapper>(json);
 
         foreach (var entry in data.Entries)
@@ -82,13 +83,14 @@ public static class LanguageManager
     private static void LoadItemsFromJson(string languageCode)
     {
         string filePath = Path.Combine(Application.streamingAssetsPath, "Languages", $"{languageCode}_Items.json");
-        if (!File.Exists(filePath))
+
+        string json = ReadTextFile(filePath);
+        if (string.IsNullOrEmpty(json))
         {
-            Debug.LogError($"Item file not found: {filePath}");
+            Debug.LogError($"Item file not found or couldn't be read: {filePath}");
             return;
         }
 
-        string json = File.ReadAllText(filePath);
         ItemDataWrapper data = JsonUtility.FromJson<ItemDataWrapper>(json);
 
         foreach (var entry in data.Items)
@@ -102,6 +104,38 @@ public static class LanguageManager
         }
 
         Debug.Log($"Loaded {m_Items.Count} items for language: {languageCode}");
+    }
+
+    private static string ReadTextFile(string filePath)
+    {
+#if UNITY_ANDROID || UNITY_WEBGL
+        string url = filePath;
+        if (!url.StartsWith("jar:") && !url.StartsWith("file://") && !url.StartsWith("http"))
+        {
+            if (Application.platform == RuntimePlatform.Android)
+                url = "jar:file://" + url;
+            else
+                url = "file://" + url;
+        }
+
+        using (UnityWebRequest uwr = UnityWebRequest.Get(url))
+        {
+            var op = uwr.SendWebRequest();
+            while (!op.isDone) { }
+
+            if (uwr.result == UnityWebRequest.Result.ConnectionError || uwr.result == UnityWebRequest.Result.ProtocolError)
+            {
+                Debug.LogError($"Error loading file: {filePath} - {uwr.error}");
+                return null;
+            }
+
+            return uwr.downloadHandler.text;
+        }
+#else
+        if (!File.Exists(filePath))
+            return null;
+        return File.ReadAllText(filePath);
+#endif
     }
     #endregion
 
