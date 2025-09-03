@@ -36,7 +36,7 @@ public static class LanguageManager
         m_Dialogues.Clear();
         m_CurrentLanguage = language;
 
-        LoadDialoguesFromJson(language.Code);
+        LoadTextsFromJson(language.Code);
         LoadItemsFromJson(language.Code);
 
         OnLanguageChanged?.Invoke();
@@ -47,13 +47,13 @@ public static class LanguageManager
         m_Dialogues.Clear();
         m_CurrentLanguage = m_LanguageDatabase.GetLanguageSOByCode(languageCode);
 
-        LoadDialoguesFromJson(languageCode);
+        LoadTextsFromJson(languageCode);
         LoadItemsFromJson(languageCode);
 
         OnLanguageChanged?.Invoke();
     }
 
-    private static void LoadDialoguesFromJson(string languageCode)
+    private static void LoadTextsFromJson(string languageCode)
     {
         string filePath = Path.Combine(Application.streamingAssetsPath, "Languages", $"{languageCode}_Text.json");
 
@@ -68,10 +68,12 @@ public static class LanguageManager
 
         foreach (var entry in data.Entries)
         {
-            if (!m_Dialogues.ContainsKey(entry.ID))
-                m_Dialogues.Add(entry.ID, entry.Text);
+            string id = entry.ID.Trim();
+
+            if (!m_Dialogues.ContainsKey(id))
+                m_Dialogues.Add(id, entry.Text);
             else
-                m_Dialogues[entry.ID] = entry.Text; // Update existing entry
+                m_Dialogues[id] = entry.Text; // Update existing entry
         }
 
         Debug.Log($"Loaded {m_Dialogues.Count} dialogues for language: {languageCode}");
@@ -91,10 +93,12 @@ public static class LanguageManager
 
         foreach (var entry in data.Items)
         {
-            if (!m_Items.ContainsKey(entry.ID))
-                m_Items.Add(entry.ID, entry.LanguageData);
+            string id = entry.ID.Trim();
+
+            if (!m_Items.ContainsKey(id))
+                m_Items.Add(id, entry.LanguageData);
             else
-                m_Items[entry.ID] = entry.LanguageData;
+                m_Items[id] = entry.LanguageData;
         }
 
         Debug.Log($"Loaded {m_Items.Count} items for language: {languageCode}");
@@ -104,6 +108,8 @@ public static class LanguageManager
     #region Public Methods
     public static string GetLocalizedText(string id)
     {
+        id = id.Trim();
+
         if (m_Dialogues.TryGetValue(id, out string text))
             return text;
         return $"[MISSING: {id}]";
@@ -111,6 +117,8 @@ public static class LanguageManager
 
     public static string GetLocalizedItemName(string id)
     {
+        id = id.Trim();
+
         if (m_Items.TryGetValue(id, out var data))
             return data.Name;
         return $"[MISSING ITEM: {id}]";
@@ -118,6 +126,8 @@ public static class LanguageManager
 
     public static string GetLocalizedItemDescription(string id)
     {
+        id = id.Trim();
+
         if (m_Items.TryGetValue(id, out var data))
             return data.Description;
         return $"[MISSING ITEM: {id}]";

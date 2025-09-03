@@ -17,6 +17,14 @@
             "Text": "Clasificación:"
         },
         {
+            "ID": "YES",
+            "Text": "SÍ"
+        },
+        {
+            "ID": "NO",
+            "Text": "NO"
+        },
+        {
             "ID": "BACK",
             "Text": "Atrás"
         },
@@ -67,6 +75,62 @@
         {
             "ID": "SHOPTEXT_UNLOCKED",
             "Text": "Desbloqueado"
+        },
+        {
+            "ID": "PAUSE_CONTINUE",
+            "Text": "Continuar"
+        },
+        {
+            "ID": "PAUSE_MAIN_MENU",
+            "Text": "Menú"
+        },
+        {
+            "ID": "PAUSE_RETURN_TEXT",
+            "Text": "¿De verdad quieres volver\nal Menú Principal?\n(Se guardará la puntuación)"
+        },
+        {
+            "ID": "PAUSE_CREDIT_COUNT",
+            "Text": "Si abandonas, conseguirás"
+        },
+        {
+            "ID": "UI_ROUND",
+            "Text": "Ronda"
+        },
+        {
+            "ID": "UI_SCORE",
+            "Text": "Puntos"
+        },
+        {
+            "ID": "UI_CONFIDENCE",
+            "Text": "Confianza"
+        },
+        {
+            "ID": "POWERS_NO_COOLDOWN",
+            "Text": "Disparo Rápido"
+        },
+        {
+            "ID": "POWERS_SHIELD",
+            "Text": "Escudo"
+        },
+        {
+            "ID": "POWERS_SLOW_MO",
+            "Text": "Ralentización"
+        },
+        {
+            "ID": "GAMEOVER_TEXT",
+            "Text": "¡FIN DE LA PARTIDA!"
+        },
+        {
+            "ID": "GAMEOVER_NO_CREDITS",
+            "Text": "No has obtenido créditos lol."
+        },
+        {
+            "ID": "GAMEOVER_1_CREDIT",
+            "Text": "Has obtenido un solo crédito :)"
+        },
+        {
+            "ID": "GAMEOVER_N_CREDITS",
+            "Text": "Has obtenido"
         }
     ]
 }

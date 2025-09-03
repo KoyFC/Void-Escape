@@ -17,6 +17,14 @@
             "Text": "Leaderboard:"
         },
         {
+            "ID": "YES",
+            "Text": "YES"
+        },
+        {
+            "ID": "NO",
+            "Text": "NO"
+        },
+        {
             "ID": "BACK",
             "Text": "Back"
         },
@@ -67,6 +75,62 @@
         {
             "ID": "SHOPTEXT_UNLOCKED",
             "Text": "Unlocked"
+        },
+        {
+            "ID": "PAUSE_CONTINUE",
+            "Text": "Continue"
+        },
+        {
+            "ID": "PAUSE_MAIN_MENU",
+            "Text": "Main Menu"
+        },
+        {
+            "ID": "PAUSE_RETURN_TEXT",
+            "Text": "Do you really want to go back \nto the Main Menu? \n(Score will be saved)"
+        },
+        {
+            "ID": "PAUSE_CREDIT_COUNT",
+            "Text": "If you quit now, you will get"
+        },
+        {
+            "ID": "UI_ROUND",
+            "Text": "Round"
+        },
+        {
+            "ID": "UI_SCORE",
+            "Text": "Score"
+        },
+        {
+            "ID": "UI_CONFIDENCE",
+            "Text": "Confidence"
+        },
+        {
+            "ID": "POWERS_NO_COOLDOWN",
+            "Text": "No Cooldown"
+        },
+        {
+            "ID": "POWERS_SHIELD",
+            "Text": "Shield"
+        },
+        {
+            "ID": "POWERS_SLOW_MO",
+            "Text": "Slow-Mo"
+        },
+        {
+            "ID": "GAMEOVER_TEXT",
+            "Text": "GAME OVER!"
+        },
+        {
+            "ID": "GAMEOVER_NO_CREDITS",
+            "Text": "You got no credits lol."
+        },
+        {
+            "ID": "GAMEOVER_1_CREDIT",
+            "Text": "You got a single credit :)"
+        },
+        {
+            "ID": "GAMEOVER_N_CREDITS",
+            "Text": "You got"
         }
     ]
 }

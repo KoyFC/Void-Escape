@@ -117,6 +117,8 @@ public class InGameUIManager : MonoBehaviour
 
     void Start()
     {
+        UpdateScoreText(0);
+        
         float maxConfidence = InGameManager.Instance.MaxConfidence;
 
         m_ConfidenceSlider.maxValue = maxConfidence;
@@ -166,7 +168,7 @@ public class InGameUIManager : MonoBehaviour
 
     private void UpdateScoreText(int newScore)
     {
-        m_ScoreText.text = "Score: " + newScore;
+        m_ScoreText.text = $"{LanguageManager.GetLocalizedText("UI_SCORE")}: {newScore}";
         // m_ScoreText.transform.DOPunchScale(Vector3.one * 0.05f, 0.1f).SetEase(Ease.OutBack);
     }
 
@@ -179,14 +181,11 @@ public class InGameUIManager : MonoBehaviour
 
         switch (credits)
         {
-            case 0:
-                m_QuitScoreText.text = "If you quit now, you will get no credits.";
-                break;
             case 1:
-                m_QuitScoreText.text = "If you quit now, you will get 1 credit.";
+                m_QuitScoreText.text = $"{LanguageManager.GetLocalizedText("PAUSE_CREDIT_COUNT")} {LanguageManager.GetLocalizedText("SHOPTEXT_1_CREDIT")}.";
                 break;
             default:
-                m_QuitScoreText.text = "If you quit now, you will get " + credits + " credits.";
+                m_QuitScoreText.text = $"{LanguageManager.GetLocalizedText("PAUSE_CREDIT_COUNT")} {credits} {LanguageManager.GetLocalizedText("SHOPTEXT_N_CREDITS")}.";
                 break;
         }
     }
@@ -201,20 +200,20 @@ public class InGameUIManager : MonoBehaviour
         switch (credits)
         {
             case 0:
-                m_GameOverScoreText.text = "You got no credits lol.";
+                m_GameOverScoreText.text = LanguageManager.GetLocalizedText("GAMEOVER_NO_CREDITS");
                 break;
             case 1:
-                m_GameOverScoreText.text = "You got a single credit :)";
+                m_GameOverScoreText.text = LanguageManager.GetLocalizedText("GAMEOVER_1_CREDIT");
                 break;
             default:
-                m_GameOverScoreText.text = "You got " + credits + " credits.";
+                m_GameOverScoreText.text = $"{LanguageManager.GetLocalizedText("GAMEOVER_N_CREDITS")} {credits} {LanguageManager.GetLocalizedText("SHOPTEXT_N_CREDITS")}";
                 break;
         }
     }
 
     private void UpdateRoundText(int round)
     {
-        m_RoundText.text = "Round " + round;
+        m_RoundText.text = $"{LanguageManager.GetLocalizedText("UI_ROUND")} {round}";
     }
 
     private void UpdateConfidenceSlider(float newValue)
