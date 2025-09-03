@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+#if UNITY_ANDROID || UNITY_WEBGL
 using UnityEngine.Networking;
+#endif
 
 public static class LanguageManager
 {
@@ -28,7 +30,7 @@ public static class LanguageManager
     {
         m_LanguageDatabase = languageDatabase;
 
-        LoadLanguage(defaultLanguage);
+        if (m_CurrentLanguage == null) LoadLanguage(defaultLanguage);
     }
 
     public static void LoadLanguage(LanguageDataSO language)

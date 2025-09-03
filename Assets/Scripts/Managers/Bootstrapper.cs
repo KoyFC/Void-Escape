@@ -22,6 +22,7 @@ public class Bootstrapper : MonoBehaviour
         Screen.autorotateToPortraitUpsideDown = false;
         Screen.orientation = ScreenOrientation.AutoRotation;
 #endif
+        LanguageManager.Initialize(m_LanguageDatabase, m_DefaultData.DefaultLanguage);
 
         if (m_Instance == null)
         {
@@ -29,7 +30,6 @@ public class Bootstrapper : MonoBehaviour
             DontDestroyOnLoad(gameObject);
 
             GameData.Initialize(m_DefaultData);
-            LanguageManager.Initialize(m_LanguageDatabase, m_DefaultData.DefaultLanguage);
         }
         else
         {
