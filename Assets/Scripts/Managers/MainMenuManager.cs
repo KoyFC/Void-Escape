@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using System;
 using System.Text;
-using System.Linq;
 using System.Collections;
 using TMPro;
 using DG.Tweening;
