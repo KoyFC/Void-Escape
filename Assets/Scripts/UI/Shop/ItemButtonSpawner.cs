@@ -58,7 +58,7 @@ public class ItemButtonSpawner : MonoBehaviour
             SpawnItemButtons(itemSet);
         }
     }
-    
+
     private void DisableItemButtons()
     {
         foreach (var button in m_AllItemButtons)

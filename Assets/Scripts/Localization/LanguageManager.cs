@@ -31,6 +31,41 @@ public static class LanguageManager
         m_LanguageDatabase = languageDatabase;
 
         if (m_CurrentLanguage == null) LoadLanguage(defaultLanguage);
+
+        CreateNewLanguages();
+    }
+
+    private static void CreateNewLanguages()
+    {
+        // Find all languages in the streaming assets folder that are not in the database, create a new SO and add them
+        string languagesPath = Path.Combine(Application.streamingAssetsPath, "Languages");
+        if (!Directory.Exists(languagesPath))
+        {
+            Debug.LogWarning($"Languages directory does not exist: {languagesPath}");
+            return;
+        }
+
+        var existingCodes = new HashSet<string>();
+        foreach (var lang in m_LanguageDatabase.GetAllLanguages())
+        {
+            if (lang != null) existingCodes.Add(lang.Code);
+        }
+
+        var files = Directory.GetFiles(languagesPath, "*_Text.json");
+        foreach (var file in files)
+        {
+            string fileName = Path.GetFileName(file);
+            if (fileName.Length < 10) continue; // Minimum length to hold "X_Text.json"
+
+            string code = fileName.Substring(0, fileName.Length - 10); // Remove "_Text.json"
+            if (!existingCodes.Contains(code))
+            {
+                LanguageDataSO newLang = LanguageDataSO.NewLanguage(code, code);
+                m_LanguageDatabase.AddLanguage(newLang);
+            }
+        }
+
+        // TODO: Set the icon for the new languages if available
     }
 
     public static void LoadLanguage(LanguageDataSO language)

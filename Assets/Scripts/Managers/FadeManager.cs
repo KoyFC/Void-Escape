@@ -53,7 +53,7 @@ public class FadeManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         Time.timeScale = 1f;
-        
+
         m_PanelImage.DOFade(0f, m_PanelFadeTime).From(1f).SetDelay(m_PanelFadeDelay).SetUpdate(true).OnComplete(() =>
         {
             m_PanelImage.gameObject.SetActive(false);
@@ -72,7 +72,7 @@ public class FadeManager : MonoBehaviour
         sequence.SetUpdate(true);
         sequence.Append(m_PanelImage.DOFade(1f, m_PanelFadeTime));
         sequence.AppendInterval(m_SceneLoadDelay);
-        sequence.AppendCallback(() => 
+        sequence.AppendCallback(() =>
         {
             m_SceneManager.LoadScene(sceneName);
         });

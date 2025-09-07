@@ -80,7 +80,7 @@ public class ItemButton : MonoBehaviour
         if (m_ItemNameText != null) m_ItemNameText.text = LanguageManager.GetLocalizedItemName(m_CurrentItem.ID);
         if (m_ItemIcon != null) m_ItemIcon.sprite = m_CurrentItem.Icon;
 
-        
+
         m_ItemBought = GameData.IsItemUnlocked(m_CurrentItem);
         // Debug.Log($"Item bought status for {m_CurrentItem.ItemName}: {m_ItemBought}", this);
 
@@ -121,7 +121,7 @@ public class ItemButton : MonoBehaviour
         // {
         //     UpdateButtonUI();
         // }
-        
+
         UpdateButtonUI(); // Always update the button UI to reflect the current state.
     }
 }

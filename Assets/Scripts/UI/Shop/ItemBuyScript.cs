@@ -21,7 +21,8 @@ public class ItemBuyScript : SerializedMonoBehaviour
     private Image m_BuyButtonImage = null;
 
     [Header("Button State Colors")]
-    [SerializeField] private Dictionary<ButtonState, Color> m_ButtonStateColors = new Dictionary<ButtonState, Color>
+    [SerializeField]
+    private Dictionary<ButtonState, Color> m_ButtonStateColors = new Dictionary<ButtonState, Color>
     {
         { ButtonState.NotBought, Color.yellow },
         { ButtonState.Bought, Color.green },
