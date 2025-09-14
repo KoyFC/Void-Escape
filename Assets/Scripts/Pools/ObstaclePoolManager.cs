@@ -1,6 +1,6 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 public class ObstaclePoolManager : MonoBehaviour
 {
@@ -156,7 +156,7 @@ public class ObstaclePoolManager : MonoBehaviour
 
         // If we run out of items, we don't spawn another one and instead spawn an asteroid.
         // We don't want 2 of the same item active at once.
-        return GetAsteroid(index); 
+        return GetAsteroid(index);
     }
 
     public void ReturnToPool(GameObject obstacle)
@@ -188,12 +188,12 @@ public class ObstaclePoolManager : MonoBehaviour
         {
             if (asteroid.activeSelf)
             {
-                StartCoroutine(MoveAsteroidOutOfTheWay(asteroid, isHorizontal));
+                MoveAsteroidOutOfTheWay(asteroid, isHorizontal);
             }
         }
     }
 
-    private IEnumerator MoveAsteroidOutOfTheWay(GameObject asteroid, bool isHorizontal)
+    private async void MoveAsteroidOutOfTheWay(GameObject asteroid, bool isHorizontal)
     {
         // Determining the target value for the asteroid based on the current state (horizontal or vertical)
         float targetValue = isHorizontal ? 12.5f : 12f;
@@ -219,7 +219,7 @@ public class ObstaclePoolManager : MonoBehaviour
                 asteroid.transform.position = new Vector3(initialPosition.x, newValue, initialPosition.z);
             }
 
-            yield return null;
+            await Task.Yield();
         }
     }
     #endregion
@@ -245,7 +245,7 @@ public class ObstaclePoolManager : MonoBehaviour
         particles.gameObject.SetActive(true);
         return particles;
     }
-    
+
     public ParticleSystem GetShieldParticles()
     {
         ParticleSystem particles = Instantiate(m_ShieldParticles, m_ParticleParent);

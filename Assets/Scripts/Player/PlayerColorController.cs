@@ -1,10 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using DG.Tweening;
 
 public class PlayerColorController : MonoBehaviour
 {
-
     private enum MaterialType
     {
         Ship,
@@ -13,7 +13,8 @@ public class PlayerColorController : MonoBehaviour
     }
 
     [Tooltip("Order of materials in the renderer. Add the values accordingly, ensuring the elements of this list are in the same order as in the player's material.")]
-    [SerializeField] private List<MaterialType> m_MaterialOrder = new List<MaterialType> // This list is used to determine the order in which materials are inside the renderer, set through the inspector.
+    [SerializeField]
+    private List<MaterialType> m_MaterialOrder = new List<MaterialType> // This list is used to determine the order in which materials are inside the renderer, set through the inspector.
     {
         MaterialType.Ship
     };
@@ -24,6 +25,8 @@ public class PlayerColorController : MonoBehaviour
     private Material m_EmissionMaterial;
 
     private Material[] m_PlayerMaterials = null;
+
+    private readonly float m_ColorBlendTime = 0.33f; // Time taken to blend between colors.
 
     private void Start()
     {
@@ -50,22 +53,32 @@ public class PlayerColorController : MonoBehaviour
         SetColors(CurrentSpaceship.ColorDataSO); // Call on start to ensure colors are set when the ship type is changed.
     }
 
-    // private void OnEnable()
-    // {
-    //     SpaceshipManager.Instance.OnShipColorChanged += SetColors; // Call on color changed for obvious reasons.
-    // }
-
-    // private void OnDisable()
-    // {
-    //     SpaceshipManager.Instance.OnShipColorChanged -= SetColors;
-    // }
-
     public void SetColors(ColorDataSO colorData)
     {
         if (m_ShipMaterial != null)
         {
-            m_ShipMaterial.color = colorData.Tint;
-            m_ShipMaterial.SetFloat("_HueShift", colorData.HueShift);
+            m_ShipMaterial.DOKill();
+            m_ShipMaterial.SetColor("_ColorB", colorData.SecondaryTint);
+
+            if (colorData.IsRainbow)
+            {
+                m_ShipMaterial.color = Color.red;
+                m_ShipMaterial.DOFloat(1, "_HueShift", 15f)
+                    .SetUpdate(true)
+                    .SetLoops(-1, LoopType.Restart)
+                    .SetEase(Ease.Linear);
+            }
+            else
+            {
+                m_ShipMaterial.DOColor(colorData.Tint, m_ColorBlendTime * 0.5f)
+                    .SetUpdate(true)
+                    .SetEase(Ease.InOutSine);
+
+                m_ShipMaterial.DOFloat(colorData.HueShift, "_HueShift", m_ColorBlendTime * 0.5f)
+                    .SetUpdate(true)
+                    .SetEase(Ease.InOutSine);
+            }
+
         }
 
         if (m_RoughnessMaterial != null)

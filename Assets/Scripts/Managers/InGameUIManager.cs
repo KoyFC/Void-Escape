@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
+using System.Threading.Tasks;
 using TMPro;
 using System;
 using DG.Tweening;
@@ -25,7 +25,7 @@ public class InGameUIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI m_RoundText = null;
     [SerializeField] private TextMeshProUGUI m_QuitScoreText = null;
     [SerializeField] private TextMeshProUGUI m_GameOverScoreText = null;
- 
+
     [Header("Arrows")]
     private Image m_LeftArrow = null;
     private Image m_RightArrow = null;
@@ -89,7 +89,7 @@ public class InGameUIManager : MonoBehaviour
     {
         ObstacleController.OnAsteroidDestroyed += UpdateConfidenceSlider;
 
-        InGameManager.Instance.OnAlmostPerspectiveChanged += FlashPerspectiveChangeIndicator;
+        InGameManager.Instance.OnAlmostPerspectiveChanged += FlashIndicator;
         InGameManager.Instance.OnScoreChanged += UpdateScoreText;
         InGameManager.Instance.OnDifficultyChanged += UpdateRoundText;
 
@@ -104,7 +104,7 @@ public class InGameUIManager : MonoBehaviour
     {
         ObstacleController.OnAsteroidDestroyed -= UpdateConfidenceSlider;
 
-        InGameManager.Instance.OnAlmostPerspectiveChanged -= FlashPerspectiveChangeIndicator;
+        InGameManager.Instance.OnAlmostPerspectiveChanged -= FlashIndicator;
         InGameManager.Instance.OnScoreChanged -= UpdateScoreText;
         InGameManager.Instance.OnDifficultyChanged -= UpdateRoundText;
 
@@ -118,7 +118,7 @@ public class InGameUIManager : MonoBehaviour
     void Start()
     {
         UpdateScoreText(0);
-        
+
         float maxConfidence = InGameManager.Instance.MaxConfidence;
 
         m_ConfidenceSlider.maxValue = maxConfidence;
@@ -140,20 +140,20 @@ public class InGameUIManager : MonoBehaviour
         m_ScoreMultiplierSlider.value = 0f;
         m_ScoreMultiplierText.gameObject.SetActive(false);
     }
-    
+
     // I generally don't like the Update method but it is what it is
     private void Update()
     {
         if (m_ConfidenceSlider.gameObject.activeInHierarchy && !InGameManager.Instance.ChangingPerspective)
         {
             // We deplete the confidence slider over time using the depletion rate as a percentage.
-            m_ConfidenceSlider.value -= (m_ConfidenceDepletionRate / 100f) * InGameManager.Instance.MaxConfidence * Time.deltaTime; 
+            m_ConfidenceSlider.value -= (m_ConfidenceDepletionRate / 100f) * InGameManager.Instance.MaxConfidence * Time.deltaTime;
         }
 
         // Cheking if the game is over.
         if (m_ConfidenceSlider.gameObject.activeInHierarchy && m_ConfidenceSlider.value <= 0)
         {
-            StartCoroutine(EnableGameOverScreen());
+            EnableGameOverScreen();
             OnConfidenceDepleted?.Invoke();
             Time.timeScale = 1f;
         }
@@ -161,11 +161,6 @@ public class InGameUIManager : MonoBehaviour
     #endregion
 
     #region UI Updates
-    private void FlashPerspectiveChangeIndicator()
-    {
-        StartCoroutine(FlashIndicator());
-    }
-
     private void UpdateScoreText(int newScore)
     {
         m_ScoreText.text = $"{LanguageManager.GetLocalizedText("UI_SCORE")}: {newScore}";
@@ -313,13 +308,13 @@ public class InGameUIManager : MonoBehaviour
 
         m_EscapeCanvas.SetActive(true);
     }
-    
-    public IEnumerator EnableGameOverScreen()
+
+    public async void EnableGameOverScreen()
     {
         DisableUIElements();
         m_BaseCanvas.SetActive(false);
 
-        yield return new WaitForSeconds(2f);
+        await Task.Delay(2000);
 
         m_GameOverScreen.SetActive(true);
         UpdateGameOverScoreText();
@@ -327,7 +322,7 @@ public class InGameUIManager : MonoBehaviour
     #endregion
 
     #region Perspective Change Indicator
-    private IEnumerator FlashIndicator()
+    private async void FlashIndicator()
     {
         Vector3 originalScale = m_PerspectiveChangeIndicator.transform.localScale;
         m_PerspectiveChangeIndicator.SetActive(true);
@@ -336,12 +331,12 @@ public class InGameUIManager : MonoBehaviour
             m_PerspectiveChangeIndicator.transform.localScale = originalScale;
         });
 
-        yield return new WaitForSeconds(0.2f);
+        await Task.Delay(200);
 
         for (int i = 0; i < 4; i++)
         {
             m_PerspectiveChangeIndicator.transform.DOPunchScale(Vector3.one * 0.33f, 0.25f).SetEase(Ease.OutBack);
-            yield return new WaitForSeconds(0.75f);
+            await Task.Delay(750);
         }
 
         m_PerspectiveChangeIndicator.transform.DOScale(Vector3.zero, 0.15f).SetEase(Ease.OutBack).OnComplete(() =>

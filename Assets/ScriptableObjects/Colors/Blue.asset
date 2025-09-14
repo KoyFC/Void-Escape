@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Blue
   m_EditorClassIdentifier: 
   m_UniqueID: e766dd6f-07f3-47e2-88bd-9e39b6d32645
-  m_ItemName: Blue
   m_ItemIcon: {fileID: 0}
-  m_ItemDescription: A color for your ship!
   m_ItemPrice: 500
   m_Tint: {r: 0.29411766, g: 0.4509804, b: 0.83137256, a: 1}
+  m_SecondaryTint: {r: 0, g: 0, b: 0, a: 1}
+  m_Rainbow: 0
   m_HueShift: 0
   m_RoughnessColor: {r: 1, g: 1, b: 1, a: 1}
   m_EmissionColor: {r: 19.468575, g: 1.0160395, b: 0, a: 20}

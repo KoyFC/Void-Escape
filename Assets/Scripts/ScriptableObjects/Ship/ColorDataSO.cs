@@ -6,8 +6,10 @@ public class ColorDataSO : ItemDataSO
 {
     #region Variables
     [Header("Ship Color Data")]
-    [BoxGroup("Color Data", order: 0), SerializeField] private Color m_Tint = Color.white;
-    [BoxGroup("Color Data"), SerializeField, Range(0, 1)] private float m_HueShift = 0;
+    [BoxGroup("Color Data"), SerializeField] private bool m_Rainbow = false;
+    [BoxGroup("Color Data", order: 0), SerializeField, HideIf("m_Rainbow")] private Color m_Tint = Color.white;
+    [BoxGroup("Color Data"), SerializeField] private Color m_SecondaryTint = Color.white;
+    [BoxGroup("Color Data"), SerializeField, HideIf("m_Rainbow"), Range(0, 1)] private float m_HueShift = 0;
 
     [Header("Roughness Color Data")]
     [BoxGroup("Color Data"), SerializeField] private Color m_RoughnessColor = Color.white;
@@ -21,7 +23,9 @@ public class ColorDataSO : ItemDataSO
     #region Properties
     public override ItemType Type => ItemType.Color;
 
+    public bool IsRainbow => m_Rainbow;
     public Color Tint => m_Tint;
+    public Color SecondaryTint => m_SecondaryTint;
     public float HueShift => m_HueShift;
     public Color GlassColor => m_RoughnessColor;
     public Color EmissionColor => m_EmissionColor;

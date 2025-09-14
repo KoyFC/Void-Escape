@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Red
   m_EditorClassIdentifier: 
   m_UniqueID: 1714aa7d-2ef7-438f-83fe-abce0488d30f
-  m_ItemName: Red
   m_ItemIcon: {fileID: 0}
-  m_ItemDescription: A color for your ship!
   m_ItemPrice: 500
   m_Tint: {r: 0.7411765, g: 0.14117648, b: 0.14117648, a: 1}
+  m_SecondaryTint: {r: 0, g: 0, b: 0, a: 1}
+  m_Rainbow: 0
   m_HueShift: 0
   m_RoughnessColor: {r: 1, g: 1, b: 1, a: 1}
   m_EmissionColor: {r: 0, g: 6.883181, b: 0.11017094, a: 20}

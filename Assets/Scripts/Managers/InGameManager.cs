@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class InGameManager : MonoBehaviour, IWaitable
@@ -116,7 +117,7 @@ public class InGameManager : MonoBehaviour, IWaitable
     #endregion
 
     #region Obstacle Methods
-    private IEnumerator SpawnObstacles()
+    private async void SpawnObstacles()
     {
         WaitForSecondsRealtime wait = new WaitForSecondsRealtime(m_ObstacleSpawnRate);
 
@@ -124,15 +125,18 @@ public class InGameManager : MonoBehaviour, IWaitable
         // Not checking for the game pause results in a specially funny situation since we use unscaled time (realtime).
         while (true)
         {
-            yield return wait;
-            yield return new WaitUntil(() => !m_ChangingPerspective);
-            yield return new WaitUntil(() => !IsGamePaused());
+            // yield return wait;
+            // yield return new WaitUntil(() => !m_ChangingPerspective);
+            // yield return new WaitUntil(() => !IsGamePaused());
+            await Task.Delay((int)(m_ObstacleSpawnRate * 1000f));
+            while (m_ChangingPerspective || IsGamePaused()) await Task.Yield();
             SpawnRandomPortal();
         }
     }
 
     private void SpawnRandomPortal()
     {
+        if (!Application.isPlaying) return; // To prevent spawning in the main menu
         if (m_ChangingPerspective) return;
 
         Transform spawnPoint;
@@ -149,15 +153,12 @@ public class InGameManager : MonoBehaviour, IWaitable
         portal.transform.position = spawnPoint.position;
     }
 
-    private IEnumerator AddScoreRepeatedly()
+    private async void AddScoreRepeatedly()
     {
         while (true)
         {
-            yield return new WaitForSecondsRealtime(0.25f);
-
-            yield return new WaitUntil(() => !IsGamePaused()); // We wait until the game is unpaused to add score
-            yield return new WaitUntil(() => !m_ChangingPerspective); // We also wait until the perspective shift ends
-
+            await Task.Delay(250);
+            while (IsGamePaused() || m_ChangingPerspective) await Task.Yield();
             AddScore(1);
         }
     }
@@ -209,9 +210,9 @@ public class InGameManager : MonoBehaviour, IWaitable
         SetPlayerCanMove(true);
         m_GameStarted = true;
 
-        StartCoroutine(SpawnObstacles());
-        StartCoroutine(AddScoreRepeatedly());
-        StartCoroutine(HandleParticleSpawn());
+        SpawnObstacles();
+        AddScoreRepeatedly();
+        HandleParticleSpawn();
 
         // We start the speed particles at the beginning of the game
         m_CameraPos1Particles.gameObject.SetActive(true);
@@ -314,7 +315,7 @@ public class InGameManager : MonoBehaviour, IWaitable
         if (doIt)
         {
             m_PlayerShooting.StopAllCoroutines(); // To prevent the player from shooting while changing perspective
-            
+
             m_IsHorizontal = !m_IsHorizontal;
             m_ChangingPerspective = true;
 
@@ -322,7 +323,7 @@ public class InGameManager : MonoBehaviour, IWaitable
             m_PlayerMovement.SetCanMove(false);
 
             ObstaclePoolManager.Instance.MoveOutOfTheWay(m_IsHorizontal); // Move the obstacles out of the way, although sometimes they get stuck in the middle of the screen.
-            
+
             InGameUIManager.Instance.RotateArrows(m_IsHorizontal); // Rotating the UI arrows
 
             OnPerspectiveChanged?.Invoke();
@@ -340,7 +341,7 @@ public class InGameManager : MonoBehaviour, IWaitable
         // Increasing difficulty every other perspective change, up until round 15. It doesn't increase past that point.
         if (m_IsHorizontal && m_Difficulty < 15)
         {
-            m_MaxConfidence = (int) (m_MaxConfidence * 1.05f);
+            m_MaxConfidence = (int)(m_MaxConfidence * 1.05f);
             InGameUIManager.Instance.m_ConfidenceDepletionRate *= 1.025f;
             m_ObstacleSpawnRate *= 0.95f;
             m_Difficulty++;
@@ -356,11 +357,12 @@ public class InGameManager : MonoBehaviour, IWaitable
     }
 
     // Make the particle spawn rate increase based on the current confidence, checking each 0.25 seconds
-    private IEnumerator HandleParticleSpawn()
+    private async void HandleParticleSpawn()
     {
         while (true)
         {
-            yield return new WaitForSeconds(0.25f);
+            await Task.Delay(250);
+            if (!Application.isPlaying) return;
             float normalizedConfidence = InGameUIManager.Instance.GetNormalizedConfidence();
 
             if (m_CameraPos1Particles.gameObject.activeSelf)

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System;
 using System.Text;
-using System.Collections;
+using System.Threading.Tasks;
 using TMPro;
 using DG.Tweening;
 using System.Collections.Generic;
@@ -262,14 +262,9 @@ public class MainMenuManager : MonoBehaviour
         SaveSystem.Save();
     }
 
-    public void SceneTransitionForUI(string sceneName)
+    public async void SceneTransitionForUI(string sceneName)
     {
-        StartCoroutine(SceneTransitionCoroutine(sceneName));
-    }
-
-    private IEnumerator SceneTransitionCoroutine(string sceneName)
-    {
-        yield return m_MainMenuCanvas.DOFade(0f, m_UIFadeTime).WaitForCompletion();
+        await m_MainMenuCanvas.DOFade(0f, m_UIFadeTime).AsyncWaitForCompletion();
 
         // Fade in the black panel and load the new scene
         FadeManager.Instance.FadeInAndLoadScene(sceneName);
