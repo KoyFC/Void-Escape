@@ -2611,7 +2611,7 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 1888409855}
   m_NavigationReference: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_SelectedAnimationScale: 1.1
-  m_ScaleDuration: 0.25
+  m_ScaleDuration: 0.2
 --- !u!1 &558056492
 GameObject:
   m_ObjectHideFlags: 0
@@ -10600,7 +10600,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300052, guid: 56d84991286850f428b4e7df0cca7380, type: 3}
+  m_Sprite: {fileID: 21300060, guid: 56d84991286850f428b4e7df0cca7380, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
