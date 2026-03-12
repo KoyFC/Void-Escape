@@ -49,5 +49,5 @@ MonoBehaviour:
     StartingCredits: 0
     ShipDataSO: {fileID: 11400000, guid: f8a3f37e3e6c96a41b8ca858a8b3ca5d, type: 2}
     ColorDataSO: {fileID: 11400000, guid: ea6ffa5b92da0c146868d71c8c6b16f0, type: 2}
-    DefaultLanguage: {fileID: 11400000, guid: 4683eb5b2d477704fa775f6a65b6bf38, type: 2}
+    DefaultLanguage: {fileID: 11400000, guid: 5a1f83f730bf15f4b8dca7d5ba8eeb05, type: 2}
   m_LanguageDatabase: {fileID: 11400000, guid: 4dcb68cee1f96a74eb250925212fe5e9, type: 2}
