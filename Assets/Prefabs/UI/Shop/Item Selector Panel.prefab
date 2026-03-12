@@ -53,7 +53,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_ParentTransform: {fileID: 0}
   m_ItemButtonPrefab: {fileID: 8944632310557205744, guid: 389844a2b33555e40959b3ca808048b5, type: 3}
-  m_Items: []
 --- !u!222 &8896242429006140591
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -82,7 +81,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300016, guid: 56d84991286850f428b4e7df0cca7380, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
