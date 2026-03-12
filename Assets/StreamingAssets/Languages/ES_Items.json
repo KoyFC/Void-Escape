@@ -62,6 +62,13 @@
                 "Name": "Rosa",
                 "Description": "¡Un color para tu nave!"
             }
+        },
+        {
+            "ID": "384e8bbb-8f48-44b8-ad84-8e548a8fc91f",
+            "LanguageData": {
+                "Name": "Arcoíris",
+                "Description": "¡Cambia de color!"
+            }
         }
     ]
 }

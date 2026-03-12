@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_UniqueID: 384e8bbb-8f48-44b8-ad84-8e548a8fc91f
   m_ItemIcon: {fileID: 0}
-  m_ItemPrice: 1000
+  m_ItemPrice: 700
   m_Rainbow: 1
   m_Tint: {r: 1, g: 1, b: 1, a: 1}
   m_SecondaryTint: {r: 0, g: 0, b: 0, a: 1}

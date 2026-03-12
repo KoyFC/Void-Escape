@@ -13,12 +13,8 @@ MonoBehaviour:
   m_Name: Double Cannon
   m_EditorClassIdentifier: 
   m_UniqueID: fdbd4a42-986b-4eaa-8a93-d0a137656831
-  m_ItemName: Double Cannon
   m_ItemIcon: {fileID: 0}
-  m_ItemDescription: "A ship with dual cannons.\n\nIts advanced firing system allows
-    the ship to gather energy more efficiently. \n\nHowever, to the untrained eye,
-    it may look the same as other ships."
-  m_ItemPrice: 900
+  m_ItemPrice: 700
   m_Prefab: {fileID: 1884456511693476945, guid: 5cf02936db1f9244abbbf28e191ed952, type: 3}
   m_SpawnOffset: {x: 0, y: 0, z: 0}
   m_ShieldOffset: {x: 0, y: 0, z: 0}

@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_UniqueID: 07d05406-7cb5-4ecd-b7f2-20eb7c3f25bb
   m_ItemIcon: {fileID: 0}
-  m_ItemPrice: 500
+  m_ItemPrice: 300
+  m_Rainbow: 0
   m_Tint: {r: 1, g: 0, b: 0.69373894, a: 1}
   m_SecondaryTint: {r: 0.93957543, g: 0.42452818, b: 1, a: 1}
-  m_Rainbow: 0
   m_HueShift: 0
   m_RoughnessColor: {r: 1, g: 1, b: 1, a: 1}
   m_EmissionColor: {r: 0, g: 6.883181, b: 0.11017094, a: 20}

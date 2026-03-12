@@ -62,6 +62,13 @@
                 "Name": "Pink",
                 "Description": "A color for your ship!"
             }
+        },
+        {
+            "ID": "384e8bbb-8f48-44b8-ad84-8e548a8fc91f",
+            "LanguageData": {
+                "Name": "Rainbow",
+                "Description": "It’s rainbow!"
+            }
         }
     ]
 }
