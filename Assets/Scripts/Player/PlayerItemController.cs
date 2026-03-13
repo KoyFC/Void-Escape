@@ -45,7 +45,7 @@ public class PlayerItemController : MonoBehaviour
     #endregion
 
     #region Item Collection
-    private void HandleItemCollected(PowerUpType type)
+    public void HandleItemCollected(PowerUpType type)
     {
         // In some of them we account for Time.timeScale, but in others we don't. This is intentional.
         switch (type)
