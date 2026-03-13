@@ -74,7 +74,7 @@ public class ItemButton : MonoBehaviour
     {
         if (m_CurrentItem is ColorDataSO colorData && colorData.IsRainbow && m_ItemIcon != null)
         {
-            m_ItemIcon.color = Color.HSVToRGB((Time.unscaledTime * 0.2f) % 1f, 1f, 1f);
+            m_ItemIcon.color = Color.HSVToRGB((Time.unscaledTime / 15f) % 1f, 1f, 1f);
         }
     }
 

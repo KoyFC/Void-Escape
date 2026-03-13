@@ -1,7 +1,7 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 using DG.Tweening;
+using UnityEngine;
 
 public class PlayerColorController : MonoBehaviour
 {
@@ -27,6 +27,7 @@ public class PlayerColorController : MonoBehaviour
     private Material[] m_PlayerMaterials = null;
 
     private readonly float m_ColorBlendTime = 0.33f; // Time taken to blend between colors.
+    private bool m_IsRainbowActive = false;
 
     private void Start()
     {
@@ -53,8 +54,18 @@ public class PlayerColorController : MonoBehaviour
         SetColors(CurrentSpaceship.ColorDataSO); // Call on start to ensure colors are set when the ship type is changed.
     }
 
+    private void Update()
+    {
+        if (m_IsRainbowActive && m_ShipMaterial != null)
+        {
+            m_ShipMaterial.SetFloat("_HueShift", (Time.unscaledTime / 15f) % 1f);
+        }
+    }
+
     public void SetColors(ColorDataSO colorData)
     {
+        m_IsRainbowActive = colorData != null && colorData.IsRainbow;
+
         if (m_ShipMaterial != null)
         {
             m_ShipMaterial.DOKill();
@@ -63,10 +74,6 @@ public class PlayerColorController : MonoBehaviour
             if (colorData.IsRainbow)
             {
                 m_ShipMaterial.color = Color.red;
-                m_ShipMaterial.DOFloat(1, "_HueShift", 15f)
-                    .SetUpdate(true)
-                    .SetLoops(-1, LoopType.Restart)
-                    .SetEase(Ease.Linear);
             }
             else
             {

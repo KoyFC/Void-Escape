@@ -34,7 +34,7 @@ public class ItemDescriptionPanel : MonoBehaviour
     {
         if (m_LastItem is ColorDataSO colorData && colorData.IsRainbow && m_ItemIconImage != null)
         {
-            m_ItemIconImage.color = Color.HSVToRGB((Time.unscaledTime * 0.2f) % 1f, 1f, 1f);
+            m_ItemIconImage.color = Color.HSVToRGB((Time.unscaledTime / 15f) % 1f, 1f, 1f);
         }
     }
 
