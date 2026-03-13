@@ -117,19 +117,14 @@ public class InGameManager : MonoBehaviour, IWaitable
     #endregion
 
     #region Obstacle Methods
-    private async void SpawnObstacles()
+    private IEnumerator SpawnObstacles()
     {
-        WaitForSecondsRealtime wait = new WaitForSecondsRealtime(m_ObstacleSpawnRate);
-
         // We don't want to spawn obstacles while the game is paused or while the player is changing perspective. 
         // Not checking for the game pause results in a specially funny situation since we use unscaled time (realtime).
         while (true)
         {
-            // yield return wait;
-            // yield return new WaitUntil(() => !m_ChangingPerspective);
-            // yield return new WaitUntil(() => !IsGamePaused());
-            await Task.Delay((int)(m_ObstacleSpawnRate * 1000f));
-            while (m_ChangingPerspective || IsGamePaused()) await Task.Yield();
+            yield return new WaitForSecondsRealtime(m_ObstacleSpawnRate);
+            yield return new WaitUntil(() => !m_ChangingPerspective && !IsGamePaused());
             SpawnRandomPortal();
         }
     }
@@ -153,12 +148,12 @@ public class InGameManager : MonoBehaviour, IWaitable
         portal.transform.position = spawnPoint.position;
     }
 
-    private async void AddScoreRepeatedly()
+    private IEnumerator AddScoreRepeatedly()
     {
         while (true)
         {
-            await Task.Delay(250);
-            while (IsGamePaused() || m_ChangingPerspective) await Task.Yield();
+            yield return new WaitForSecondsRealtime(0.25f);
+            yield return new WaitUntil(() => !IsGamePaused() && !m_ChangingPerspective);
             AddScore(1);
         }
     }
@@ -210,9 +205,9 @@ public class InGameManager : MonoBehaviour, IWaitable
         SetPlayerCanMove(true);
         m_GameStarted = true;
 
-        SpawnObstacles();
-        AddScoreRepeatedly();
-        HandleParticleSpawn();
+        StartCoroutine(SpawnObstacles());
+        StartCoroutine(AddScoreRepeatedly());
+        StartCoroutine(HandleParticleSpawn());
 
         // We start the speed particles at the beginning of the game
         m_CameraPos1Particles.gameObject.SetActive(true);
@@ -357,12 +352,11 @@ public class InGameManager : MonoBehaviour, IWaitable
     }
 
     // Make the particle spawn rate increase based on the current confidence, checking each 0.25 seconds
-    private async void HandleParticleSpawn()
+    private IEnumerator HandleParticleSpawn()
     {
         while (true)
         {
-            await Task.Delay(250);
-            if (!Application.isPlaying) return;
+            yield return new WaitForSecondsRealtime(0.25f);
             float normalizedConfidence = InGameUIManager.Instance.GetNormalizedConfidence();
 
             if (m_CameraPos1Particles.gameObject.activeSelf)

@@ -188,12 +188,12 @@ public class ObstaclePoolManager : MonoBehaviour
         {
             if (asteroid.activeSelf)
             {
-                MoveAsteroidOutOfTheWay(asteroid, isHorizontal);
+                StartCoroutine(MoveAsteroidOutOfTheWayCoroutine(asteroid, isHorizontal));
             }
         }
     }
 
-    private async void MoveAsteroidOutOfTheWay(GameObject asteroid, bool isHorizontal)
+    private System.Collections.IEnumerator MoveAsteroidOutOfTheWayCoroutine(GameObject asteroid, bool isHorizontal)
     {
         // Determining the target value for the asteroid based on the current state (horizontal or vertical)
         float targetValue = isHorizontal ? 12.5f : 12f;
@@ -204,6 +204,12 @@ public class ObstaclePoolManager : MonoBehaviour
         float elapsedTime = 0f;
         while (elapsedTime < m_MoveOutOfTheWayDuration)
         {
+            // Wait while game is paused so we don't spin endlessly
+            while (InGameManager.Instance != null && InGameManager.Instance.IsGamePaused())
+            {
+                yield return null;
+            }
+
             elapsedTime += Time.deltaTime;
 
             float newValue = 0f;
@@ -219,7 +225,7 @@ public class ObstaclePoolManager : MonoBehaviour
                 asteroid.transform.position = new Vector3(initialPosition.x, newValue, initialPosition.z);
             }
 
-            await Task.Yield();
+            yield return null;
         }
     }
     #endregion
