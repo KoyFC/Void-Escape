@@ -18,7 +18,6 @@ public class ItemButton : MonoBehaviour
     [Header("Bought Indicator")]
     [SerializeField, ChildGameObjectsOnly] private GameObject m_ItemLockedIndicator;
     private bool m_ItemBought = false;
-    private Tween m_RainbowTween = null;
 
     [Header("Equipped Indicator")]
     [SerializeField, ChildGameObjectsOnly] private GameObject m_ItemEquippedIndicator;
@@ -69,6 +68,14 @@ public class ItemButton : MonoBehaviour
     private void OnButtonClicked()
     {
         OnItemSelected?.Invoke(m_CurrentItem);
+    }
+
+    private void Update()
+    {
+        if (m_CurrentItem is ColorDataSO colorData && colorData.IsRainbow && m_ItemIcon != null)
+        {
+            m_ItemIcon.color = Color.HSVToRGB((Time.unscaledTime * 0.2f) % 1f, 1f, 1f);
+        }
     }
 
     private void UpdateButtonUI()
@@ -133,32 +140,13 @@ public class ItemButton : MonoBehaviour
     {
         m_ItemIcon.sprite = m_CurrentItem.Icon;
 
-        m_RainbowTween?.Kill();
-        m_RainbowTween = null;
-
         if (m_CurrentItem is ColorDataSO colorData)
         {
-            if (colorData.IsRainbow)
-            {
-                m_ItemIcon.color = Color.red;
-                m_RainbowTween = m_ItemIcon.DOColor(Color.red, 0f) // Reset to start
-                    .OnComplete(() =>
-                    {
-                        m_RainbowTween = DOTween.To(
-                            () => 0f,
-                            hue => m_ItemIcon.color = Color.HSVToRGB(hue, 1f, 1f),
-                            1f,
-                            5f
-                        )
-                        .SetLoops(-1, LoopType.Restart)
-                        .SetEase(Ease.Linear)
-                        .SetUpdate(true);
-                    });
-            }
-            else
+            if (!colorData.IsRainbow)
             {
                 m_ItemIcon.color = colorData.Tint;
             }
+            // If it is rainbow, the Update() method handles the color assignment to ensure sync.
         }
         else
         {

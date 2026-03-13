@@ -1,7 +1,8 @@
+using DG.Tweening;
+using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using Sirenix.OdinInspector;
 
 public class ItemDescriptionPanel : MonoBehaviour
 {
@@ -29,6 +30,14 @@ public class ItemDescriptionPanel : MonoBehaviour
         LanguageManager.OnLanguageChanged -= () => UpdateDescriptionUI(m_LastItem);
     }
 
+    private void Update()
+    {
+        if (m_LastItem is ColorDataSO colorData && colorData.IsRainbow && m_ItemIconImage != null)
+        {
+            m_ItemIconImage.color = Color.HSVToRGB((Time.unscaledTime * 0.2f) % 1f, 1f, 1f);
+        }
+    }
+
     public void UpdateDescriptionUI(ItemDataSO item)
     {
         if (item == null)
@@ -45,7 +54,10 @@ public class ItemDescriptionPanel : MonoBehaviour
 
         if (m_ItemNameText != null) m_ItemNameText.text = LanguageManager.GetLocalizedItemName(item.ID);
         if (m_ItemDescriptionText != null) m_ItemDescriptionText.text = LanguageManager.GetLocalizedItemDescription(item.ID);
-        if (m_ItemIconImage != null) m_ItemIconImage.sprite = item.Icon;
+        if (m_ItemIconImage != null)
+        {
+            UpdateItemIcon(item);
+        }
 
         if (m_ItemPriceText != null)
         {
@@ -80,6 +92,24 @@ public class ItemDescriptionPanel : MonoBehaviour
             {
                 m_ItemPriceText.color = Color.red;
             }
+        }
+    }
+
+    private void UpdateItemIcon(ItemDataSO item)
+    {
+        m_ItemIconImage.sprite = item.Icon;
+
+        if (item is ColorDataSO colorData)
+        {
+            if (!colorData.IsRainbow)
+            {
+                m_ItemIconImage.color = colorData.Tint;
+            }
+            // If it is rainbow, the Update() method handles the color assignment to ensure sync.
+        }
+        else
+        {
+            m_ItemIconImage.color = Color.white;
         }
     }
 }
