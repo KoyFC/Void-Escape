@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Flat
   m_EditorClassIdentifier: 
   m_UniqueID: 676c56a1-4e5e-443e-b0a3-4e4accddd742
-  m_ItemIcon: {fileID: 0}
+  m_ItemIcon: {fileID: -1121743458, guid: 5b8b37a8c744d49969d8972aa1414a4e, type: 3}
   m_ItemPrice: 500
   m_Prefab: {fileID: 212329997069218202, guid: f88313ee983712f4aaee8913fc38e7fb, type: 3}
   m_SpawnOffset: {x: 0, y: 0.5, z: 0}

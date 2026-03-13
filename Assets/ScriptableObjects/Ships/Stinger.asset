@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Stinger
   m_EditorClassIdentifier: 
   m_UniqueID: d33b3b2e-6531-41d4-bacd-771049fdf612
-  m_ItemIcon: {fileID: 0}
+  m_ItemIcon: {fileID: -1241054945, guid: b2ea503f39a78900ba253ee692f932aa, type: 3}
   m_ItemPrice: 300
   m_Prefab: {fileID: 5061587511365736196, guid: 60c16202da2ad224bbc4000479b05475, type: 3}
   m_SpawnOffset: {x: 0, y: -2.2, z: 0}
