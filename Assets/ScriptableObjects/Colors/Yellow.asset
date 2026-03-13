@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Yellow
   m_EditorClassIdentifier: 
   m_UniqueID: 6d2ab2c1-20f2-44f1-8d07-78f5f06ca7aa
-  m_ItemIcon: {fileID: 0}
+  m_ItemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_ItemPrice: 300
   m_Rainbow: 0
   m_Tint: {r: 0.92156863, g: 0.73333335, b: 0.30980393, a: 1}

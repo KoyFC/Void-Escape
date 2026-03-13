@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Neutral
   m_EditorClassIdentifier: 
   m_UniqueID: ee7668d0-ff8a-4a69-88d3-de8f403b09e5
-  m_ItemIcon: {fileID: 0}
+  m_ItemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_ItemPrice: 0
   m_Rainbow: 0
   m_Tint: {r: 1, g: 1, b: 1, a: 1}
