@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 public static class GameData
 {
@@ -141,6 +142,8 @@ public class CreditsData
 {
     private int m_Credits = 0;
 
+    public event Action<int> OnCreditsChanged;
+
     public static implicit operator int(CreditsData credits)
     {
         return credits.m_Credits;
@@ -149,16 +152,19 @@ public class CreditsData
     public void Add(int amount)
     {
         m_Credits += amount;
+        OnCreditsChanged?.Invoke(m_Credits);
     }
 
     public void Remove(int amount)
     {
         m_Credits -= amount;
+        OnCreditsChanged?.Invoke(m_Credits);
     }
 
     public void Set(int amount)
     {
         m_Credits = amount;
+        OnCreditsChanged?.Invoke(m_Credits);
     }
 
     public void Reset()
